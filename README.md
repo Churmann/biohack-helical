@@ -55,9 +55,14 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/demo.ipynb
 
 ## Running in Colab
 
-Open the notebook with the badge above and choose a GPU runtime. The first code cell clones this repository and installs `requirements.txt`; locally that cell does nothing.
+1. Open the notebook with the badge above and choose a GPU runtime.
+2. Choose **Runtime > Run all**. The first code cell clones this repository into `/content/biohack-helical`, installs `requirements.txt` with its output shown, and adds `src/` to the import path. Locally that cell does nothing.
+3. If the install changed any package that was already installed in the runtime (typically `numpy`, `pandas`, `scipy` or `torch`), the cell lists the changes and stops. Choose **Runtime > Restart session** and then **Run all** again. The second run finds everything installed and continues.
 
-Check `python --version` first: helical needs Python 3.12. Installing helical also installs its pinned torch 2.10.0. The Colab path has not been tested end to end yet; the local CPU path has.
+Notes:
+- helical needs Python 3.12. Check `python --version` if the install fails.
+- `requirements.txt` contains no CPU-only torch. helical pins `torch==2.10.0`. If Colab has a different version, pip installs the PyPI build of 2.10.0, which is a CUDA build, so the GPU is still used. That replacement is one of the changes that triggers the restart.
+- The setup logic has been tested by simulating Colab locally, but not yet on Colab itself.
 
 ## Demo: pbmc3k
 

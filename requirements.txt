@@ -1,4 +1,7 @@
-# Python 3.12 is required by helical. Install torch first (see README), then:
+# Requires Python 3.12 (helical supports 3.12 only).
+# No torch line here: helical pins torch==2.10.0 itself. Locally, install the CPU or
+# CUDA build of torch 2.10.0 first (see README). In Colab the default PyPI build of
+# torch is used, which is a CUDA build, so the GPU is kept.
 helical==3.1.9
 scanpy>=1.12
 anndata>=0.12
