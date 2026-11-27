@@ -1,0 +1,7 @@
+# Python 3.12 is required by helical. Install torch first (see README), then:
+helical==3.1.9
+scanpy>=1.12
+anndata>=0.12
+scikit-learn>=1.9
+umap-learn>=0.6
+matplotlib>=3.11

@@ -1,0 +1,87 @@
+# biohack-helical
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Churmann/biohack-helical/blob/master/notebooks/demo.ipynb)
+
+A small pipeline for probing single-cell foundation-model embeddings, built on [helical](https://github.com/helicalAI/helical). It takes an AnnData file of raw counts and embeds the cells with **Geneformer** or **scGPT**. It then scores the embeddings with a logistic-regression probe against a **PCA baseline**, using a donor-aware train/test split.
+
+## What it does
+
+`src/scpipe` has five functions:
+
+| Function | What it does |
+|---|---|
+| `load_data(path)` | Reads an `.h5ad` file. Rejects matrices that are not raw integer counts, finds the Ensembl gene IDs (in `var_names` or a `var` column), strips version suffixes, and stores them in `var["ensembl_id"]`. |
+| `summarise_design(adata, label_col, group_col)` | Prints cells per label, per donor/sample, and label × donor. Warns when a label is too small to split, when there are too few donors for a donor split, or when a label occurs in only one donor. |
+| `embed(adata, model_name)` | `"geneformer"`, `"scgpt"` (via helical) or `"pca"` (baseline). Caches each result to `data/<model>_<hash>.npy`. The hash covers the model, its settings, the cells, the genes and the counts, so the same input is never embedded twice. |
+| `evaluate(embeddings, labels, groups)` | Standardised logistic regression. Uses `GroupShuffleSplit` by donor when there are at least two donors, and a stratified split otherwise (with a warning). Reports accuracy, macro F1 and a confusion matrix. |
+| `plot_umap(embeddings, labels)` | UMAP coloured by label. |
+
+```python
+import sys; sys.path.insert(0, "src")
+from scpipe import load_data, summarise_design, embed, evaluate, plot_umap
+
+adata = load_data("data/my_dataset.h5ad")
+summarise_design(adata, label_col="cell_type", group_col="donor")
+for model in ["pca", "geneformer", "scgpt"]:
+    result = evaluate(embed(adata, model), adata.obs["cell_type"], groups=adata.obs["donor"])
+```
+
+## Input format
+
+- An **AnnData** (`.h5ad`) file with cells in rows and genes in columns.
+- **`X` must hold raw counts**: non-negative integers, not normalised or log-transformed. If your counts are in `adata.layers["counts"]` or `adata.raw`, move them into `X` first.
+- **Ensembl gene IDs** (e.g. `ENSG00000141510`), either as `var_names` or as a `var` column. Geneformer's vocabulary is keyed on Ensembl IDs. Mapping gene symbols instead loses genes: only about 59% of pbmc3k's genes map. scGPT uses gene symbols; it takes them from `var_names` when those are symbols, and otherwise maps the Ensembl IDs.
+- **Human genes.** Both models here are trained on human data.
+- For `summarise_design` and `evaluate`: a label column in `obs` (e.g. cell type) and, ideally, a donor or sample column.
+
+## Running locally
+
+Python **3.12** is required (helical supports 3.12 only).
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu   # or a CUDA build, see below
+pip install -r requirements.txt jupyter
+
+python smoke_test_geneformer.py               # Geneformer on 200 pbmc3k cells -> (200, 512)
+jupyter nbconvert --to notebook --execute --inplace notebooks/demo.ipynb
+```
+
+- **GPU:** install a CUDA build of torch 2.10.0 instead (e.g. `--index-url https://download.pytorch.org/whl/cu130`). The code picks CUDA automatically when it is available.
+- **Downloads:** model weights go to `~/.cache/helical/models` on first use (set `CACHE_DIR_HELICAL_PREFIX` to change this). Datasets and embeddings go to `data/`.
+- **SSL errors:** behind a proxy or antivirus that intercepts HTTPS, downloads can fail with `CERTIFICATE_VERIFY_FAILED`. Point `REQUESTS_CA_BUNDLE` at a CA bundle that includes your proxy's root certificate.
+- **Runtime:** on a laptop CPU, embedding 400 cells takes about 7 minutes with Geneformer and 3–4 minutes with scGPT. Later runs load the cached embeddings in seconds.
+
+## Running in Colab
+
+Open the notebook with the badge above and choose a GPU runtime. The first code cell clones this repository and installs `requirements.txt`; locally that cell does nothing.
+
+Check `python --version` first: helical needs Python 3.12. Installing helical also installs its pinned torch 2.10.0. The Colab path has not been tested end to end yet; the local CPU path has.
+
+## Demo: pbmc3k
+
+`notebooks/demo.ipynb` builds a labelled dataset from scanpy's `pbmc3k`: raw counts with Ensembl IDs, plus the Louvain cell-type labels from `pbmc3k_processed`, matched by barcode (2,638 cells). It drops cell types with fewer than 30 cells (Megakaryocytes, 15 cells) and takes a stratified subsample of 400 cells across 7 cell types. The test split holds 100 cells.
+
+| Embedding | Dim | Accuracy (one split) | Macro F1 (one split) | Accuracy over 20 splits | Macro F1 over 20 splits | Beats PCA on the same split |
+|---|---|---|---|---|---|---|
+| PCA + logistic regression (baseline) | 50 | 0.86 | 0.70 | 0.872 ± 0.021 | 0.790 ± 0.068 | — |
+| Geneformer (`gf-12L-38M-i4096`) | 512 | 0.95 | 0.94 | 0.928 ± 0.024 | 0.891 ± 0.053 | 20 / 20 (+5.6 pts) |
+| scGPT (`scGPT_CP` checkpoint) | 512 | 0.86 | 0.82 | 0.890 ± 0.020 | 0.830 ± 0.053 | 15 / 20 (+1.8 pts) |
+
+### Caveats
+
+- **One donor.** All pbmc3k cells come from a single donor, so train and test share it and every score is optimistic. On multi-donor data `evaluate` splits by donor, which is the real test of transfer.
+- **The labels favour the baseline.** The Louvain labels were produced by clustering a PCA of this same data, so the PCA baseline is partly scored on its own construction.
+- **The sample is small.** It has 400 cells, of which 6 are dendritic cells, with 1–2 of those per test split. One misclassified rare cell moves macro F1 by about 0.14, so read the 20-split spread rather than a single split.
+- **PCA sees every cell.** It is fitted on all 400 cells, test cells included (without labels). The foundation models embed each cell independently.
+- **The embeddings are zero-shot** with a linear probe. No model was fine-tuned.
+
+## Layout
+
+```
+src/scpipe/          pipeline (data.py, embed.py, evaluate.py, plotting.py)
+notebooks/demo.ipynb pbmc3k demo, executed with outputs
+smoke_test_geneformer.py
+requirements.txt
+```

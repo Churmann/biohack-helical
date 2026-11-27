@@ -1,5 +1,26 @@
+# Environments
 .venv/
-data/
+venv/
 __pycache__/
+*.py[cod]
+
+# Data and cached embeddings
+data/
+*.h5ad
+*.npy
+*.npz
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+checkpoints/
 .ipynb_checkpoints/
+lightning_logs/
+inference_results/
+
+# Logs
 *.log
+logs/
