@@ -58,11 +58,19 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/demo.ipynb
 > **Colab's latest runtime is Python 3.13, which helical 3.1.9 doesn't support. Use Runtime > Change runtime type > Runtime version 2026.01 (Python 3.12) with a T4 GPU.** The notebook's setup cell checks the Python version first and stops with this message if it isn't 3.12.
 
 1. Open the notebook with the badge above and set the runtime as described above.
-2. Choose **Runtime > Run all**. The first code cell clones this repository into `/content/biohack-helical`, installs `requirements.txt` with its output shown, and adds `src/` to the import path. Locally that cell does nothing.
-3. If the install changed any package that was already installed in the runtime (typically `numpy`, `pandas`, `scipy` or `torch`), the cell lists the changes and stops. Choose **Runtime > Restart session** and then **Run all** again. The second run finds everything installed and continues.
+2. Choose **Runtime > Run all**. The first code cell:
+   - checks for Python 3.12 and stops with the message above if the runtime is different;
+   - clones this repository into `/content/biohack-helical`;
+   - installs `requirements.txt`, with its output shown;
+   - uninstalls Colab's preinstalled `torchvision` and `torchaudio` (explained below);
+   - adds `src/` to the import path.
+
+   Locally, only the version check runs.
+3. If setup changed or removed any package that was already installed in the runtime, the cell lists the changes and stops. This includes `torch`, `torchvision`, `torchaudio`, and often `numpy`, `pandas` or `scipy`. Choose **Runtime > Restart session** and then **Run all** again. The second run finds nothing left to change and continues.
 
 Notes:
 - `requirements.txt` contains no CPU-only torch. helical pins `torch==2.10.0`. If Colab has a different version, pip installs the PyPI build of 2.10.0, which is a CUDA build, so the GPU is still used. That replacement is one of the changes that triggers the restart.
+- Colab's preinstalled `torchvision` and `torchaudio` are built for Colab's own torch. After helical installs torch 2.10.0, loading Geneformer through transformers fails with `operator torchvision::nms does not exist`. The pipeline needs neither package, so the setup cell uninstalls both.
 - The setup logic has been tested by simulating Colab locally, but not yet on Colab itself.
 
 ## Demo: pbmc3k
