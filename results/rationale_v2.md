@@ -4,7 +4,7 @@ IBDverse terminal-ileum atlas: 343 donors, one biopsy each. Fibroblast and macro
 
 ## Model use
 
-We knocked candidate genes out in silico in inflamed macrophages and fibroblasts and embedded them with Geneformer and scGPT (via Helical). A hit must beat 90% of detection-matched random knockouts and move cells toward healthy in both models. 9 gene × cell-type pairs passed, against about 4 expected by chance. Such models do not yet beat simple baselines (Ahlmann-Eltze 2025), so hits only nudge genes within their tier. OSM, a secreted ligand knockouts cannot test, stays on clinical grounds (West 2017).
+We knocked candidate genes out in silico in inflamed macrophages and fibroblasts and embedded them with Geneformer and scGPT (via Helical). A hit must beat 90% of detection-matched random knockouts and move cells toward healthy in both models: 9 gene × cell-type pairs passed, against about 4 expected by chance. We also fine-tuned Geneformer to classify inflamed vs healthy cells, training on Discovery donors and testing on held-out Replication donors. It reached AUROC 0.81 in CD163-hi macrophages and 0.77 in fibroblasts but did not beat a PCA + logistic regression baseline (0.87 and 0.81), consistent with Ahlmann-Eltze 2025. Knockouts scored with the fine-tuned model reproduced NAMPT, JUNB and CXCL10 in CD163-hi macrophages. Model results therefore only reorder genes within their clinical tier. OSM, a secreted ligand knockouts cannot test, stays on clinical grounds (West 2017).
 
 ## Ranking logic
 

@@ -120,6 +120,23 @@ Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (f
 
 `src/build_v2.py` adds model evidence from `results/perturbation_scores.csv` to the v1 scoring: genes at or above the 90th detection-binned null percentile with a positive shift towards Healthy in both Geneformer and scGPT get a bonus within their tier. It also moves TNFSF15 and IL23R directly after the core approved group, and swaps the weakest DE-only genes for IBD genetic risk genes (Open Targets genetic association > 0.5, `results/ot_genetic_association_v2.csv`) expressed in the focus cells. Weights are constants at the top of the file. It refuses to run until the scGPT columns exist; `--dry-run --models geneformer,pca` tests it now and writes to `data/v2_dryrun/`.
 
+### Fine-tuned Geneformer classifiers
+
+`finetune_build.py` writes the inputs and `finetune_eval.py` scores them. Geneformer (`gf-12L-38M-i4096`) was fine-tuned on the Helical platform to classify CD_inflamed vs Healthy cells, one model per cell type. Training used Discovery donors and testing used held-out Replication donors, with no donor in both. The settings were 3 epochs, learning rate 1e-4, 2 trainable layers and a constant learning-rate schedule (a linear schedule with a wrong `num_training_steps` drops the rate to zero after one batch). The platform returns a fine-tuned model as an embedder, so P(inflamed) comes from a logistic head fit on the training cells' fine-tuned embeddings. All models were tested on the same Replication cells (`results/finetune_classification.csv`):
+
+| Cell type | Model | Accuracy | AUROC (95% CI, donor bootstrap) |
+|---|---|---|---|
+| CD163-hi macrophages | Fine-tuned Geneformer + LR | 0.751 | 0.813 (0.75–0.87) |
+| | Frozen Geneformer + LR | 0.734 | 0.803 |
+| | PCA + LR | **0.80** | **0.866** (0.80–0.92) |
+| Fibroblasts | Fine-tuned Geneformer + LR | 0.723 | 0.768 (0.70–0.84) |
+| | Frozen Geneformer + LR | 0.686 | 0.742 |
+| | PCA + LR | **0.759** | **0.812** (0.72–0.89) |
+
+Fine-tuning adds 0.01–0.03 AUROC over the frozen model, and the PCA baseline is better in both cell types. Dropping chip-b cells changes AUROC by under 0.01.
+
+The earlier screen's genes and nulls were knocked out again, this time in Replication inflamed cells, and scored by the drop in P(inflamed) against detection-matched nulls (`results/finetune_ko_scores.csv`). Of the earlier screen's convergent CD163-hi hits, **NAMPT, JUNB and CXCL10** reproduce. Overall hit rates are close to the nulls' rate: 15 of 103 genes vs 8 of 99 nulls in CD163-hi, and 10 of 81 vs 9 of 99 in fibroblasts.
+
 Groupings and thresholds are in `src/ibd/config.py`.
 
 `notebooks/ibd_pipeline.ipynb` walks through the whole pipeline in order, loading the saved results (design, replicated DE, clinical target filtering, v1 scoring, the knockout screen and the final top100_v2) without recomputing anything.
