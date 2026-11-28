@@ -42,153 +42,155 @@ Macrophages CD163-hi,KLRK1,clinical_next50,0.0,detected in <5% of control cells
 Macrophages CD163-hi,MC1R,clinical_next50,0.03157894736842104,detected in <5% of control cells
 Macrophages CD163-hi,IL21,clinical_next50,0.002105263157894737,detected in <5% of control cells
 Macrophages CD163-hi,NTSR1,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,TNF,top100_v1,0.02697495183044316,detected in <5% of control cells
+Macrophages CD163-lo,TNF,top100_v1,0.028901734104046242,detected in <5% of control cells
 Macrophages CD163-lo,IL23A,top100_v1,0.0,detected in <5% of control cells
-Macrophages CD163-lo,IL12B,top100_v1,0.0,detected in <5% of control cells
+Macrophages CD163-lo,IL12B,top100_v1,0.0019267822736030828,detected in <5% of control cells
 Macrophages CD163-lo,S1PR1,top100_v1,0.0019267822736030828,detected in <5% of control cells
-Macrophages CD163-lo,JAK3,top100_v1,0.03660886319845857,detected in <5% of control cells
+Macrophages CD163-lo,TYK2,top100_v1,0.042389210019267806,detected in <5% of control cells
+Macrophages CD163-lo,JAK3,top100_v1,0.03468208092485549,detected in <5% of control cells
 Macrophages CD163-lo,IL12A,top100_v1,0.0,detected in <5% of control cells
 Macrophages CD163-lo,S1PR5,top100_v1,0.0,detected in <5% of control cells
-Macrophages CD163-lo,S1PR4,top100_v1,0.011560693641618497,detected in <5% of control cells
+Macrophages CD163-lo,S1PR4,top100_v1,0.007707129094412331,detected in <5% of control cells
 Macrophages CD163-lo,PTGS2,top100_v1,0.025048169556840076,detected in <5% of control cells
 Macrophages CD163-lo,PPARG,top100_v1,0.007707129094412331,detected in <5% of control cells
-Macrophages CD163-lo,PTGS1,top100_v1,0.044315992292870886,detected in <5% of control cells
-Macrophages CD163-lo,PPAT,top100_v1,0.015414258188824663,detected in <5% of control cells
-Macrophages CD163-lo,CD80,top100_v1,0.03275529865125241,detected in <5% of control cells
-Macrophages CD163-lo,IL1RAP,top100_v1,0.030828516377649325,detected in <5% of control cells
-Macrophages CD163-lo,IL4R,top100_v1,0.046242774566473965,detected in <5% of control cells
-Macrophages CD163-lo,CD3E,top100_v1,0.007707129094412331,detected in <5% of control cells
+Macrophages CD163-lo,PTGS1,top100_v1,0.03660886319845857,detected in <5% of control cells
+Macrophages CD163-lo,PPAT,top100_v1,0.02119460500963391,detected in <5% of control cells
+Macrophages CD163-lo,CD80,top100_v1,0.03468208092485549,detected in <5% of control cells
+Macrophages CD163-lo,IL1RAP,top100_v1,0.03660886319845857,detected in <5% of control cells
+Macrophages CD163-lo,IL4R,top100_v1,0.044315992292870886,detected in <5% of control cells
+Macrophages CD163-lo,CD3E,top100_v1,0.017341040462427744,detected in <5% of control cells
 Macrophages CD163-lo,TNFSF15,top100_v1,0.01348747591522158,detected in <5% of control cells
 Macrophages CD163-lo,CCR9,top100_v1,0.0038535645472061657,detected in <5% of control cells
-Macrophages CD163-lo,GUCY2C,top100_v1,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,GUCY2C,top100_v1,0.005780346820809248,detected in <5% of control cells
 Macrophages CD163-lo,ELANE,top100_v1,0.0,detected in <5% of control cells
 Macrophages CD163-lo,IL23R,top100_v1,0.0,detected in <5% of control cells
-Macrophages CD163-lo,MADCAM1,top100_v1,0.005780346820809248,detected in <5% of control cells
-Macrophages CD163-lo,NCBP1,top100_v1,0.03660886319845857,detected in <5% of control cells
-Macrophages CD163-lo,SMAD7,top100_v1,0.030828516377649325,detected in <5% of control cells
+Macrophages CD163-lo,MADCAM1,top100_v1,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,NCBP1,top100_v1,0.03275529865125241,detected in <5% of control cells
+Macrophages CD163-lo,SMAD7,top100_v1,0.028901734104046242,detected in <5% of control cells
 Macrophages CD163-lo,OSMR,top100_v1,0.0,detected in <5% of control cells
-Macrophages CD163-lo,RARA,top100_v1,0.044315992292870886,detected in <5% of control cells
-Macrophages CD163-lo,TEC,top100_v1,0.028901734104046242,detected in <5% of control cells
-Macrophages CD163-lo,CSF3R,top100_v1,0.042389210019267806,detected in <5% of control cells
-Macrophages CD163-lo,SIK2,top100_v1,0.028901734104046242,detected in <5% of control cells
-Macrophages CD163-lo,RIPK1,top100_v1,0.044315992292870886,detected in <5% of control cells
-Macrophages CD163-lo,OSM,top100_v1,0.005780346820809248,detected in <5% of control cells
-Macrophages CD163-lo,IL6,top100_v1,0.0038535645472061657,detected in <5% of control cells
-Macrophages CD163-lo,CXCR2,top100_v1,0.005780346820809248,detected in <5% of control cells
-Macrophages CD163-lo,MAP3K8,top100_v1,0.030828516377649325,detected in <5% of control cells
-Macrophages CD163-lo,NLRP3,top100_v1,0.030828516377649325,detected in <5% of control cells
-Macrophages CD163-lo,LRRK2,top100_v1,0.046242774566473965,detected in <5% of control cells
-Macrophages CD163-lo,CD274,top100_v1,0.042389210019267806,detected in <5% of control cells
-Macrophages CD163-lo,PDCD1LG2,top100_v1,0.030828516377649325,detected in <5% of control cells
+Macrophages CD163-lo,RARA,top100_v1,0.048169556840077045,detected in <5% of control cells
+Macrophages CD163-lo,TEC,top100_v1,0.02697495183044316,detected in <5% of control cells
+Macrophages CD163-lo,SIK2,top100_v1,0.03468208092485549,detected in <5% of control cells
+Macrophages CD163-lo,OSM,top100_v1,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,IL6,top100_v1,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,CXCR2,top100_v1,0.0038535645472061657,detected in <5% of control cells
+Macrophages CD163-lo,MAP3K8,top100_v1,0.028901734104046242,detected in <5% of control cells
+Macrophages CD163-lo,NLRP3,top100_v1,0.02697495183044316,detected in <5% of control cells
+Macrophages CD163-lo,LRRK2,top100_v1,0.025048169556840076,detected in <5% of control cells
+Macrophages CD163-lo,CD274,top100_v1,0.03275529865125241,detected in <5% of control cells
+Macrophages CD163-lo,PDCD1LG2,top100_v1,0.042389210019267806,detected in <5% of control cells
 Macrophages CD163-lo,NOD2,top100_v1,0.0038535645472061657,detected in <5% of control cells
-Macrophages CD163-lo,CARD9,top100_v1,0.044315992292870886,detected in <5% of control cells
-Macrophages CD163-lo,ATG16L1,top100_v1,0.019267822736030827,detected in <5% of control cells
+Macrophages CD163-lo,CARD9,top100_v1,0.048169556840077045,detected in <5% of control cells
+Macrophages CD163-lo,ATG16L1,top100_v1,0.01348747591522158,detected in <5% of control cells
 Macrophages CD163-lo,PDE4A,clinical_next50,0.028901734104046242,detected in <5% of control cells
-Macrophages CD163-lo,VDR,clinical_next50,0.019267822736030827,detected in <5% of control cells
-Macrophages CD163-lo,MS4A1,clinical_next50,0.011560693641618497,detected in <5% of control cells
-Macrophages CD163-lo,NR1H4,clinical_next50,0.011560693641618497,detected in <5% of control cells
+Macrophages CD163-lo,VDR,clinical_next50,0.017341040462427744,detected in <5% of control cells
+Macrophages CD163-lo,MS4A1,clinical_next50,0.005780346820809248,detected in <5% of control cells
+Macrophages CD163-lo,NR1H4,clinical_next50,0.009633911368015413,detected in <5% of control cells
 Macrophages CD163-lo,TLR9,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,RRM2B,clinical_next50,0.03853564547206165,detected in <5% of control cells
+Macrophages CD163-lo,RRM2B,clinical_next50,0.046242774566473965,detected in <5% of control cells
 Macrophages CD163-lo,PDE4C,clinical_next50,0.0,detected in <5% of control cells
 Macrophages CD163-lo,IL13,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,IL2RB,clinical_next50,0.0,detected in <5% of control cells
+Macrophages CD163-lo,IL2RB,clinical_next50,0.0019267822736030828,detected in <5% of control cells
 Macrophages CD163-lo,PDCD1,clinical_next50,0.0,detected in <5% of control cells
 Macrophages CD163-lo,CXCR1,clinical_next50,0.0,detected in <5% of control cells
 Macrophages CD163-lo,GLP2R,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,RRM2,clinical_next50,0.02697495183044316,detected in <5% of control cells
-Macrophages CD163-lo,S1PR2,clinical_next50,0.044315992292870886,detected in <5% of control cells
+Macrophages CD163-lo,RRM2,clinical_next50,0.030828516377649325,detected in <5% of control cells
+Macrophages CD163-lo,S1PR2,clinical_next50,0.046242774566473965,detected in <5% of control cells
 Macrophages CD163-lo,S1PR3,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,ADORA2B,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,BMX,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,CCL11,clinical_next50,0.0019267822736030828,detected in <5% of control cells
-Macrophages CD163-lo,CD40LG,clinical_next50,0.0,detected in <5% of control cells
+Macrophages CD163-lo,ADORA2B,clinical_next50,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,BMX,clinical_next50,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,CCL11,clinical_next50,0.0,detected in <5% of control cells
+Macrophages CD163-lo,CD40LG,clinical_next50,0.0038535645472061657,detected in <5% of control cells
 Macrophages CD163-lo,CX3CL1,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,DHODH,clinical_next50,0.0038535645472061657,detected in <5% of control cells
-Macrophages CD163-lo,EGLN3,clinical_next50,0.011560693641618497,detected in <5% of control cells
-Macrophages CD163-lo,ESR2,clinical_next50,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,DHODH,clinical_next50,0.007707129094412331,detected in <5% of control cells
+Macrophages CD163-lo,EGLN3,clinical_next50,0.009633911368015413,detected in <5% of control cells
+Macrophages CD163-lo,ESR2,clinical_next50,0.0038535645472061657,detected in <5% of control cells
 Macrophages CD163-lo,FFAR2,clinical_next50,0.0019267822736030828,detected in <5% of control cells
-Macrophages CD163-lo,GPR84,clinical_next50,0.007707129094412331,detected in <5% of control cells
+Macrophages CD163-lo,GPR84,clinical_next50,0.017341040462427744,detected in <5% of control cells
 Macrophages CD163-lo,IFNG,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,IL10RB,clinical_next50,0.02697495183044316,detected in <5% of control cells
+Macrophages CD163-lo,IL10RB,clinical_next50,0.04046242774566473,detected in <5% of control cells
 Macrophages CD163-lo,IL11RA,clinical_next50,0.005780346820809248,detected in <5% of control cells
 Macrophages CD163-lo,IL1A,clinical_next50,0.0019267822736030828,detected in <5% of control cells
 Macrophages CD163-lo,IL22RA1,clinical_next50,0.0019267822736030828,detected in <5% of control cells
 Macrophages CD163-lo,ITGA2,clinical_next50,0.005780346820809248,detected in <5% of control cells
 Macrophages CD163-lo,ITK,clinical_next50,0.005780346820809248,detected in <5% of control cells
 Macrophages CD163-lo,LANCL2,clinical_next50,0.015414258188824663,detected in <5% of control cells
+Macrophages CD163-lo,MMP1,clinical_next50,0.03468208092485549,detected in <5% of control cells
 Macrophages CD163-lo,RARB,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,TNFRSF4,clinical_next50,0.017341040462427744,detected in <5% of control cells
+Macrophages CD163-lo,TNFRSF4,clinical_next50,0.02119460500963391,detected in <5% of control cells
 Macrophages CD163-lo,TNFSF4,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,TXK,clinical_next50,0.009633911368015413,detected in <5% of control cells
+Macrophages CD163-lo,TXK,clinical_next50,0.005780346820809248,detected in <5% of control cells
 Macrophages CD163-lo,KLRK1,clinical_next50,0.0,detected in <5% of control cells
-Macrophages CD163-lo,HDAC3,clinical_next50,0.044315992292870886,detected in <5% of control cells
-Macrophages CD163-lo,MC1R,clinical_next50,0.0019267822736030828,detected in <5% of control cells
+Macrophages CD163-lo,HDAC3,clinical_next50,0.03275529865125241,detected in <5% of control cells
+Macrophages CD163-lo,MC1R,clinical_next50,0.0,detected in <5% of control cells
 Macrophages CD163-lo,IL21,clinical_next50,0.0,detected in <5% of control cells
 Macrophages CD163-lo,NTSR1,clinical_next50,0.0,detected in <5% of control cells
 Macrophages CD163-lo,EGLN2,clinical_next50,0.011560693641618497,detected in <5% of control cells
-Fibroblasts,TNF,top100_v1,0.012195121951219513,detected in <5% of control cells
+Fibroblasts,TNF,top100_v1,0.00975609756097561,detected in <5% of control cells
 Fibroblasts,IL23A,top100_v1,0.007317073170731707,detected in <5% of control cells
 Fibroblasts,IL12B,top100_v1,0.0,detected in <5% of control cells
-Fibroblasts,ITGB7,top100_v1,0.012195121951219513,detected in <5% of control cells
-Fibroblasts,S1PR1,top100_v1,0.012195121951219513,detected in <5% of control cells
-Fibroblasts,IL12A,top100_v1,0.007317073170731707,detected in <5% of control cells
-Fibroblasts,S1PR5,top100_v1,0.0024390243902439024,detected in <5% of control cells
+Fibroblasts,ITGB7,top100_v1,0.014634146341463415,detected in <5% of control cells
+Fibroblasts,S1PR1,top100_v1,0.00975609756097561,detected in <5% of control cells
+Fibroblasts,IL12A,top100_v1,0.00975609756097561,detected in <5% of control cells
+Fibroblasts,S1PR5,top100_v1,0.0,detected in <5% of control cells
 Fibroblasts,S1PR4,top100_v1,0.004878048780487805,detected in <5% of control cells
-Fibroblasts,ALOX5,top100_v1,0.01951219512195122,detected in <5% of control cells
-Fibroblasts,CSF2RB,top100_v1,0.01707317073170732,detected in <5% of control cells
-Fibroblasts,IL2RA,top100_v1,0.0024390243902439024,detected in <5% of control cells
+Fibroblasts,ALOX5,top100_v1,0.02195121951219512,detected in <5% of control cells
+Fibroblasts,CSF2RB,top100_v1,0.031707317073170725,detected in <5% of control cells
+Fibroblasts,IL2RA,top100_v1,0.01707317073170732,detected in <5% of control cells
 Fibroblasts,CD80,top100_v1,0.0,detected in <5% of control cells
-Fibroblasts,MMP9,top100_v1,0.012195121951219513,detected in <5% of control cells
-Fibroblasts,CD86,top100_v1,0.004878048780487805,detected in <5% of control cells
-Fibroblasts,CSF2RA,top100_v1,0.012195121951219513,detected in <5% of control cells
-Fibroblasts,CD3E,top100_v1,0.036585365853658534,detected in <5% of control cells
-Fibroblasts,CCR9,top100_v1,0.00975609756097561,detected in <5% of control cells
-Fibroblasts,IL23R,top100_v1,0.00975609756097561,detected in <5% of control cells
-Fibroblasts,MADCAM1,top100_v1,0.01707317073170732,detected in <5% of control cells
+Fibroblasts,MMP9,top100_v1,0.007317073170731707,detected in <5% of control cells
+Fibroblasts,CD86,top100_v1,0.00975609756097561,detected in <5% of control cells
+Fibroblasts,CSF2RA,top100_v1,0.014634146341463415,detected in <5% of control cells
+Fibroblasts,CD3E,top100_v1,0.041463414634146344,detected in <5% of control cells
+Fibroblasts,CCR9,top100_v1,0.012195121951219513,detected in <5% of control cells
+Fibroblasts,IL23R,top100_v1,0.014634146341463415,detected in <5% of control cells
+Fibroblasts,MADCAM1,top100_v1,0.02195121951219512,detected in <5% of control cells
 Fibroblasts,IL1B,top100_v1,0.029268292682926824,detected in <5% of control cells
-Fibroblasts,IL2RG,top100_v1,0.04390243902439025,detected in <5% of control cells
-Fibroblasts,CD52,top100_v1,0.04878048780487806,detected in <5% of control cells
-Fibroblasts,TEC,top100_v1,0.02195121951219512,detected in <5% of control cells
-Fibroblasts,IL18,top100_v1,0.03902439024390244,detected in <5% of control cells
-Fibroblasts,TLR2,top100_v1,0.014634146341463415,detected in <5% of control cells
+Fibroblasts,IL2RG,top100_v1,0.04634146341463415,detected in <5% of control cells
+Fibroblasts,TEC,top100_v1,0.026829268292682923,detected in <5% of control cells
+Fibroblasts,IL18,top100_v1,0.03414634146341463,detected in <5% of control cells
+Fibroblasts,TLR2,top100_v1,0.012195121951219513,detected in <5% of control cells
 Fibroblasts,TLR7,top100_v1,0.0024390243902439024,detected in <5% of control cells
-Fibroblasts,CSF3R,top100_v1,0.01707317073170732,detected in <5% of control cells
-Fibroblasts,PTAFR,top100_v1,0.012195121951219513,detected in <5% of control cells
-Fibroblasts,SELPLG,top100_v1,0.01951219512195122,detected in <5% of control cells
+Fibroblasts,CSF3R,top100_v1,0.026829268292682923,detected in <5% of control cells
+Fibroblasts,PTAFR,top100_v1,0.01951219512195122,detected in <5% of control cells
+Fibroblasts,SELPLG,top100_v1,0.01707317073170732,detected in <5% of control cells
 Fibroblasts,BTK,top100_v1,0.014634146341463415,detected in <5% of control cells
 Fibroblasts,OSM,top100_v1,0.004878048780487805,detected in <5% of control cells
-Fibroblasts,IL6,top100_v1,0.024390243902439022,detected in <5% of control cells
+Fibroblasts,IL6,top100_v1,0.014634146341463415,detected in <5% of control cells
 Fibroblasts,CXCR2,top100_v1,0.004878048780487805,detected in <5% of control cells
 Fibroblasts,NLRP3,top100_v1,0.0024390243902439024,detected in <5% of control cells
-Fibroblasts,FCGR3A,top100_v1,0.004878048780487805,detected in <5% of control cells
+Fibroblasts,FCGR3A,top100_v1,0.007317073170731707,detected in <5% of control cells
+Fibroblasts,FCGR2A,top100_v1,0.04878048780487806,detected in <5% of control cells
 Fibroblasts,CD163,top100_v1,0.0024390243902439024,detected in <5% of control cells
-Fibroblasts,CD274,top100_v1,0.031707317073170725,detected in <5% of control cells
-Fibroblasts,PDCD1LG2,top100_v1,0.04634146341463415,detected in <5% of control cells
+Fibroblasts,CD274,top100_v1,0.03414634146341463,detected in <5% of control cells
+Fibroblasts,PDCD1LG2,top100_v1,0.036585365853658534,detected in <5% of control cells
 Fibroblasts,NOD2,top100_v1,0.014634146341463415,detected in <5% of control cells
-Fibroblasts,CARD9,top100_v1,0.01707317073170732,detected in <5% of control cells
-Fibroblasts,MS4A1,clinical_next50,0.012195121951219513,detected in <5% of control cells
+Fibroblasts,CARD9,top100_v1,0.026829268292682923,detected in <5% of control cells
+Fibroblasts,MS4A1,clinical_next50,0.014634146341463415,detected in <5% of control cells
 Fibroblasts,TLR9,clinical_next50,0.0,detected in <5% of control cells
 Fibroblasts,PDE4C,clinical_next50,0.0,detected in <5% of control cells
 Fibroblasts,IL13,clinical_next50,0.0,detected in <5% of control cells
-Fibroblasts,IL2RB,clinical_next50,0.029268292682926824,detected in <5% of control cells
+Fibroblasts,IL2RB,clinical_next50,0.03414634146341463,detected in <5% of control cells
 Fibroblasts,PDCD1,clinical_next50,0.0024390243902439024,detected in <5% of control cells
-Fibroblasts,CXCR1,clinical_next50,0.0024390243902439024,detected in <5% of control cells
+Fibroblasts,CXCR1,clinical_next50,0.004878048780487805,detected in <5% of control cells
 Fibroblasts,RRM2,clinical_next50,0.014634146341463415,detected in <5% of control cells
-Fibroblasts,ADORA2B,clinical_next50,0.031707317073170725,detected in <5% of control cells
-Fibroblasts,BMX,clinical_next50,0.007317073170731707,detected in <5% of control cells
+Fibroblasts,ADORA2B,clinical_next50,0.024390243902439022,detected in <5% of control cells
+Fibroblasts,BMX,clinical_next50,0.00975609756097561,detected in <5% of control cells
 Fibroblasts,CD40LG,clinical_next50,0.007317073170731707,detected in <5% of control cells
-Fibroblasts,F13A1,clinical_next50,0.007317073170731707,detected in <5% of control cells
-Fibroblasts,FFAR2,clinical_next50,0.01707317073170732,detected in <5% of control cells
-Fibroblasts,GPR84,clinical_next50,0.004878048780487805,detected in <5% of control cells
-Fibroblasts,IFNG,clinical_next50,0.004878048780487805,detected in <5% of control cells
-Fibroblasts,IL1A,clinical_next50,0.0,detected in <5% of control cells
-Fibroblasts,IL22RA1,clinical_next50,0.014634146341463415,detected in <5% of control cells
+Fibroblasts,F13A1,clinical_next50,0.004878048780487805,detected in <5% of control cells
+Fibroblasts,FFAR2,clinical_next50,0.014634146341463415,detected in <5% of control cells
+Fibroblasts,GPR84,clinical_next50,0.0,detected in <5% of control cells
+Fibroblasts,IFNG,clinical_next50,0.007317073170731707,detected in <5% of control cells
+Fibroblasts,IL10RB,clinical_next50,0.04634146341463415,detected in <5% of control cells
+Fibroblasts,IL1A,clinical_next50,0.004878048780487805,detected in <5% of control cells
+Fibroblasts,IL22RA1,clinical_next50,0.01951219512195122,detected in <5% of control cells
 Fibroblasts,ITK,clinical_next50,0.03414634146341463,detected in <5% of control cells
-Fibroblasts,TNFRSF4,clinical_next50,0.04634146341463415,detected in <5% of control cells
+Fibroblasts,RARB,clinical_next50,0.04634146341463415,detected in <5% of control cells
+Fibroblasts,TNFRSF4,clinical_next50,0.03902439024390244,detected in <5% of control cells
 Fibroblasts,TNFSF4,clinical_next50,0.024390243902439022,detected in <5% of control cells
 Fibroblasts,TXK,clinical_next50,0.02195121951219512,detected in <5% of control cells
 Fibroblasts,KLRK1,clinical_next50,0.0,detected in <5% of control cells
-Fibroblasts,MC1R,clinical_next50,0.036585365853658534,detected in <5% of control cells
+Fibroblasts,MC1R,clinical_next50,0.03414634146341463,detected in <5% of control cells
 Fibroblasts,IL21,clinical_next50,0.0,detected in <5% of control cells
 Fibroblasts,NTSR1,clinical_next50,0.0024390243902439024,detected in <5% of control cells
-Fibroblasts,EGLN2,clinical_next50,0.01707317073170732,detected in <5% of control cells
+Fibroblasts,EGLN2,clinical_next50,0.00975609756097561,detected in <5% of control cells
