@@ -1,6 +1,6 @@
 # Demo video script (3:00)
 
-About 420 spoken words at a steady pace. Figures are in `results/figures/`.
+About 450 spoken words at a steady pace. Figures are in `results/figures/`.
 
 | Time | Section | On screen |
 |---|---|---|
@@ -20,26 +20,26 @@ About 420 spoken words at a steady pace. Figures are in `results/figures/`.
 ## 0:20–1:00 · Data and design
 **Show:** a slide with the donor table (from `results/design_donors_per_group.csv`): 343 donors, Healthy / CD uninflamed / CD inflamed, Discovery and Replication. Then `fig_c_pde4b_by_donor.png`.
 
-> We used the IBDverse atlas of the terminal ileum: 343 people, one biopsy each, healthy controls and Crohn's patients with and without active inflammation. The atlas paper already splits donors into a Discovery and a Replication cohort, and we kept that split. We focused on fibroblasts and macrophages. For each donor we added up the cells, so the unit of analysis is a person, not a cell. Then we tested for changes, adjusting for age, sex and 10x chemistry. A gene counts only if it changes in Discovery and again, in the same direction, in Replication. Here is one example: every dot is a donor, and the shift reproduces in both cohorts.
+> We used the IBDverse atlas of the terminal ileum: 343 people, one biopsy each, healthy controls and Crohn's patients with and without active inflammation. We kept the atlas paper's split into Discovery and Replication cohorts. We added up each donor's fibroblasts and macrophages, so the unit of analysis is a person, not a cell, and adjusted for age, sex and 10x chemistry. A gene counts only if it changes in Discovery and again, in the same direction, in Replication. Here is one example: every dot is a donor, and the shift reproduces in both cohorts.
 
 ## 1:00–1:40 · Ranking logic and genes avoided
 **Show:** `fig_b_composition_pathways.png`, then `fig_d_enrichment_top15.png`.
 
-> The ranking puts clinical precedence first. Approved core IBD mechanisms (TNF, IL-23, JAK, α4β7 integrin, S1P) lead the list, then the 5-ASA and immunosuppressant mechanisms, then Phase 3 and Phase 2 targets. Within each tier, our replicated cell-type evidence decides the order. We added IBD genetic risk genes that are active in these cells, such as NOD2 and ATG16L1. We deliberately left some genes out. IL-17 blockade made Crohn's worse in trials. Drug targets that only reflect side indications, like acid suppression or ion channels, came out too, along with interferon marker genes and housekeeping genes. The list covers the expected biology: interleukin signalling, cytokine production and JAK-STAT.
+> The ranking puts clinical precedence first. Approved core IBD mechanisms (TNF, IL-23, JAK, α4β7 integrin, S1P) lead the list, in order of how central they are to Crohn's treatment. TL1A and IL-23R come next, then the 5-ASA and immunosuppressant mechanisms. Below the approved drugs, our replicated cell-type evidence orders the Phase 3 and Phase 2 targets. We added IBD genetic risk genes that are active in these cells, such as NOD2, IL10RA and SMAD3. We left out the IL-17 pathway, because blocking it made Crohn's worse, along with off-mechanism drug targets and marker or housekeeping genes. The list covers the expected biology: interleukin signalling, cytokine production and JAK-STAT.
 
 ## 1:40–2:30 · Foundation-model perturbation
 **Show:** `fig_e_perturbation_vs_nulls.png`. Point to the CD163-hi row and the orange convergent hits just above the black 90th-percentile ticks.
 
-> Next we asked the models a causal-style question: if we knock this gene out of an inflamed macrophage, does the cell move toward the healthy state? We edited about 1,400 inflamed cells from Discovery donors in silico and embedded them with Geneformer and scGPT through Helical. A shift only counts if it beats knockouts of random genes with the same detection rate, the grey points. Twelve gene and cell-type pairs passed in both models, all in macrophages, including PDE4B, ICAM1, IL1B and CXCL10. Chance alone would give about five, and the shifts are small, so we used this only as a nudge within each tier. It moved IL1B and CXCL10 up, and it changed no gene in the list. Secreted ligands like IL-23 and OSM can't be tested this way.
+> Next we asked the models a causal-style question: if we knock this gene out of an inflamed macrophage, does the cell move toward the healthy state? We edited about 1,400 inflamed cells from Discovery donors in silico and embedded them with Geneformer and scGPT through Helical. A shift only counts if it beats knockouts of random genes with the same detection rate, the grey points. A hit also has to move cells toward healthy in both models. Nine gene and cell-type pairs passed, all in macrophages, including IL1B, CXCL10 and ICAM1. Chance alone would give about four, so we used this only as a small nudge within each tier: it moved IL1B and CXCL10 up and added no gene. Secreted ligands like IL-23 and OSM can't be tested this way.
 
 ## 2:30–3:00 · Example target and top 10
 **Show:** `fig_a_volcano_cd163hi_fibroblasts.png` (point to PDE4B), then a slide with the top 10.
 
-> One example: PDE4B. It rises in CD163-high macrophages from inflamed tissue in both cohorts, and the knockout is a convergent hit in the same cells. Our top 10 leads with the core approved mechanisms: TNF, IL-23, IL-12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2 and JAK3. All code and results are in the repository, with the Discovery-to-Replication check behind every gene.
+> One example: PDE4B. It rises in CD163-high macrophages from inflamed tissue, about 2.3-fold in Discovery and 2.7-fold in Replication. It breaks down cAMP and is needed for full TNF production, so inhibiting it dampens inflammation. Our top 10 leads with the core approved mechanisms: TNF, IL-23, IL-12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2 and JAK3. All code and results are in the repository, with the Discovery-to-Replication check behind every gene.
 
 ---
 
 **Checks before recording**
-- Every number spoken must match `results/`: 343 donors, about 1,400 perturbed cells, 12 convergent pairs, about 5 expected by chance.
-- The top 10 for v2 is the same as v1 (the model bonus only reorders within tiers): TNF, IL23A, IL12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2, JAK3.
+- Every number spoken must match `results/`: 343 donors, about 1,400 perturbed cells, 9 convergent pairs, about 4 expected by chance.
+- The v2 top 10: TNF, IL23A, IL12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2, JAK3. TNFSF15 and IL23R follow the core group at #15–16.
 - Don't show the "Potential Therapeutics For SARS" enrichment term on its own. It is there only because JAK and IL-6 drugs are listed in it.

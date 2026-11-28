@@ -3,7 +3,7 @@
 Each panel: x = detection-rate bin (quintile of the share of control cells expressing the gene),
 y = donor-level mean shift towards the Healthy centroid. Grey = null knockouts (20 per bin);
 black tick = the bin's 90th null percentile; blue = tested genes; orange ring + label = convergent
-hits (>= 90th binned null percentile in both models, the screen's convergent_hit).
+hits: >= 90th binned null percentile AND mean shift > 0, in both models (as in src/build_v2.py).
 Reads results/perturbation_scores.csv and results/perturbation_null_scores.csv (read only).
 Writes results/figures/fig_e_perturbation_vs_nulls.png.
 Usage: python src/ibd/figure_perturbation.py
@@ -30,10 +30,26 @@ plt.rcParams.update({
 })
 
 
+def convergent(s: pd.DataFrame) -> pd.Series:
+    ok = [(s[f"null_percentile_binned{sx}"] >= 90) & (s[f"mean_shift{sx}"] > 0) for _, sx in MODELS]
+    return ok[0] & ok[1]
+
+
+def expected_by_chance(s: pd.DataFrame, n: pd.DataFrame) -> float:
+    """Sum over tests of P(hit by chance) in both models, assuming the models are independent.
+    P per model = 3/21 (a new draw beats >= 18 of 20 exchangeable nulls) x the share of that bin's top-3
+    nulls with shift > 0."""
+    p = {}
+    for (ct, b), d in n.groupby(["cell_type", "det_bin"]):
+        p[(ct, b)] = np.prod([(3 / 21) * (d[f"mean_shift{sx}"].nlargest(3) > 0).mean() for _, sx in MODELS])
+    return float(sum(p[(r.cell_type, r.det_bin)] for r in s.itertuples()))
+
+
 def main():
     s = pd.read_csv(RESULTS / "perturbation_scores.csv")
     n = pd.read_csv(RESULTS / "perturbation_null_scores.csv")
     n = n[n.is_null]
+    s = s.assign(convergent_hit=convergent(s))
     rng = np.random.default_rng(3)
     fig, axes = plt.subplots(len(CELL_TYPES), 2, figsize=(9, 9.5), sharex=True)
     for i, ct in enumerate(CELL_TYPES):
@@ -75,10 +91,11 @@ def main():
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.0))
     n_tests, n_hits = len(s), int(s.convergent_hit.sum())
-    exp = n_tests * (3 / 21) ** 2
+    exp = expected_by_chance(s, n)
     fig.text(0.01, -0.005,
              f"{n_hits} convergent gene x cell-type hits out of {n_tests} tests; about {exp:.0f} expected by chance "
-             "(P(>= 90th of 20 nulls) = 3/21 per model, models independent).\nShift = donor-level change in cosine "
+             "(estimated from the nulls,\nassuming the two models are independent). Convergent hit: >= 90th null percentile "
+             "in the same detection bin AND shift > 0, in both models.\nShift = donor-level change in cosine "
              "distance to the Healthy centroid after knockout, as a fraction of the control distance.",
              fontsize=7.5, color=INK2, va="top")
     fig.tight_layout(rect=(0, 0, 1, 0.97))

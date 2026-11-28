@@ -1,17 +1,18 @@
 # Rationale: second submission (top100_v2)
 
-**Data use.** We used the IBDverse terminal-ileum atlas: 343 donors, one biopsy each (Healthy, CD uninflamed, CD inflamed). Fibroblasts and macrophage subsets were summed per donor and cell type. We tested differential expression with DESeq2 (`~ condition + age + sex + 10x chip version`). A change counted only if it was significant in the Discovery cohort (171 donors) and replicated in the same direction in the Replication cohort (172 donors). It also had to survive removing the older-chemistry donors (930 of 938 hits did).
+**Data use.** We analysed the IBDverse terminal-ileum atlas: 343 donors (Healthy, CD uninflamed, CD inflamed), one biopsy each. We summed fibroblast and macrophage counts per donor and tested them with DESeq2, adjusting for age, sex and 10x chemistry. A change counts only if it is significant in the Discovery cohort (171 donors) and replicates in the Replication cohort (172). It must also survive removing the older-chemistry donors (930 of 938 did).
 
-**Ranking logic.** Clinical targets come first, in tiers: core approved IBD mechanisms, then approved 5-ASA and immunosuppressant mechanisms, then Phase 3 and Phase 2 targets. Below the approved tier, targets are ordered by replicated cell-type-specific evidence and expression. The list also includes replicated disease-associated signalling genes and IBD genetic risk genes expressed in the focus cells. The list is enriched for interleukin signalling (Reactome, FDR 3e-40), cytokine production and JAK-STAT signalling. That shows coverage of known IBD biology, not discovery.
+**Ranking.** The list follows clinical precedence:
 
-**Genes avoided.** We left out the IL-17 pathway (IL-17 blockade worsened Crohn's in trials), off-mechanism drug targets (acid suppression, thalidomide E3 ligase, ion channels, metabolic and neurological targets), interferon effector genes, and ribosomal, mitochondrial and housekeeping genes.
+1. Core approved IBD mechanisms (TNF, IL-23/IL-12, JAK, α4β7, S1P, glucocorticoid receptor).
+2. TL1A (TNFSF15) and IL23R.
+3. Approved 5-ASA and immunosuppressant mechanisms.
+4. Phase 3 and Phase 2 targets, ordered by replicated cell-type-specific DE and expression.
 
-**Model use.** We used Geneformer (V2) and scGPT (continual-pretrained) through Helical, with a PCA baseline.
+Then come replicated disease-DE signalling genes, and IBD genetic risk genes (Open Targets genetic association > 0.5, expressed in ≥ 10% of a focus cell type), for example IL10RA, SMAD3, IRF5, NKX2-3 and PTGER4. The list is enriched for interleukin and JAK-STAT signalling.
 
-- **Knockouts:** we knocked out each candidate gene (top100_v1 plus the next 50 clinical targets) in silico, setting it to zero in inflamed-CD cells from Discovery donors. That covered 475 CD163-hi macrophages (28 donors), 519 CD163-lo macrophages (29) and 410 fibroblasts (26): 255 gene × cell-type tests. The effect is the donor-level shift of the embedding toward Healthy cells of the same type.
-- **Nulls:** each effect was compared with 20 random-gene knockouts from the same detection-rate quintile.
-- **Convergent hits:** 12 gene × cell-type pairs (11 genes, all in macrophages) were at or above the 90th null percentile in both models, against about 5 expected by chance.
-- **How we used them:** the effects are small, at most 0.3% of the distance to Healthy. Only ICAM1 (CD163-lo) has a confidence interval above zero in both models, and PCA agrees on 9 of the 12. We therefore used the screen only as a convergent filter: a 0.75 bonus reorders genes within their tier. No gene entered or left the list, and the approved tier is unchanged. The largest moves were IL1B (#46 → #27), CXCL10 (#73 → #50), RIPK1 (#70 → #48) and CD14 (#68 → #47).
-- **Untestable genes:** secreted ligands such as IL23A and OSM could not be tested. Fewer than 5% of these cells express them, and a knockout inside one cell cannot capture a ligand's effect on its neighbours. Their lack of model evidence says nothing against them.
+**Genes avoided.** We left out the IL-17 pathway (blockade worsened Crohn's), off-mechanism drug targets, interferon effector genes, and housekeeping genes.
 
-**Example target: PDE4B** (Phase 3; tetomilast). PDE4B rises in CD163-hi macrophages from inflamed Crohn's tissue: about 2.3-fold against healthy donors in Discovery and 2.7-fold in Replication. It is also a convergent hit in the same cells (Geneformer 95th, scGPT 100th null percentile), though that effect is weak. PDE4B breaks down cAMP in myeloid cells and is needed for full TNF production, so inhibiting it dampens TNF and IL-12/23 output.
+**Model use.** We knocked out each candidate gene in silico in inflamed macrophages and fibroblasts, embedded the cells with Geneformer and scGPT (via Helical), and compared each knockout with random-gene knockouts of matched detection rate. A hit must beat 90% of those nulls and move cells toward the healthy state in both models. 9 hits passed, against about 4 expected by chance, and the effects are small. Hits only nudge genes within their tier. Secreted ligands (IL23A, OSM) were untestable.
+
+**Example target: PDE4B** (Phase 3). PDE4B rises in CD163-hi macrophages from inflamed Crohn's tissue: about 2.3-fold against healthy donors in Discovery and 2.7-fold in Replication. PDE4B breaks down cAMP and is needed for full TNF production by myeloid cells, so inhibiting it dampens TNF and IL-12/23 output.

@@ -118,7 +118,7 @@ Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (f
 | `figure_perturbation.py` | `results/figures/fig_e_perturbation_vs_nulls.png`: knockout shift against detection-binned nulls, Geneformer vs scGPT, convergent hits labelled |
 | `figures_v1.py` | `results/figures/`: volcano plots (CD163-hi, fibroblasts), top100 composition and pathway coverage, PDE4B per donor |
 
-`src/build_v2.py` adds model evidence from `results/perturbation_scores.csv` to the v1 scoring: genes at or above the 90th detection-matched null percentile in both Geneformer and scGPT get a bonus within their tier, and strong convergent hits can replace the weakest non-clinical slots. Weights are constants at the top of the file. It refuses to run until the scGPT columns exist; `--dry-run --models geneformer,pca` tests it now and writes to `data/v2_dryrun/`.
+`src/build_v2.py` adds model evidence from `results/perturbation_scores.csv` to the v1 scoring: genes at or above the 90th detection-binned null percentile with a positive shift towards Healthy in both Geneformer and scGPT get a bonus within their tier. It also moves TNFSF15 and IL23R directly after the core approved group, and swaps the weakest DE-only genes for IBD genetic risk genes (Open Targets genetic association > 0.5, `results/ot_genetic_association_v2.csv`) expressed in the focus cells. Weights are constants at the top of the file. It refuses to run until the scGPT columns exist; `--dry-run --models geneformer,pca` tests it now and writes to `data/v2_dryrun/`.
 
 Groupings and thresholds are in `src/ibd/config.py`.
 

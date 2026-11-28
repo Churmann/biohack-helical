@@ -43,7 +43,7 @@ MODELS = {"geneformer": "", "scgpt": "_scgpt", "pca": "_pca"}  # model -> column
 CONVERGENT_MODELS = ["geneformer", "scgpt"]
 PCT_COLUMN = "null_percentile_binned"  # percentile vs nulls in the same detection bin (20 per bin)
 CONVERGENT_PCT = 90.0       # detection-matched null percentile, every model
-REQUIRE_POSITIVE_SHIFT = False  # True: also require the knockout to move cells towards Healthy in absolute terms
+REQUIRE_POSITIVE_SHIFT = True  # also require mean_shift > 0: the knockout moves cells towards Healthy in absolute terms
 STRONG_PCT = 95.0           # for replacing a slot from outside the list
 REQUIRE_CI_FOR_STRONG = True
 MAX_IDENTITY_LOSS = 0.05    # knockout may lose at most this share of cells' identity vs control
@@ -53,6 +53,16 @@ REORDER_APPROVED = False    # if False the approved sub-groups keep their clinic
 MAX_REPLACEMENTS = 2
 REPLACE_WITH = "convergent"  # "convergent" or "strong": which hits outside the list may take a slot
 PROTECT_GENETIC = True
+# Clinical targets placed directly after the core approved sub-groups, before 5-ASA/immunosuppressants.
+PROMOTE_AFTER_CORE = ["TNFSF15", "IL23R"]
+N_CORE_GROUPS = 2           # APPROVED_ORDER[0:2] are the core approved IBD mechanisms
+# IBD genetic risk genes replacing the weakest DE-only genes.
+GENETIC_FILE = RESULTS / "ot_genetic_association_v2.csv"  # Open Targets genetic association, CD or IBD
+MIN_GENETIC = 0.5
+MIN_FOCUS_PCT = 10.0        # % of cells expressing in at least one focus cell type
+GENETIC_PRIORITY = ["IL10RA", "IL10RB", "STAT3", "NKX2-3", "IRF5", "PTGER4", "SMAD3", "TNFAIP3", "IL18RAP"]
+GENETIC_REPLACEABLE = ["PTPN1", "ITGB5", "ITGA9", "CD274", "PDCD1LG2", "STAT2", "LYN", "ZFP36"]
+N_GENETIC_SWAPS = 8         # eligible GENETIC_PRIORITY genes first (by genetic score), then other eligible genes
 
 SCORES = RESULTS / "perturbation_scores.csv"
 
@@ -91,7 +101,7 @@ def model_evidence(scores: pd.DataFrame, models: list[str]) -> pd.DataFrame:
                                  .reindex(best.index).fillna(""),
         **{f"pct_{m}": best[f"{PCT_COLUMN}{MODELS[m]}"] for m in models},
     })
-    return out
+    return out, s.convergent
 
 
 def tier_of(row) -> int:
@@ -100,10 +110,14 @@ def tier_of(row) -> int:
     return len(v1.APPROVED_ORDER) + (0 if row.kind == "clinical" else 1)
 
 
-def order(top: pd.DataFrame) -> pd.DataFrame:
+def order(top: pd.DataFrame, promote: bool = True) -> pd.DataFrame:
     """Sort within tiers by score + model bonus; approved sub-groups keep their order unless REORDER_APPROVED."""
     t = top.copy()
-    t["v2_tier"] = [tier_of(r) for r in t.itertuples()]
+    t["v2_tier"] = [float(tier_of(r)) for r in t.itertuples()]
+    if promote:
+        for i, g in enumerate(PROMOTE_AFTER_CORE):
+            if g in t.index:
+                t.loc[g, "v2_tier"], t.loc[g, "tier_pos"] = N_CORE_GROUPS - 0.5, i
     t["v2_score"] = t.score + t.model_bonus
     fixed = (t.v2_tier < len(v1.APPROVED_ORDER)) & (not REORDER_APPROVED)
     t["fixed_pos"] = np.where(fixed, t.tier_pos, 0)
@@ -142,10 +156,10 @@ def main(models: list[str], dry_run: bool):
     res = v1.build(write=False, verbose=False)
     top = res["top"].copy()
     excluded = set(res["excl"].gene)
-    ev = model_evidence(scores, models)
+    ev, scores_conv = model_evidence(scores, models)
 
     # Invariant: with no bonus and no replacements, v2 ordering == v1 ordering.
-    chk = order(top.assign(model_bonus=0.0))
+    chk = order(top.assign(model_bonus=0.0), promote=False)
     assert list(chk.index) == list(top.index), "v2 ordering with zero bonus differs from top100_v1"
 
     def bonus(g):
@@ -154,6 +168,29 @@ def main(models: list[str], dry_run: bool):
         if ev.loc[g, "convergent"]:
             return MODEL_BONUS
         return SINGLE_MODEL_BONUS if ev.loc[g, "max_models_pass"] >= 1 else 0.0
+
+    # IBD genetic risk genes replace the weakest DE-only genes.
+    gen = pd.read_csv(GENETIC_FILE, index_col="gene")
+    cand = [g for g in gen.index[gen.genetic_score > MIN_GENETIC] if g not in top.index and g not in excluded]
+    gex = v1.expression(cand)
+    cand = [g for g in cand if g in gex.index and gex.loc[g, "max_pct_focus"] >= MIN_FOCUS_PCT]
+    pri = sorted([g for g in cand if g in GENETIC_PRIORITY], key=lambda g: -gen.loc[g, "genetic_score"])
+    rest = sorted([g for g in cand if g not in GENETIC_PRIORITY], key=lambda g: -gen.loc[g, "genetic_score"])
+    replaceable = top.loc[[g for g in GENETIC_REPLACEABLE if g in top.index]].sort_values(["score", "tiebreak"])
+    n_swap = min(N_GENETIC_SWAPS, len(replaceable), len(pri) + len(rest))
+    g_in = (pri + rest)[:n_swap]
+    g_out = list(replaceable.index[:n_swap])
+    gnew = res["de"].reindex(g_in).join(gex.loc[g_in]).join(gen[["genetic_score"]])
+    gnew["kind"], gnew["gene_class"] = "genetic_risk", [v1.gene_class(g) for g in g_in]
+    gnew["de_score"] = gnew.de_score.fillna(0)
+    gnew["s_de"], gnew["s_expr"] = v1.data_support(gnew)
+    gnew["data_support"] = gnew.s_de + gnew.s_expr
+    gnew["score"] = gnew.data_support + gnew.genetic_score
+    gnew["tier"], gnew["tier_pos"], gnew["tiebreak"] = len(v1.APPROVED_ORDER), 0, gnew.de_score
+    gnew["highest_phase"] = [res["clin"].loc[g, "highest_phase"] if g in res["clin"].index else np.nan for g in g_in]
+    gnew["reason"] = [v1.reason(r) for r in gnew.rename_axis("gene").reset_index().itertuples()]
+    top = pd.concat([top.drop(index=g_out), gnew])
+    genetic_unused = [g for g in pri if g not in g_in]
 
     # Replacements from outside the list.
     eligible = ev.index[ev.convergent if REPLACE_WITH == "convergent" else ev.strong]
@@ -176,12 +213,18 @@ def main(models: list[str], dry_run: bool):
     v2["rank_change"] = v2.v1_rank - v2["rank"]
     assert len(v2) == 100 and v2.index.is_unique
 
-    changes = ([dict(gene=g, change="out", v1_rank=int(v1_rank[g]), why="weakest non-clinical slot")
+    changes = ([dict(gene=g, change="out", v1_rank=int(v1_rank[g]), why="weakest DE-only gene, replaced by genetic risk gene")
+                for g in g_out]
+               + [dict(gene=g, change="in", v2_rank=int(v2.loc[g, "rank"]),
+                       why=f"IBD genetic risk gene (Open Targets {gen.loc[g, 'genetic_score']:.2f}, "
+                           f"{gex.loc[g, 'max_pct_focus']:.0f}% of {gex.loc[g, 'top_focus_cell_type']})") for g in g_in]
+               + [dict(gene=g, change="out", v1_rank=int(v1_rank[g]), why="weakest non-clinical slot")
                 for g in weakest.index]
                + [dict(gene=g, change="in", v2_rank=int(v2.loc[g, "rank"]),
                        why=f"strong convergent model hit ({ev.loc[g, 'best_cell_type']})") for g in incoming.index]
                + [dict(gene=g, change="moved", v1_rank=int(v2.loc[g, "v1_rank"]), v2_rank=int(v2.loc[g, "rank"]),
-                       why=("up: convergent model hit" if bool(v2.loc[g, "convergent"]) and v2.loc[g, "rank_change"] > 0
+                       why=("promoted after the core approved tier" if g in PROMOTE_AFTER_CORE
+                            else "up: convergent model hit" if bool(v2.loc[g, "convergent"]) and v2.loc[g, "rank_change"] > 0
                             else "shifted by other genes' bonus or replacements"))
                   for g in v2.index if pd.notna(v2.loc[g, "v1_rank"]) and v2.loc[g, "rank_change"] != 0])
     v2.rename_axis("gene")[["rank"]].reset_index()[["rank", "gene"]].to_csv(out_dir / "top100_v2.csv", index=False)
@@ -195,6 +238,8 @@ def main(models: list[str], dry_run: bool):
     pd.set_option("display.width", 220)
     print(f"models: {models}{' (DRY RUN)' if dry_run else ''}; scored genes: {len(ev)}, convergent: "
           f"{int(ev.convergent.sum())}, strong: {int(ev.strong.sum())}; replacements: {len(incoming)}")
+    print(f"convergent gene x cell-type hits: {int(scores_conv.sum())}; genetic candidates eligible: {len(cand)}; "
+          f"swapped in: {g_in}; priority genes not used: {genetic_unused}")
     print(pd.DataFrame(changes).to_string(index=False) if changes else "no changes")
     print(f"wrote {out_dir / 'top100_v2.csv'}")
 
