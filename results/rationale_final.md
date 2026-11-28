@@ -1,0 +1,19 @@
+**Data use**
+
+IBDverse ileum atlas, 343 donors. Macrophage and fibroblast donor pseudobulk was tested with DESeq2; hits must replicate from Discovery (171 donors) to Replication (172). Without chip-b donors, 930 of 938 hits (797 of 805 genes) were kept. Inflammatory myeloid share rises from 1.0% to 19.7% (median) in inflamed Discovery donors (odds ratio 7.9) and 1.7% to 17.4% in Replication (16.0). LIANA tested 12,363 ligand-receptor interactions; 208 were inflamed-specific in both cohorts, including IL10 to IL10RA/IL10RB.
+
+**Model use**
+
+Geneformer and scGPT ran 255 gene × cell-type knockouts. A convergent hit beats 90% of detection-matched random knockouts and moves cells toward healthy in both models: 9 passed, 4.25 expected by chance. Fine-tuned Geneformer (AUROC 0.81, 0.77 on held-out donors) lost to PCA (0.87, 0.81; Ahlmann-Eltze 2025). To validate the signal, 36 approved or Phase 3 targets were tested: they beat random knockouts (AUROC 0.60, 0.57) but not other candidates (0.52, 0.50), and PCA matched them. The 0.75 bonus therefore moved 6 genes up (RIPK1 24 ranks, CXCL10 23, IL1B 19, CD80 2, ICAM1 1, JUNB 1).
+
+**Ranking logic**
+
+Score = trial phase (Approved 9, Phase 3 5, Phase 2/3 4.5, Phase 2 4, Phase 1/2 3.5; clinical validation) + up to 2 for replicated DE (disease relevance) + up to 1 for expression (target present) + Open Targets genetic association for genetic-risk genes (Minikel 2024) + 0.5 for fibrosis genes (strictures) + 0.75 for a convergent knockout (unvalidated, so small). Tiers: approved core (1-14), Phase 3 TL1A/IL23R with genetic support (15-16), 5-ASA targets (17-20), genetic block (21-25), trial targets by score (26-89), non-clinical (90-100). To test whether genetic evidence is rewarded, the block promotes NOD2 (0.97), IL10RA (0.90) and IL10RB (0.80), the strongest Crohn's or monogenic IBD genes, and adds macrophage-expressed IRF5 (0.87) and PTGER4 (0.85). build_final.py regenerates the list; overrides.csv records every manual decision with its reason. NR1H4 (LY4395089, Phase 2, NCT07483099) and GPR35 (0.94) replaced CD14 and FCGR2A.
+
+**Expression filter**
+
+Genetic-only genes need ≥10% expression in a focus cell type (IRGM failed, 0.9%). 90 of 100 pass; the other 10 are trial targets acting on T cells, ILCs or endothelium (CD3E, S1PR1), scored on their best cell type. Knockouts needed ≥5% detection (195 tests skipped). Removed: 86 ribosomal, 37 mitochondrial, 37 translation-factor, 43 housekeeping and 6 interferon-effector genes, and 52 symptom or comorbidity drug targets. Avoided: IL-17 pathway (worsened Crohn's; Hueber 2012); ELANE, TLR7, GUCY2C (no real IBD trial).
+
+**Example target: PDE4B**
+
+Phase 3 (tetomilast). Expressed by 61% of CD163-hi macrophages, up 2.3-fold (Discovery) and 2.7-fold (Replication) when inflamed. Knockout percentiles in CD163-hi: Geneformer 95, scGPT 100, PCA 75. Not a model hit: its Geneformer shift points away from healthy. PDE4B sustains myeloid TNF (Jin & Conti 2002).
