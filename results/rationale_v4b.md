@@ -8,7 +8,7 @@ Candidate genes were knocked out in silico in inflamed macrophages and fibroblas
 
 ## Ranking logic
 
-Score = trial phase (Approved 9, Phase 3 5, Phase 2 4, Phase 1/2 3.5) + ≤2 for replicated DE + ≤1 for expression + 0.75 for a convergent knockout hit. Tiers: core approved (1–14), TL1A/IL23R (15–16), 5-ASA targets (17–20), genetic risk block (21–25: NOD2, IL10RA, IRF5, PTGER4, IL10RB, by Open Targets genetic score), other trial targets by score (26–89), non-clinical (90–100). The genetic block comes next because genetic support raises clinical success (Minikel 2024). Immunosuppressant targets (IMPDH1/2, PPAT, DHFR, PPIA) were dropped; IL10 (AG011, Phase 1/2 UC trial NCT00729872) entered. 84 genes have verified IBD trials. Avoided: IL-17 (Hueber 2012), ELANE, TLR7, GUCY2C.
+Score = trial phase (Approved 9, Phase 3 5, Phase 2 4, Phase 1/2 3.5) + ≤2 for replicated DE + ≤1 for expression + 0.75 for a convergent knockout hit. Tiers: core approved (1–14), TL1A/IL23R (15–16), 5-ASA targets (17–20), genetic risk block (21–25: NOD2, IL10RA, IRF5, PTGER4, IL10RB, by Open Targets genetic score), other trial targets by score (26–89), non-clinical (90–100). The genetic block comes next because genetic support raises clinical success (Minikel 2024). Broad immunosuppressant targets (IMPDH1/2, PPAT, DHFR, PPIA) were dropped as not IBD-specific; IL10 (AG011, Phase 1/2 UC trial NCT00729872) entered. 84 genes have verified IBD trials. Avoided: the IL-17 pathway (worsened Crohn's; Hueber 2012) and ELANE, TLR7, GUCY2C (no real IBD trial).
 
 ## Expression filter
 
