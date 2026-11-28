@@ -7,14 +7,20 @@ ITGB5,out,87.0,"weakest DE-only gene, replaced by genetic risk gene",
 LYN,out,86.0,"weakest DE-only gene, replaced by genetic risk gene",
 PTPN1,out,85.0,"weakest DE-only gene, replaced by genetic risk gene",
 ZFP36,out,84.0,"weakest DE-only gene, replaced by genetic risk gene",
-IL10RA,in,,"IBD genetic risk gene (Open Targets 0.90, 79% of Macrophages CD163-hi)",91.0
-SMAD3,in,,"IBD genetic risk gene (Open Targets 0.89, 34% of Fibroblasts)",93.0
-IRF5,in,,"IBD genetic risk gene (Open Targets 0.87, 25% of Macrophages CD163-hi)",94.0
-NKX2-3,in,,"IBD genetic risk gene (Open Targets 0.85, 44% of Fibroblasts)",95.0
-PTGER4,in,,"IBD genetic risk gene (Open Targets 0.85, 40% of Macrophages CCL3/4+ CXCL9/10+)",96.0
-IL10RB,in,,"IBD genetic risk gene (Open Targets 0.80, 17% of Macrophages CD163-hi)",98.0
-IL18RAP,in,,"IBD genetic risk gene (Open Targets 0.76, 16% of Monocytes S100A8/9+)",99.0
-TNFAIP3,in,,"IBD genetic risk gene (Open Targets 0.69, 87% of Macrophages CCL3/4+ CXCL9/10+)",90.0
+IL10RA,in,,"IBD genetic risk gene (Open Targets 0.90, 79% of Macrophages CD163-hi)",88.0
+SMAD3,in,,"IBD genetic risk gene (Open Targets 0.89, 34% of Fibroblasts)",92.0
+IRF5,in,,"IBD genetic risk gene (Open Targets 0.87, 25% of Macrophages CD163-hi)",93.0
+NKX2-3,in,,"IBD genetic risk gene (Open Targets 0.85, 44% of Fibroblasts)",94.0
+PTGER4,in,,"IBD genetic risk gene (Open Targets 0.85, 40% of Macrophages CCL3/4+ CXCL9/10+)",95.0
+IL10RB,in,,"IBD genetic risk gene (Open Targets 0.80, 17% of Macrophages CD163-hi)",97.0
+IL18RAP,in,,"IBD genetic risk gene (Open Targets 0.76, 16% of Monocytes S100A8/9+)",98.0
+TNFAIP3,in,,"IBD genetic risk gene (Open Targets 0.69, 87% of Macrophages CCL3/4+ CXCL9/10+)",87.0
+CEBPB,out,93.0,"weak DE-only gene, replaced by ROCK2 (fibrosis)",
+CD163,out,91.0,"weak DE-only gene, replaced by CTSK (fibrosis)",
+SYK,out,90.0,"weak DE-only gene, replaced by IL36R (fibrosis)",
+ROCK2,in,,"fibrosis/stricturing CD: RXC008 (gut-restricted ROCK inhibitor) Phase 2 in CD strictures, NCT07832435",90.0
+CTSK,in,,"fibrosis/stricturing CD: replicated fibroblast DE (collagen degradation), fibroblast-specific",89.0
+IL36R,in,,"fibrosis/stricturing CD: spesolimab Phase 2a in fibrostenotic CD, NCT05013385",100.0
 TNFSF15,moved,37.0,promoted after the core approved tier,15.0
 IL23R,moved,42.0,promoted after the core approved tier,16.0
 PTGS2,moved,15.0,shifted by other genes' bonus or replacements,17.0
@@ -82,9 +88,7 @@ JUNB,moved,92.0,up: convergent model hit,82.0
 LRRK2,moved,82.0,shifted by other genes' bonus or replacements,83.0
 FCGR2A,moved,83.0,shifted by other genes' bonus or replacements,84.0
 AXL,moved,89.0,shifted by other genes' bonus or replacements,85.0
-SYK,moved,90.0,shifted by other genes' bonus or replacements,86.0
-CD163,moved,91.0,shifted by other genes' bonus or replacements,87.0
-CEBPB,moved,93.0,shifted by other genes' bonus or replacements,88.0
-PTPN22,moved,94.0,shifted by other genes' bonus or replacements,89.0
-NOD2,moved,98.0,shifted by other genes' bonus or replacements,92.0
-CARD9,moved,99.0,shifted by other genes' bonus or replacements,97.0
+PTPN22,moved,94.0,shifted by other genes' bonus or replacements,86.0
+NOD2,moved,98.0,shifted by other genes' bonus or replacements,91.0
+CARD9,moved,99.0,shifted by other genes' bonus or replacements,96.0
+ATG16L1,moved,100.0,shifted by other genes' bonus or replacements,99.0

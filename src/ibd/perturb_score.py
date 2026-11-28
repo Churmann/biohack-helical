@@ -15,9 +15,11 @@ Null comparison, within cell type:
 Identity check: the share of knocked-out cells whose nearest unperturbed cell-type
 centroid is still their own type, against the same share for the unedited control cells.
 
-Convergent model hit: null_percentile_binned >= 90 in both Geneformer and scGPT.
+Convergent model hit: null_percentile_binned >= 90 AND mean_shift > 0, in both Geneformer and
+scGPT (a gene that beats the nulls but still moves cells away from Healthy is not a hit).
 
 Usage: python -m ibd.perturb_score <geneformer.npy> <scgpt.npy>
+       python -m ibd.perturb_score --recount    # reapply the hit rule to the saved scores only
 """
 
 import sys
@@ -35,6 +37,24 @@ H5AD_SCGPT = ROOT / "data" / "perturb" / "perturb_ko_discovery_null100_scgpt.h5a
 N_BOOT = 2000
 SEED = 20261128
 HIT_PCT = 90
+
+
+def convergent_hit(df: pd.DataFrame) -> pd.Series:
+    return np.logical_and.reduce([(df[f"null_percentile_binned{sx}"] >= HIT_PCT) & (df[f"mean_shift{sx}"] > 0)
+                                  for sx in ("", "_scgpt")])
+
+
+def recount():
+    for name in ("perturbation_scores.csv", "perturbation_null_scores.csv"):
+        # Rewrite only the last column as text, so every other value keeps its saved formatting.
+        path = RESULTS / name
+        df = pd.read_csv(path)
+        assert df.columns[-1] == "convergent_hit"
+        old, hit = int(df.convergent_hit.sum()), convergent_hit(df)
+        lines = path.read_text().splitlines()
+        lines[1:] = [l.rsplit(",", 1)[0] + f",{bool(h)}" for l, h in zip(lines[1:], hit)]
+        path.write_text("\n".join(lines) + "\n")
+        print(f"{name}: convergent hits {old} -> {int(hit.sum())}")
 
 
 def cos_dist(X, c):
@@ -169,7 +189,7 @@ def main(gf_path: str, scgpt_path: str):
     m = m.merge(design, on=["cell_type", "perturbation"])
     top = set(pd.read_csv(RESULTS / "top100_v1.csv").gene)
     m["source"] = np.where(m.is_null, "null", np.where(m.gene.isin(top), "top100_v1", "clinical_next50"))
-    m["convergent_hit"] = (m.null_percentile_binned >= HIT_PCT) & (m.null_percentile_binned_scgpt >= HIT_PCT)
+    m["convergent_hit"] = convergent_hit(m)
 
     genes = m[~m.is_null].sort_values(["cell_type", "mean_shift"], ascending=[True, False])
     cols = (["gene", "cell_type", "source", "mean_shift", "ci_low", "ci_high", "n_donors", "n_cells",
@@ -184,4 +204,7 @@ def main(gf_path: str, scgpt_path: str):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1:] == ["--recount"]:
+        recount()
+    else:
+        main(sys.argv[1], sys.argv[2])

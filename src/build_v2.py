@@ -63,6 +63,14 @@ MIN_FOCUS_PCT = 10.0        # % of cells expressing in at least one focus cell t
 GENETIC_PRIORITY = ["IL10RA", "IL10RB", "STAT3", "NKX2-3", "IRF5", "PTGER4", "SMAD3", "TNFAIP3", "IL18RAP"]
 GENETIC_REPLACEABLE = ["PTPN1", "ITGB5", "ITGA9", "CD274", "PDCD1LG2", "STAT2", "LYN", "ZFP36"]
 N_GENETIC_SWAPS = 8         # eligible GENETIC_PRIORITY genes first (by genetic score), then other eligible genes
+# Fibrosis / stricturing CD coverage (results/fibrosis_clinical_targets.csv, fibrosis_fibroblast_de.csv):
+# (out, in, fibrosis evidence term added to v1 data support, why).
+FIBROSIS_SWAPS = [
+    ("CEBPB", "ROCK2", 1.0, "RXC008 (gut-restricted ROCK inhibitor) Phase 2 in CD strictures, NCT07832435"),
+    ("CD163", "CTSK", 0.5, "replicated fibroblast DE (collagen degradation), fibroblast-specific"),
+    ("SYK", "IL36R", 1.0, "spesolimab Phase 2a in fibrostenotic CD, NCT05013385"),
+]
+ALIAS = {"IL36R": "IL1RL2"}  # drug-target symbol -> atlas symbol
 
 SCORES = RESULTS / "perturbation_scores.csv"
 
@@ -192,6 +200,25 @@ def main(models: list[str], dry_run: bool):
     top = pd.concat([top.drop(index=g_out), gnew])
     genetic_unused = [g for g in pri if g not in g_in]
 
+    # Fibrosis swaps: fixed pairs, scored like the genetic genes (v1 data support + evidence term).
+    f_out = [o for o, *_ in FIBROSIS_SWAPS]
+    assert all(o in top.index and top.loc[o, "kind"] == "disease_DE" for o in f_out), "fibrosis swap-out not a DE-only gene"
+    f_in = [i for _, i, *_ in FIBROSIS_SWAPS]
+    fex = v1.expression([ALIAS.get(g, g) for g in f_in]).rename(index={v: k for k, v in ALIAS.items()})
+    fnew = res["de"].reindex([ALIAS.get(g, g) for g in f_in]).set_axis(f_in).join(fex)
+    fnew["kind"], fnew["gene_class"] = "fibrosis", [v1.gene_class(g) for g in f_in]
+    fnew["de_score"] = fnew.de_score.fillna(0)
+    fnew["s_de"], fnew["s_expr"] = v1.data_support(fnew)
+    fnew["data_support"] = fnew.s_de + fnew.s_expr
+    fnew["fibrosis_score"] = [w for *_, w, _ in FIBROSIS_SWAPS]
+    fnew["score"] = fnew.data_support + fnew.fibrosis_score
+    fnew["tier"], fnew["tier_pos"], fnew["tiebreak"] = len(v1.APPROVED_ORDER), 0, fnew.de_score
+    fnew["highest_phase"] = [res["clin"].loc[g, "highest_phase"] if g in res["clin"].index else np.nan for g in f_in]
+    fnew["reason"] = [f"fibrosis/stricturing CD: {why}; expr: {fex.loc[g, 'top_cell_type']} "
+                      f"{fex.loc[g, 'max_pct_expressing']:.0f}%, Fibroblasts-focus {fex.loc[g, 'max_pct_focus']:.0f}%"
+                      for (_, g, _, why) in FIBROSIS_SWAPS]
+    top = pd.concat([top.drop(index=f_out), fnew])
+
     # Replacements from outside the list.
     eligible = ev.index[ev.convergent if REPLACE_WITH == "convergent" else ev.strong]
     outside = [g for g in eligible if g not in top.index and g not in excluded]
@@ -199,7 +226,7 @@ def main(models: list[str], dry_run: bool):
     if len(incoming):
         incoming = incoming.assign(model_bonus=[bonus(g) for g in incoming.index])
         incoming = incoming.sort_values("score", ascending=False).head(MAX_REPLACEMENTS)
-    protect = {"genetic_risk"} if PROTECT_GENETIC else set()
+    protect = {"genetic_risk", "fibrosis"} if PROTECT_GENETIC else set()
     slots = top[(top.kind != "clinical") & ~top.kind.isin(protect)].copy()
     slots["model_bonus"] = [bonus(g) for g in slots.index]
     slots = slots[~slots.index.isin(ev.index[ev.convergent])]  # a convergent gene keeps its slot
@@ -218,6 +245,10 @@ def main(models: list[str], dry_run: bool):
                + [dict(gene=g, change="in", v2_rank=int(v2.loc[g, "rank"]),
                        why=f"IBD genetic risk gene (Open Targets {gen.loc[g, 'genetic_score']:.2f}, "
                            f"{gex.loc[g, 'max_pct_focus']:.0f}% of {gex.loc[g, 'top_focus_cell_type']})") for g in g_in]
+               + [dict(gene=o, change="out", v1_rank=int(v1_rank[o]), why=f"weak DE-only gene, replaced by {i} (fibrosis)")
+                  for o, i, *_ in FIBROSIS_SWAPS]
+               + [dict(gene=i, change="in", v2_rank=int(v2.loc[i, "rank"]), why=f"fibrosis/stricturing CD: {why}")
+                  for _, i, _, why in FIBROSIS_SWAPS]
                + [dict(gene=g, change="out", v1_rank=int(v1_rank[g]), why="weakest non-clinical slot")
                 for g in weakest.index]
                + [dict(gene=g, change="in", v2_rank=int(v2.loc[g, "rank"]),
