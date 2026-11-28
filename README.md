@@ -1,5 +1,38 @@
 # biohack-helical
 
+## Submission: IBD top 100 targets
+
+The submitted list is **`results/top100_final.csv`** (rank, gene), with its rationale in **`results/rationale_final.md`**. Scores, tiers and evidence for each gene are in `results/top100_final_details.csv`.
+
+The list is rebuilt in one step from the evidence tables plus every hand decision in `results/overrides.csv` (one row per decision, with its reason and source):
+
+```bash
+python src/build_final.py --allow-change
+```
+
+The script first checks that the `v4b`-stage overrides reproduce `results/top100_v4b.csv` exactly. It then applies the `final`-stage rows. To change the list, edit `overrides.csv`, not the script.
+
+| Ranks | Tier |
+|---|---|
+| 1–14 | Approved core IBD mechanisms (anti-TNF, IL-23/IL-12, JAK, integrins, S1P, corticosteroids) |
+| 15–16 | Phase 3 TL1A (TNFSF15) and IL23R, both with genetic support |
+| 17–20 | 5-ASA targets |
+| 21–25 | Genetic risk block (NOD2, IL10RA, IRF5, PTGER4, IL10RB), sorted by Open Targets genetic association |
+| 26–89 | Other trial targets, by score + knockout bonus |
+| 90–100 | Non-clinical genes (genetic risk, replicated disease DE, fibrosis), by score + knockout bonus |
+
+### How we got here
+
+- **v1**: first submission. Clinical targets scored by trial phase + data support, plus replicated disease-DE genes (`src/ibd/submission_v1.py`; changes: `results/top100_v1_swaps.csv`).
+- **v2**: clinical-first. Adds the convergent knockout bonus, places TL1A/IL23R after the approved core, and adds genetic risk and fibrosis genes (`src/build_v2.py`; changes: `results/top100_v2_changes.csv`).
+- **v3**: higher clinical share. Demotes targets with no real IBD trial and adds verified trial targets (`src/build_v3.py`; changes: `results/top100_v3_changes.csv`).
+- **v4 / v4b**: genetics-forward test submission, which scored 2nd on the leaderboard. v4 drops antimetabolite and calcineurin targets for IL10 and genetic risk genes. v4b orders the same genes by tier, with the genetic risk block at 21–25 (`src/build_v4.py`, `src/build_v4b.py`; changes: the `v3_rank` / `v4_rank` and `rank_change` columns of `results/top100_v4_details.csv` and `results/top100_v4b_details.csv`).
+- **final**: v4b plus two coverage swaps. NR1H4 (FXR agonist LY4395089, Phase 2 in Crohn's disease) replaces CD14, and GPR35 (IBD genetic risk gene, 0.94) replaces FCGR2A. Two other planned swaps (NFE2L2, FZD5) were not made because their drugs have no registered trial (`src/build_final.py`; changes: `final`-stage rows of `results/overrides.csv`, and the `v4b_rank` / `rank_change` columns of `results/top100_final_details.csv`).
+
+Ranks 1–25 are identical in v4b and final.
+
+## Single-cell embedding pipeline (`src/scpipe`)
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Churmann/biohack-helical/blob/master/notebooks/demo.ipynb)
 
 A small pipeline for probing single-cell foundation-model embeddings, built on [helical](https://github.com/helicalAI/helical). It takes an AnnData file of raw counts and embeds the cells with **Geneformer** or **scGPT**. It then scores the embeddings with a logistic-regression probe against a **PCA baseline**, using a donor-aware train/test split.
@@ -96,6 +129,11 @@ Notes:
 ```
 src/scpipe/          pipeline (data.py, embed.py, evaluate.py, plotting.py)
 notebooks/demo.ipynb pbmc3k demo, executed with outputs
+src/ibd/             IBDverse DE, knockout screen, fine-tuning and v1 scripts
+src/build_v2.py ... build_v4b.py   intermediate list versions
+src/build_final.py   submitted list, from results/overrides.csv
+notebooks/ibd_pipeline.ipynb       IBD pipeline walkthrough, ending with the final list
+results/             all outputs; submission = top100_final.csv + rationale_final.md
 smoke_test_geneformer.py
 requirements.txt
 ```
@@ -113,12 +151,13 @@ Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (f
 | `top100.py` | `results/replicated_hits.csv`, `results/top100_baseline.csv`: hits significant in Discovery and replicated, ranked by summed Stouffer z |
 | `atlas_expression.py` | `data/atlas_expression_by_label.h5ad`: % expressing and mean CP10k per gene in all 57 cell types |
 | `submission_v1.py` | `results/top100_v1.csv` (rank, gene) and `results/top100_v1_details.csv`: clinical targets from `results/clinical_targets.csv` scored by phase + data support, plus replicated disease-DE genes; `results/pathway_coverage_v1.csv` |
-
 | `enrichment_v1.py` | `results/enrichment_v1.csv`, `results/figures/fig_d_enrichment_top15.png`: Reactome and GO BP over-representation in top100_v1 (gene-set GMTs from Enrichr's library download in `data/genesets/`; background = genes detected in ≥1% of cells of any cell type) |
 | `figure_perturbation.py` | `results/figures/fig_e_perturbation_vs_nulls.png`: knockout shift against detection-binned nulls, Geneformer vs scGPT, convergent hits labelled |
 | `figures_v1.py` | `results/figures/`: volcano plots (CD163-hi, fibroblasts), top100 composition and pathway coverage, PDE4B per donor |
 
 `src/build_v2.py` adds model evidence from `results/perturbation_scores.csv` to the v1 scoring: genes at or above the 90th detection-binned null percentile with a positive shift towards Healthy in both Geneformer and scGPT get a bonus within their tier. It also moves TNFSF15 and IL23R directly after the core approved group, and swaps the weakest DE-only genes for IBD genetic risk genes (Open Targets genetic association > 0.5, `results/ot_genetic_association_v2.csv`) expressed in the focus cells. Weights are constants at the top of the file. It refuses to run until the scGPT columns exist; `--dry-run --models geneformer,pca` tests it now and writes to `data/v2_dryrun/`.
+
+v2 is an intermediate version. `src/build_v3.py`, `src/build_v4.py` and `src/build_v4b.py` each build on the previous list and leave earlier files unchanged. `src/build_final.py` replaces that chain as the definition of the submitted list (see [Submission](#submission-ibd-top-100-targets)). In the final list, the 0.75 knockout bonus moves 6 genes: RIPK1 up 24 ranks, CXCL10 23, IL1B 19, CD80 2, ICAM1 1 and JUNB 1.
 
 ### Fine-tuned Geneformer classifiers
 
@@ -153,4 +192,4 @@ No screen ranks known IBD drug targets above the other tested genes, with or wit
 
 Groupings and thresholds are in `src/ibd/config.py`.
 
-`notebooks/ibd_pipeline.ipynb` walks through the whole pipeline in order, loading the saved results (design, replicated DE, clinical target filtering, v1 scoring, the knockout screen and the final top100_v2) without recomputing anything.
+`notebooks/ibd_pipeline.ipynb` walks through the whole pipeline in order, loading the saved results (design, replicated DE, clinical target filtering, v1 scoring, the knockout screen, the intermediate top100_v2, fine-tuning, the positive-control check and, in section 10, the submitted `top100_final`) without recomputing anything.
