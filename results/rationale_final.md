@@ -12,7 +12,7 @@ Score = trial phase (Approved 9, Phase 3 5, Phase 2/3 4.5, Phase 2 4, Phase 1/2 
 
 **Expression filter**
 
-Genetic-only genes need ≥10% expression in a focus cell type (IRGM failed, 0.9%). 90 of 100 pass; the other 10 are kept on clinical evidence: drugs acting on T cells, ILCs or endothelium (CD3E, CCR9, IL23R, S1PR1, S1PR5, MADCAM1), low-abundance cytokine transcripts (IL23A, IL12A, IL12B) and IL36R (4% of fibroblasts). Knockouts needed ≥5% detection (195 tests skipped). Removed: 86 ribosomal, 37 mitochondrial, 37 translation-factor, 43 housekeeping and 6 interferon-effector genes, and 51 off-mechanism or redundant drug targets (e.g. acid suppression, analgesics, antidepressants; CRBN, also in that file, was later restored). Avoided: IL-17 pathway (worsened Crohn's; Hueber 2012); ELANE, TLR7, GUCY2C (no real IBD trial).
+Genetic-only genes need ≥10% expression in a focus cell type (IRGM failed, 0.9%). 90 of 100 pass; the other 10 are kept on clinical evidence: drugs acting on T cells, ILCs or endothelium (CD3E, CCR9, IL23R, S1PR1, S1PR5, MADCAM1), low-abundance cytokine transcripts (IL23A, IL12A, IL12B) and IL36R (4% of fibroblasts). Knockouts needed ≥5% detection (195 tests skipped). Removed: 86 ribosomal, 37 mitochondrial, 37 translation-factor, 43 housekeeping and 6 interferon-effector genes, and 51 off-mechanism or redundant drug targets (e.g. acid suppression, analgesics, antidepressants; CRBN, first removed, was later restored as thalidomide's direct target). Avoided: IL-17 pathway (worsened Crohn's; Hueber 2012); ELANE, TLR7, GUCY2C (no real IBD trial).
 
 **Example target: PDE4B**
 
