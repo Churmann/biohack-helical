@@ -9,7 +9,7 @@ About 420 spoken words. Figures are in `results/figures/`. Every number matches 
 | 0:50–1:35 | Models | `fig_e_perturbation_vs_nulls.png` |
 | 1:35–2:15 | Ranking | Slide with the score formula and tiers |
 | 2:15–2:45 | Example target: PDE4B | `fig_c_pde4b_by_donor.png` |
-| 2:45–3:00 | Close | Terminal running `python src/build_final.py`, then the GitHub page |
+| 2:45–3:00 | Close | Terminal running `python src/build_final.py --allow-change`, then the GitHub page |
 
 ---
 
@@ -21,12 +21,12 @@ About 420 spoken words. Figures are in `results/figures/`. Every number matches 
 ## 0:20–0:50 · Data
 **Show:** `fig_a_volcano_cd163hi_fibroblasts.png`, then `fig_b_composition_pathways.png`, then `fig_f_ligand_receptor.png`.
 
-> The atlas covers 343 donors. We summed each donor's cells, so we compare people, not single cells, adjusting for age, sex and sequencing chemistry. A gene counts only if it changes in 171 discovery donors and again in 172 replication donors. Without one older chemistry, 930 of 938 hits held. Inflammatory myeloid cells rise from 1% to 20%, with odds ratios of 7.9 and 16. And IL-10 reaches its receptors, IL10RA and IL10RB, only in inflamed tissue.
+> The atlas covers 343 donors. We summed each donor's cells, so we compare people, not single cells, adjusting for age, sex and sequencing chemistry. A gene counts only if it changes in 171 discovery donors and again in 172 replication donors. Without one older chemistry, 930 of 938 hits held. Inflammatory cells rise from 1% to 20% of myeloid cells, with odds ratios of 7.9 and 16. And IL-10 signalling to its receptors, IL10RA and IL10RB, is stronger in inflamed tissue in both cohorts.
 
 ## 0:50–1:35 · Models
 **Show:** `fig_e_perturbation_vs_nulls.png`. Point to the convergent hits above the 90th-percentile ticks.
 
-> Next, foundation models: networks pretrained on millions of cells. With Geneformer and scGPT, we knocked genes out of inflamed cells in silico and asked if the cells moved toward healthy. Each knockout had to beat random genes detected at the same rate, in both models. Nine passed, where chance gives 4.25. Fine-tuned Geneformer scored 0.81 and 0.77, but a simple PCA baseline scored 0.87 and 0.81. So we tested the models before trusting them. Approved drug targets beat random genes, but not our other candidates, and PCA did as well. So the models only break ties. Their bonus moved six genes up: RIPK1, CXCL10, IL1B, CD80, ICAM1 and JUNB.
+> Next, foundation models: networks pretrained on millions of cells. With Geneformer and scGPT, we knocked genes out of inflamed cells in silico and asked if the cells moved toward healthy. Each knockout had to beat random genes detected at the same rate, in both models. Nine passed, where chance gives 4.25. At telling inflamed from healthy cells in new donors, fine-tuned Geneformer scored 0.81 and 0.77, but a simple PCA baseline scored 0.87 and 0.81. So we tested the models before trusting them. Approved drug targets beat random genes, but not our other candidates, and PCA did as well. So the models only break ties. Their bonus moved six genes up: RIPK1, CXCL10, IL1B, CD80, ICAM1 and JUNB.
 
 ## 1:35–2:15 · Ranking
 **Show:** slide with the score formula and the tier boundaries.
