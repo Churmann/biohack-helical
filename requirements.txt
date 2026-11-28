@@ -8,3 +8,7 @@ anndata>=0.12
 scikit-learn>=1.9
 umap-learn>=0.6
 matplotlib>=3.11
+
+# Pseudobulk DE (src/ibd). 0.5.4 is the newest release compatible with helical's pandas/scipy pins.
+pydeseq2==0.5.4
+statsmodels>=0.14

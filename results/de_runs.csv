@@ -1,0 +1,51 @@
+analysis,group,cohort,contrast,design,n_genes,n_Healthy,n_CD_uninflamed,n_CD_inflamed,n_padj_lt_0_05,file
+main,Fibroblasts,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,6445,29.0,14.0,15,206,main__Fibroblasts__Discovery__CD_inflamed_vs_Healthy.csv.gz
+main,Fibroblasts,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,6445,29.0,14.0,15,1,main__Fibroblasts__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+main,Fibroblasts,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,6445,29.0,14.0,15,27,main__Fibroblasts__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Fibroblasts,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + condition,6437,29.0,14.0,11,237,no_chipb__Fibroblasts__Discovery__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Fibroblasts,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,6437,29.0,14.0,11,1,no_chipb__Fibroblasts__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Fibroblasts,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,6437,29.0,14.0,11,37,no_chipb__Fibroblasts__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+main,Fibroblasts,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,6988,29.0,8.0,18,125,main__Fibroblasts__Replication__CD_inflamed_vs_Healthy.csv.gz
+main,Fibroblasts,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,6988,29.0,8.0,18,1,main__Fibroblasts__Replication__CD_uninflamed_vs_Healthy.csv.gz
+main,Fibroblasts,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,6988,29.0,8.0,18,1,main__Fibroblasts__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Fibroblasts,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + condition,7005,29.0,7.0,16,118,no_chipb__Fibroblasts__Replication__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Fibroblasts,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,7005,29.0,7.0,16,0,no_chipb__Fibroblasts__Replication__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Fibroblasts,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,7005,29.0,7.0,16,0,no_chipb__Fibroblasts__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+main,Macrophages CD163-lo,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,1805,62.0,24.0,24,187,main__Macrophages_CD163_lo__Discovery__CD_inflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-lo,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,1805,62.0,24.0,24,59,main__Macrophages_CD163_lo__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-lo,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,1805,62.0,24.0,24,0,main__Macrophages_CD163_lo__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Macrophages CD163-lo,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + condition,1890,62.0,22.0,18,201,no_chipb__Macrophages_CD163_lo__Discovery__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-lo,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,1890,62.0,22.0,18,52,no_chipb__Macrophages_CD163_lo__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-lo,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,1890,62.0,22.0,18,0,no_chipb__Macrophages_CD163_lo__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+main,Macrophages CD163-lo,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,2286,63.0,16.0,31,219,main__Macrophages_CD163_lo__Replication__CD_inflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-lo,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,2286,63.0,16.0,31,0,main__Macrophages_CD163_lo__Replication__CD_uninflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-lo,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,2286,63.0,16.0,31,41,main__Macrophages_CD163_lo__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Macrophages CD163-lo,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + condition,2219,61.0,15.0,24,213,no_chipb__Macrophages_CD163_lo__Replication__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-lo,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,2219,61.0,15.0,24,0,no_chipb__Macrophages_CD163_lo__Replication__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-lo,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,2219,61.0,15.0,24,25,no_chipb__Macrophages_CD163_lo__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+main,Macrophages CD163-hi,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,9081,42.0,23.0,18,1040,main__Macrophages_CD163_hi__Discovery__CD_inflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-hi,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,9081,42.0,23.0,18,41,main__Macrophages_CD163_hi__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-hi,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,9081,42.0,23.0,18,102,main__Macrophages_CD163_hi__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Macrophages CD163-hi,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + condition,9175,42.0,21.0,16,1054,no_chipb__Macrophages_CD163_hi__Discovery__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-hi,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,9175,42.0,21.0,16,39,no_chipb__Macrophages_CD163_hi__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-hi,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,9175,42.0,21.0,16,143,no_chipb__Macrophages_CD163_hi__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+main,Macrophages CD163-hi,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,9239,43.0,13.0,28,1455,main__Macrophages_CD163_hi__Replication__CD_inflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-hi,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,9239,43.0,13.0,28,16,main__Macrophages_CD163_hi__Replication__CD_uninflamed_vs_Healthy.csv.gz
+main,Macrophages CD163-hi,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,9239,43.0,13.0,28,50,main__Macrophages_CD163_hi__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Macrophages CD163-hi,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + condition,9200,43.0,12.0,23,1405,no_chipb__Macrophages_CD163_hi__Replication__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-hi,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,9200,43.0,12.0,23,13,no_chipb__Macrophages_CD163_hi__Replication__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages CD163-hi,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,9200,43.0,12.0,23,31,no_chipb__Macrophages_CD163_hi__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+main,Macrophages ITGA4+,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,9088,19.0,17.0,23,423,main__Macrophages_ITGA4__Discovery__CD_inflamed_vs_Healthy.csv.gz
+main,Macrophages ITGA4+,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,9088,19.0,17.0,23,37,main__Macrophages_ITGA4__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+main,Macrophages ITGA4+,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,9088,19.0,17.0,23,28,main__Macrophages_ITGA4__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Macrophages ITGA4+,Discovery,CD_inflamed_vs_Healthy,~ age_c + sex + condition,8739,19.0,15.0,17,463,no_chipb__Macrophages_ITGA4__Discovery__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages ITGA4+,Discovery,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,8739,19.0,15.0,17,18,no_chipb__Macrophages_ITGA4__Discovery__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages ITGA4+,Discovery,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,8739,19.0,15.0,17,70,no_chipb__Macrophages_ITGA4__Discovery__CD_inflamed_vs_CD_uninflamed.csv.gz
+main,Macrophages ITGA4+,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + chip_version + condition,10015,16.0,14.0,32,61,main__Macrophages_ITGA4__Replication__CD_inflamed_vs_Healthy.csv.gz
+main,Macrophages ITGA4+,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + chip_version + condition,10015,16.0,14.0,32,4,main__Macrophages_ITGA4__Replication__CD_uninflamed_vs_Healthy.csv.gz
+main,Macrophages ITGA4+,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + chip_version + condition,10015,16.0,14.0,32,106,main__Macrophages_ITGA4__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+no_chipb,Macrophages ITGA4+,Replication,CD_inflamed_vs_Healthy,~ age_c + sex + condition,9941,16.0,13.0,25,58,no_chipb__Macrophages_ITGA4__Replication__CD_inflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages ITGA4+,Replication,CD_uninflamed_vs_Healthy,~ age_c + sex + condition,9941,16.0,13.0,25,3,no_chipb__Macrophages_ITGA4__Replication__CD_uninflamed_vs_Healthy.csv.gz
+no_chipb,Macrophages ITGA4+,Replication,CD_inflamed_vs_CD_uninflamed,~ age_c + sex + condition,9941,16.0,13.0,25,32,no_chipb__Macrophages_ITGA4__Replication__CD_inflamed_vs_CD_uninflamed.csv.gz
+paired,Inflammatory myeloid vs resident macrophages (CD_inflamed),Discovery,Inflammatory_myeloid_vs_Resident_macrophages,~ individual_id + cell_group,4966,,,20,3883,paired__CD_inflamed_myeloid__Discovery__Inflammatory_myeloid_vs_Resident_macrophages.csv.gz
+paired,Inflammatory myeloid vs resident macrophages (CD_inflamed),Replication,Inflammatory_myeloid_vs_Resident_macrophages,~ individual_id + cell_group,6759,,,22,5761,paired__CD_inflamed_myeloid__Replication__Inflammatory_myeloid_vs_Resident_macrophages.csv.gz

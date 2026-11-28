@@ -1,0 +1,19 @@
+cohort,test,group,n_donors,median,q25,q75,frac_donors_gt_10pct,p,odds_ratio,or_ci_low,or_ci_high,formula
+Discovery,summary,Healthy,101,0.009523809523809525,0.0,0.030303030303030304,0.04950495049504951,,,,,
+Discovery,summary,CD_uninflamed,28,0.026819923371647507,0.005967092719440717,0.08040816326530612,0.21428571428571427,,,,,
+Discovery,summary,CD_inflamed,28,0.19728446581390424,0.05085668307459296,0.3798032311023341,0.6785714285714286,,,,,
+Discovery,mann_whitney,CD_inflamed_vs_Healthy,129,,,,,2.209201783012634e-09,,,,
+Discovery,mann_whitney,CD_uninflamed_vs_Healthy,129,,,,,0.004954572309316501,,,,
+Discovery,mann_whitney,CD_inflamed_vs_CD_uninflamed,56,,,,,0.0011679578056843114,,,,
+Discovery,quasibinomial_glm,CD_inflamed_vs_Healthy,154,,,,,2.0551211055663293e-05,7.945587916360439,3.0610897484138664,20.624147779177555,"proportion ~ C(condition, Treatment('Healthy')) + age_c + sex + chip_version"
+Discovery,quasibinomial_glm,CD_uninflamed_vs_Healthy,154,,,,,0.8734113611817431,1.0925363934579286,0.36780312460119774,3.2453116659198997,"proportion ~ C(condition, Treatment('Healthy')) + age_c + sex + chip_version"
+Discovery,quasibinomial_glm,CD_inflamed_vs_CD_uninflamed,154,,,,,2.8217449921396484e-06,7.272607085620551,3.170143233707002,16.684045458719055,"proportion ~ C(condition, Treatment('CD_uninflamed')) + age_c + sex + chip_version"
+Replication,summary,Healthy,103,0.016666666666666666,0.0,0.043961352657004835,0.14563106796116504,,,,,
+Replication,summary,CD_uninflamed,19,0.013824884792626729,0.00793241695303551,0.07981402557148393,0.2631578947368421,,,,,
+Replication,summary,CD_inflamed,35,0.17424242424242425,0.03245439642844686,0.5563598718496704,0.6285714285714286,,,,,
+Replication,mann_whitney,CD_inflamed_vs_Healthy,138,,,,,1.331615225573465e-07,,,,
+Replication,mann_whitney,CD_uninflamed_vs_Healthy,122,,,,,0.3949346861372728,,,,
+Replication,mann_whitney,CD_inflamed_vs_CD_uninflamed,54,,,,,0.008603115364942003,,,,
+Replication,quasibinomial_glm,CD_inflamed_vs_Healthy,155,,,,,2.7634801160905502e-12,16.00691294710866,7.355112177689992,34.835806158538546,"proportion ~ C(condition, Treatment('Healthy')) + age_c + sex + chip_version"
+Replication,quasibinomial_glm,CD_uninflamed_vs_Healthy,155,,,,,0.0006058895652695991,4.917865474214299,1.9786252837396714,12.22333557608127,"proportion ~ C(condition, Treatment('Healthy')) + age_c + sex + chip_version"
+Replication,quasibinomial_glm,CD_inflamed_vs_CD_uninflamed,155,,,,,0.00019402459495324078,3.2548496966899974,1.7497507398113719,6.0546032683404025,"proportion ~ C(condition, Treatment('CD_uninflamed')) + age_c + sex + chip_version"

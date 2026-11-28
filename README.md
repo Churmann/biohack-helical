@@ -99,3 +99,17 @@ notebooks/demo.ipynb pbmc3k demo, executed with outputs
 smoke_test_geneformer.py
 requirements.txt
 ```
+
+## IBDverse pseudobulk DE baseline (`src/ibd`)
+
+Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (fibroblasts, macrophages, monocytes), split by donor cohort (Discovery, then Replication). Run from the repo root, in order:
+
+| Script | Output |
+|---|---|
+| `design_check.py` | `results/design_*.csv`: donors per label × condition × cohort, covariate confounding |
+| `pseudobulk.py` | `data/pseudobulk_focus_by_donor_label.h5ad`: summed counts per donor × label |
+| `de.py` | `results/de/*.csv.gz`, `results/de_runs.csv`: PyDESeq2, `~ age + sex + chip_version + condition` for Fibroblasts and Macrophages CD163-lo / CD163-hi / ITGA4+, with and without chip-b donors; plus inflammatory myeloid vs resident macrophages, paired by donor, in CD_inflamed donors |
+| `abundance.py` | `results/abundance_inflammatory_myeloid_*.csv`: inflammatory myeloid share of all macrophages and monocytes per donor |
+| `top100.py` | `results/replicated_hits.csv`, `results/top100_baseline.csv`: hits significant in Discovery and replicated, ranked by summed Stouffer z |
+
+Groupings and thresholds are in `src/ibd/config.py`.
