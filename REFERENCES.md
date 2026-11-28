@@ -38,7 +38,14 @@ Each entry gives the paper, its DOI, and the pipeline step it supports. Citation
 - **Kedzierska et al. (2025).** Zero-shot evaluation reveals limitations of single-cell foundation models. *Genome Biol* 26:101. [doi:10.1186/s13059-025-03574-x](https://doi.org/10.1186/s13059-025-03574-x)
   These two are why the screen runs a PCA baseline and detection-matched nulls, requires convergence across two models, and gives model hits only a small within-tier weight (`build_v2.py`).
 
+## Ligand-receptor analysis
+
+- **Dimitrov et al. (2022).** Comparison of methods and resources for cell-cell communication inference from single-cell RNA-Seq data. *Nat Commun* 13:3224. [doi:10.1038/s41467-022-30755-0](https://doi.org/10.1038/s41467-022-30755-0)
+- **Dimitrov et al. (2024).** LIANA+ provides an all-in-one framework for cell-cell communication inference. *Nat Cell Biol* 26:1613-1622. [doi:10.1038/s41556-024-01469-w](https://doi.org/10.1038/s41556-024-01469-w)
+  Consensus resource and rank aggregate, run per donor to compare inflamed CD with Healthy for secreted ligands the knockout cannot test (`src/ibd/ligand_receptor.py`, `results/ligand_receptor.csv`).
+
 ## Planned
 
+
 - **Browaeys et al. (2020).** NicheNet: modeling intercellular communication by linking ligands to target genes. *Nat Methods* 17:159–162. [doi:10.1038/s41592-019-0667-5](https://doi.org/10.1038/s41592-019-0667-5)
-  Not used yet. A ligand–target approach is the planned way to assess secreted ligands (IL23A, OSM) that a cell-internal knockout cannot test.
+  Not used yet. Ligand-receptor pairs are now scored with LIANA (above); NicheNet's ligand-to-target-gene step, which would test whether receiver cells show the downstream response, is still planned.
