@@ -137,6 +137,20 @@ Fine-tuning adds 0.01–0.03 AUROC over the frozen model, and the PCA baseline i
 
 The earlier screen's genes and nulls were knocked out again, this time in Replication inflamed cells, and scored by the drop in P(inflamed) against detection-matched nulls (`results/finetune_ko_scores.csv`). Of the earlier screen's convergent CD163-hi hits, **NAMPT, JUNB and CXCL10** reproduce. Overall hit rates are close to the nulls' rate: 15 of 103 genes vs 8 of 99 nulls in CD163-hi, and 10 of 81 vs 9 of 99 in fibroblasts.
 
+### Positive-control check of the knockout screens
+
+`positive_control.py` tests whether genes with an Approved or Phase 3 IBD drug (`results/clinical_targets_scored.csv`) get higher knockout scores than the other tested genes and the random-gene nulls. The score is each knockout's detection-binned null percentile. Each cell gives AUROC (95% bootstrap CI over genes) and a one-sided p: Mann-Whitney, or a stratified permutation within DE strata. Cell types are pooled (`results/model_positive_control.csv`):
+
+| Model | vs other tested genes | Within DE strata | vs random-gene nulls | Non-DE positives vs nulls |
+|---|---|---|---|---|
+| Geneformer | 0.52 (0.44–0.60), p=0.27 | 0.54 (0.46–0.62), p=0.16 | 0.60 (0.53–0.67), p=0.0046 | 0.58 (0.50–0.65), p=0.026 |
+| scGPT | 0.50 (0.42–0.58), p=0.53 | 0.49 (0.41–0.57), p=0.58 | 0.57 (0.49–0.65), p=0.021 | 0.55 (0.47–0.62), p=0.11 |
+| PCA (shift) | 0.46 (0.38–0.54), p=0.82 | 0.49 (0.41–0.57), p=0.65 | 0.60 (0.52–0.67), p=0.0041 | 0.58 (0.50–0.66), p=0.019 |
+| Fine-tuned Geneformer | 0.39 (0.30–0.49), p=0.99 | 0.41 (0.31–0.50), p=0.97 | 0.50 (0.40–0.59), p=0.54 | 0.49 (0.39–0.59), p=0.58 |
+| PCA + LR | 0.41 (0.32–0.50), p=0.97 | 0.42 (0.33–0.52), p=0.95 | 0.50 (0.40–0.59), p=0.55 | 0.45 (0.35–0.56), p=0.84 |
+
+No screen ranks known IBD drug targets above the other tested genes, with or without DE strata. Their edge over random-gene nulls is shared by all tested genes and by PCA, so knockout scores only reorder genes within a tier.
+
 Groupings and thresholds are in `src/ibd/config.py`.
 
 `notebooks/ibd_pipeline.ipynb` walks through the whole pipeline in order, loading the saved results (design, replicated DE, clinical target filtering, v1 scoring, the knockout screen and the final top100_v2) without recomputing anything.
