@@ -1,47 +1,51 @@
 # Demo video script (3:00)
 
-About 450 spoken words at a steady pace. Figures are in `results/figures/`.
+About 420 spoken words. Figures are in `results/figures/`. Every number matches `results/top100_final.csv` and `results/rationale_final.md`.
 
 | Time | Section | On screen |
 |---|---|---|
-| 0:00–0:20 | Problem | Title slide |
-| 0:20–1:00 | Data and design | Donor table slide, then `fig_c_pde4b_by_donor.png` |
-| 1:00–1:40 | Ranking logic and genes avoided | `fig_b_composition_pathways.png`, then `fig_d_enrichment_top15.png` |
-| 1:40–2:30 | Foundation-model perturbation | `fig_e_perturbation_vs_nulls.png` |
-| 2:30–3:00 | Example target and top 10 | `fig_a_volcano_cd163hi_fibroblasts.png` (PDE4B), then the top 10 list |
+| 0:00–0:20 | The problem | Title slide |
+| 0:20–0:50 | Data | `fig_a_volcano_cd163hi_fibroblasts.png`, `fig_b_composition_pathways.png`, `fig_f_ligand_receptor.png` |
+| 0:50–1:35 | Models | `fig_e_perturbation_vs_nulls.png` |
+| 1:35–2:15 | Ranking | Slide with the score formula and tiers |
+| 2:15–2:45 | Example target: PDE4B | `fig_c_pde4b_by_donor.png` |
+| 2:45–3:00 | Close | Terminal running `python src/build_final.py`, then the GitHub page |
 
 ---
 
-## 0:00–0:20 · Problem
-**Show:** title slide: "Ranking Crohn's disease targets from 343 patients' gut biopsies".
+## 0:00–0:20 · The problem
+**Show:** title slide.
 
-> Crohn's disease drugs work for only some patients, and many new targets fail in trials. We asked which genes, in the cells that drive inflammation in the gut wall, deserve to be at the top of a target list, and we only trusted what we could replicate.
+> Our task was to rank the top 100 drug targets for inflammatory bowel disease. We used the IBDverse atlas of the terminal ileum, the last part of the small intestine. We focused on two cell types that drive Crohn's disease: fibroblasts, which build scar tissue, and macrophages, the immune cells that sustain inflammation.
 
-## 0:20–1:00 · Data and design
-**Show:** a slide with the donor table (from `results/design_donors_per_group.csv`): 343 donors, Healthy / CD uninflamed / CD inflamed, Discovery and Replication. Then `fig_c_pde4b_by_donor.png`.
+## 0:20–0:50 · Data
+**Show:** `fig_a_volcano_cd163hi_fibroblasts.png`, then `fig_b_composition_pathways.png`, then `fig_f_ligand_receptor.png`.
 
-> We used the IBDverse atlas of the terminal ileum: 343 people, one biopsy each, healthy controls and Crohn's patients with and without active inflammation. We kept the atlas paper's split into Discovery and Replication cohorts. We added up each donor's fibroblasts and macrophages, so the unit of analysis is a person, not a cell, and adjusted for age, sex and 10x chemistry. A gene counts only if it changes in Discovery and again, in the same direction, in Replication. Here is one example: every dot is a donor, and the shift reproduces in both cohorts.
+> The atlas covers 343 donors. We summed each donor's cells, so we compare people, not single cells, adjusting for age, sex and sequencing chemistry. A gene counts only if it changes in 171 discovery donors and again in 172 replication donors. Without one older chemistry, 930 of 938 hits held. Inflammatory myeloid cells rise from 1% to 20%, with odds ratios of 7.9 and 16. And IL-10 reaches its receptors, IL10RA and IL10RB, only in inflamed tissue.
 
-## 1:00–1:40 · Ranking logic and genes avoided
-**Show:** `fig_b_composition_pathways.png`, then `fig_d_enrichment_top15.png`.
+## 0:50–1:35 · Models
+**Show:** `fig_e_perturbation_vs_nulls.png`. Point to the convergent hits above the 90th-percentile ticks.
 
-> The ranking puts clinical precedence first. The core approved IBD mechanisms (TNF, IL-23, JAK, α4β7 integrin, S1P and the glucocorticoid receptor) fill the first 14 places, in order of how central they are to Crohn's treatment. TL1A and IL-23R come straight after, at 15 and 16, ahead of the 5-ASA and immunosuppressant mechanisms. Below the approved drugs, our replicated cell-type evidence orders the Phase 3 and Phase 2 targets. We added IBD genetic risk genes that are active in these cells, such as NOD2, IL10RA and SMAD3, and three fibrosis targets for stricturing Crohn's: ROCK2, IL36R and the fibroblast enzyme cathepsin K. We left out the IL-17 pathway, because blocking it made Crohn's worse, along with off-mechanism drug targets and marker or housekeeping genes. The list covers the expected biology: interleukin signalling, cytokine production and JAK-STAT.
+> Next, foundation models: networks pretrained on millions of cells. With Geneformer and scGPT, we knocked genes out of inflamed cells in silico and asked if the cells moved toward healthy. Each knockout had to beat random genes detected at the same rate, in both models. Nine passed, where chance gives 4.25. Fine-tuned Geneformer scored 0.81 and 0.77, but a simple PCA baseline scored 0.87 and 0.81. So we tested the models before trusting them. Approved drug targets beat random genes, but not our other candidates, and PCA did as well. So the models only break ties. Their bonus moved six genes up: RIPK1, CXCL10, IL1B, CD80, ICAM1 and JUNB.
 
-## 1:40–2:30 · Foundation-model perturbation
-**Show:** `fig_e_perturbation_vs_nulls.png`. Point to the CD163-hi row and the orange convergent hits just above the black 90th-percentile ticks.
+## 1:35–2:15 · Ranking
+**Show:** slide with the score formula and the tier boundaries.
 
-> Next we asked the models a causal-style question: if we knock this gene out of an inflamed macrophage, does the cell move toward the healthy state? We edited about 1,400 inflamed cells from Discovery donors in silico and embedded them with Geneformer and scGPT through Helical. A shift only counts if it beats knockouts of random genes with the same detection rate, the grey points. A hit also has to move cells toward healthy in both models. Nine gene and cell-type pairs passed, all in macrophages, including IL1B, CXCL10 and JUNB. Chance alone would give about four, so we used this only as a small nudge within each tier: it moved IL1B and CXCL10 up and added no gene. Secreted ligands like IL-23 and OSM can't be tested this way.
+> Each gene gets one score. Trial phase counts most, from 9 for approved down to 3.5. Replicated disease change adds up to 2, expression up to 1. Approved core mechanisms like TNF, IL-23 and JAK fill places 1 to 14. Phase 3 TL1A and IL-23 receptor follow, then the 5-ASA targets. Places 21 to 25 are a genetic block: NOD2, IL10RA and IL10RB, the strongest Crohn's genes, plus IRF5 and PTGER4, testing whether genetics is rewarded. We avoided the IL-17 pathway, which worsened Crohn's, and ELANE, TLR7 and GUCY2C, with no real IBD trial. 90 of the 100 are expressed in our focus cells.
 
-## 2:30–3:00 · Example target and top 10
-**Show:** `fig_a_volcano_cd163hi_fibroblasts.png` (point to PDE4B), then a slide with the top 10.
+## 2:15–2:45 · Example target: PDE4B
+**Show:** `fig_c_pde4b_by_donor.png`. Each dot is a donor.
 
-> One example: PDE4B. It rises in CD163-high macrophages from inflamed tissue, about 2.3-fold in Discovery and 2.7-fold in Replication. It breaks down cAMP and is needed for full TNF production, so inhibiting it dampens inflammation. Our top 10 leads with the core approved mechanisms: TNF, IL-23, IL-12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2 and JAK3. All code and results are in the repository, with the Discovery-to-Replication check behind every gene.
+> Our example is PDE4B, an enzyme in Phase 3 trials. 61% of CD163-high macrophages express it. It rises 2.3-fold in discovery and 2.7-fold in replication. In knockouts it scored in the 95th percentile in Geneformer and the 100th in scGPT. It still is not a model hit, because Geneformer moved cells away from healthy. PDE4B sustains TNF in these immune cells, so blocking it dampens inflammation.
+
+## 2:45–3:00 · Close
+**Show:** terminal running `python src/build_final.py --allow-change`, then the GitHub repository.
+
+> One command, build_final.py, regenerates the list from our evidence. A single file, overrides.csv, records every manual decision and its reason. All code and results are on GitHub.
 
 ---
 
 **Checks before recording**
-- Every number spoken must match `results/`: 343 donors, about 1,400 perturbed cells, 9 convergent pairs, about 4 expected by chance.
-- The v2 top 10: TNF, IL23A, IL12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2, JAK3. TNFSF15 and IL23R follow the core group at #15–16.
-- Convergent hit = >= 90th detection-binned null percentile AND shift > 0 in both models: 9 pairs (CD14, PDE4B and ICAM1 in CD163-hi no longer count). Don't present PDE4B as a model hit; its case is the DE evidence.
-- Fibrosis additions: CTSK (#89), ROCK2 (#90), IL36R (#100).
-- Don't show the "Potential Therapeutics For SARS" enrichment term on its own. It is there only because JAK and IL-6 drugs are listed in it.
+- Numbers: 343 donors; 171 / 172; 930 of 938; inflammatory myeloid median 1.0% to 19.7% (Discovery), odds ratios 7.9 (Discovery) and 16.0 (Replication); 9 convergent pairs vs 4.25 by chance; 0.81 / 0.77 vs PCA 0.87 / 0.81; 90 of 100 in focus cells; PDE4B 61%, 2.3 / 2.7-fold, knockout percentiles 95 (Geneformer), 100 (scGPT), 75 (PCA) in CD163-hi.
+- Top 10 in `top100_final.csv`: TNF, IL23A, IL12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2, JAK3.
+- Don't call PDE4B a model hit: its Geneformer shift in CD163-hi is negative, so it fails the convergent rule.
