@@ -1,0 +1,7 @@
+cell_type,model,n_test_cells,n_test_donors,accuracy,balanced_accuracy,auroc,auroc_ci_low,auroc_ci_high,donor_auroc,auroc_no_chipb,auroc_female,auroc_male
+Macrophages CD163-hi,geneformer_finetuned_lr,4281,150,0.7510,0.7354,0.8130,0.7489,0.8694,0.8325,0.8056,0.8369,0.7695
+Macrophages CD163-hi,geneformer_frozen_lr,4281,150,0.7342,0.7233,0.8029,0.7386,0.8578,0.8537,0.7971,0.8272,0.7621
+Macrophages CD163-hi,pca_lr,4281,150,0.8005,0.7874,0.8660,0.8041,0.9181,0.8860,0.8577,0.8823,0.8587
+Fibroblasts,geneformer_finetuned_lr,2698,148,0.7231,0.7039,0.7679,0.6948,0.8363,0.8493,0.7591,0.7924,0.7150
+Fibroblasts,geneformer_frozen_lr,2698,148,0.6857,0.6698,0.7416,0.6706,0.8080,0.8228,0.7356,0.7615,0.6999
+Fibroblasts,pca_lr,2698,148,0.7591,0.7418,0.8122,0.7201,0.8878,0.8597,0.8023,0.8303,0.7799
