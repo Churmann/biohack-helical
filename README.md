@@ -121,3 +121,5 @@ Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (f
 `src/build_v2.py` adds model evidence from `results/perturbation_scores.csv` to the v1 scoring: genes at or above the 90th detection-matched null percentile in both Geneformer and scGPT get a bonus within their tier, and strong convergent hits can replace the weakest non-clinical slots. Weights are constants at the top of the file. It refuses to run until the scGPT columns exist; `--dry-run --models geneformer,pca` tests it now and writes to `data/v2_dryrun/`.
 
 Groupings and thresholds are in `src/ibd/config.py`.
+
+`notebooks/ibd_pipeline.ipynb` walks through the whole pipeline in order, loading the saved results (design, replicated DE, clinical target filtering, v1 scoring, the knockout screen and the final top100_v2) without recomputing anything.
