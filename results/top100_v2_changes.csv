@@ -1,0 +1,67 @@
+gene,change,v1_rank,v2_rank,why
+ICAM1,moved,25,24,up: convergent model hit
+CD80,moved,27,25,up: convergent model hit
+CSF2RB,moved,24,26,shifted by other genes' bonus or replacements
+IL1B,moved,46,27,up: convergent model hit
+IL2RA,moved,26,28,shifted by other genes' bonus or replacements
+MMP9,moved,28,29,shifted by other genes' bonus or replacements
+CD86,moved,29,30,shifted by other genes' bonus or replacements
+PDE4D,moved,30,31,shifted by other genes' bonus or replacements
+NCBP2,moved,31,32,shifted by other genes' bonus or replacements
+CSF2RA,moved,32,33,shifted by other genes' bonus or replacements
+IL1RAP,moved,33,34,shifted by other genes' bonus or replacements
+IL4R,moved,34,35,shifted by other genes' bonus or replacements
+CD3E,moved,35,36,shifted by other genes' bonus or replacements
+FKBP1A,moved,36,37,shifted by other genes' bonus or replacements
+TNFSF15,moved,37,38,shifted by other genes' bonus or replacements
+CCR9,moved,38,39,shifted by other genes' bonus or replacements
+GUCY2C,moved,39,40,shifted by other genes' bonus or replacements
+DHFR,moved,40,41,shifted by other genes' bonus or replacements
+ELANE,moved,41,42,shifted by other genes' bonus or replacements
+IL23R,moved,42,43,shifted by other genes' bonus or replacements
+MADCAM1,moved,43,44,shifted by other genes' bonus or replacements
+NCBP1,moved,44,45,shifted by other genes' bonus or replacements
+SMAD7,moved,45,46,shifted by other genes' bonus or replacements
+CD14,moved,68,47,up: convergent model hit
+RIPK1,moved,70,48,up: convergent model hit
+IL2RG,moved,47,49,shifted by other genes' bonus or replacements
+CXCL10,moved,73,50,up: convergent model hit
+IFNAR2,moved,48,51,shifted by other genes' bonus or replacements
+SIK3,moved,49,52,shifted by other genes' bonus or replacements
+OSMR,moved,50,53,shifted by other genes' bonus or replacements
+CD52,moved,51,54,shifted by other genes' bonus or replacements
+RARA,moved,52,55,shifted by other genes' bonus or replacements
+TEC,moved,53,56,shifted by other genes' bonus or replacements
+IL18,moved,54,57,shifted by other genes' bonus or replacements
+EGLN1,moved,55,58,shifted by other genes' bonus or replacements
+TLR2,moved,56,59,shifted by other genes' bonus or replacements
+TLR7,moved,57,60,shifted by other genes' bonus or replacements
+CSF3R,moved,58,61,shifted by other genes' bonus or replacements
+AHR,moved,59,62,shifted by other genes' bonus or replacements
+PTAFR,moved,60,63,shifted by other genes' bonus or replacements
+SELPLG,moved,61,64,shifted by other genes' bonus or replacements
+BTK,moved,62,65,shifted by other genes' bonus or replacements
+IFNAR1,moved,63,66,shifted by other genes' bonus or replacements
+IL7R,moved,64,67,shifted by other genes' bonus or replacements
+SIK2,moved,65,68,shifted by other genes' bonus or replacements
+MAPK14,moved,66,69,shifted by other genes' bonus or replacements
+TGFBR1,moved,67,70,shifted by other genes' bonus or replacements
+PIKFYVE,moved,69,71,shifted by other genes' bonus or replacements
+OSM,moved,71,72,shifted by other genes' bonus or replacements
+IL6,moved,72,73,shifted by other genes' bonus or replacements
+NAMPT,moved,78,77,up: convergent model hit
+FCGR3A,moved,79,78,up: convergent model hit
+IRF1,moved,81,79,up: convergent model hit
+STAT1,moved,77,80,shifted by other genes' bonus or replacements
+HIF1A,moved,80,81,shifted by other genes' bonus or replacements
+JUNB,moved,92,82,up: convergent model hit
+LRRK2,moved,82,83,shifted by other genes' bonus or replacements
+FCGR2A,moved,83,84,shifted by other genes' bonus or replacements
+ZFP36,moved,84,85,shifted by other genes' bonus or replacements
+PTPN1,moved,85,86,shifted by other genes' bonus or replacements
+LYN,moved,86,87,shifted by other genes' bonus or replacements
+ITGB5,moved,87,88,shifted by other genes' bonus or replacements
+ITGA9,moved,88,89,shifted by other genes' bonus or replacements
+AXL,moved,89,90,shifted by other genes' bonus or replacements
+SYK,moved,90,91,shifted by other genes' bonus or replacements
+CD163,moved,91,92,shifted by other genes' bonus or replacements

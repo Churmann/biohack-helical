@@ -6,7 +6,7 @@ each embedding model contributes a set of columns, named by the suffix in MODELS
 detection-matched null knockouts of the same cell type.
 
 A gene x cell type is a *convergent model hit* when, in every model in CONVERGENT_MODELS:
-    null_percentile >= CONVERGENT_PCT, mean_shift > 0, and the knockout keeps cell identity
+    PCT_COLUMN >= CONVERGENT_PCT (optionally mean_shift > 0), and the knockout keeps cell identity
     (identity_kept >= identity_control - MAX_IDENTITY_LOSS).
 A gene is convergent if it is a convergent hit in at least one cell type.
 
@@ -14,7 +14,7 @@ Effect on the ranking (v1 tiers are kept; the bonus only reorders genes inside a
     tiers = approved sub-groups (clinical centrality, order fixed unless REORDER_APPROVED),
             other clinical targets, non-clinical genes (disease DE + genetic risk)
     within a tier: sort by v1 score + MODEL_BONUS (convergent) or SINGLE_MODEL_BONUS (one model only).
-Replacements: a *strong* convergent hit (every model >= STRONG_PCT and donor-bootstrap CI above 0)
+Replacements: a convergent hit (or, with REPLACE_WITH = "strong", every model >= STRONG_PCT and CI above 0)
 that is not in the list replaces the weakest non-clinical slot, at most MAX_REPLACEMENTS times.
 Genetic risk genes are protected from replacement when PROTECT_GENETIC.
 
@@ -41,14 +41,17 @@ from config import RESULTS, ROOT  # noqa: E402
 # ---- Weights and thresholds (adjust here) ----
 MODELS = {"geneformer": "", "scgpt": "_scgpt", "pca": "_pca"}  # model -> column suffix in perturbation_scores.csv
 CONVERGENT_MODELS = ["geneformer", "scgpt"]
+PCT_COLUMN = "null_percentile_binned"  # percentile vs nulls in the same detection bin (20 per bin)
 CONVERGENT_PCT = 90.0       # detection-matched null percentile, every model
+REQUIRE_POSITIVE_SHIFT = False  # True: also require the knockout to move cells towards Healthy in absolute terms
 STRONG_PCT = 95.0           # for replacing a slot from outside the list
 REQUIRE_CI_FOR_STRONG = True
 MAX_IDENTITY_LOSS = 0.05    # knockout may lose at most this share of cells' identity vs control
-MODEL_BONUS = 1.5           # added to the v1 score of a convergent gene (v1 data support is 0-3)
+MODEL_BONUS = 0.75          # added to the v1 score of a convergent gene (v1 data support is 0-3): a nudge
 SINGLE_MODEL_BONUS = 0.0    # added when only one model passes CONVERGENT_PCT
 REORDER_APPROVED = False    # if False the approved sub-groups keep their clinical-centrality order
-MAX_REPLACEMENTS = 5
+MAX_REPLACEMENTS = 2
+REPLACE_WITH = "convergent"  # "convergent" or "strong": which hits outside the list may take a slot
 PROTECT_GENETIC = True
 
 SCORES = RESULTS / "perturbation_scores.csv"
@@ -60,10 +63,10 @@ def model_evidence(scores: pd.DataFrame, models: list[str]) -> pd.DataFrame:
     passes, strong = [], []
     for m in models:
         sx = MODELS[m]
-        keep_id = s[f"identity_kept{sx}"] >= s["identity_control" if sx == "" else f"identity_control{sx}"
-                                              if f"identity_control{sx}" in s else "identity_control"] - MAX_IDENTITY_LOSS
-        ok = (s[f"null_percentile{sx}"] >= CONVERGENT_PCT) & (s[f"mean_shift{sx}"] > 0) & keep_id
-        st = (s[f"null_percentile{sx}"] >= STRONG_PCT) & (s[f"mean_shift{sx}"] > 0) & keep_id
+        keep_id = s[f"identity_kept{sx}"] >= s[f"identity_control{sx}"] - MAX_IDENTITY_LOSS
+        pos = (s[f"mean_shift{sx}"] > 0) if REQUIRE_POSITIVE_SHIFT else True
+        ok = (s[f"{PCT_COLUMN}{sx}"] >= CONVERGENT_PCT) & pos & keep_id
+        st = (s[f"{PCT_COLUMN}{sx}"] >= STRONG_PCT) & pos & keep_id
         if REQUIRE_CI_FOR_STRONG:
             st &= s[f"ci_low{sx}"] > 0
         s[f"pass_{m}"], s[f"strong_{m}"] = ok, st
@@ -72,7 +75,9 @@ def model_evidence(scores: pd.DataFrame, models: list[str]) -> pd.DataFrame:
     s["convergent"] = np.logical_and.reduce(passes)
     s["strong"] = np.logical_and.reduce(strong)
     s["n_models_pass"] = np.sum(passes, axis=0)
-    s["min_pct"] = s[[f"null_percentile{MODELS[m]}" for m in models]].min(axis=1)
+    s["min_pct"] = s[[f"{PCT_COLUMN}{MODELS[m]}" for m in models]].min(axis=1)
+    if "convergent_hit" in s and set(models) == {"geneformer", "scgpt"} and not REQUIRE_POSITIVE_SHIFT:
+        assert (s.convergent == s.convergent_hit).all(), "convergent definition differs from the screen's convergent_hit"
 
     g = s.sort_values(["convergent", "min_pct"], ascending=False).groupby("gene")
     best = g.first()
@@ -84,7 +89,7 @@ def model_evidence(scores: pd.DataFrame, models: list[str]) -> pd.DataFrame:
         "best_min_pct": best.min_pct,
         "convergent_cell_types": s[s.convergent].groupby("gene").cell_type.agg(", ".join)
                                  .reindex(best.index).fillna(""),
-        **{f"pct_{m}": best[f"null_percentile{MODELS[m]}"] for m in models},
+        **{f"pct_{m}": best[f"{PCT_COLUMN}{MODELS[m]}"] for m in models},
     })
     return out
 
@@ -127,7 +132,7 @@ def score_outside(genes: list[str], res: dict) -> pd.DataFrame:
 
 def main(models: list[str], dry_run: bool):
     scores = pd.read_csv(SCORES)
-    missing = [m for m in models if f"null_percentile{MODELS[m]}" not in scores.columns]
+    missing = [m for m in models if f"{PCT_COLUMN}{MODELS[m]}" not in scores.columns]
     if missing:
         raise SystemExit(f"{SCORES.name} has no columns for {missing} yet (need null_percentile{MODELS[missing[0]]}). "
                          "Rerun once the screen is final, or use --dry-run --models with the models present.")
@@ -151,7 +156,8 @@ def main(models: list[str], dry_run: bool):
         return SINGLE_MODEL_BONUS if ev.loc[g, "max_models_pass"] >= 1 else 0.0
 
     # Replacements from outside the list.
-    outside = [g for g in ev.index[ev.strong] if g not in top.index and g not in excluded]
+    eligible = ev.index[ev.convergent if REPLACE_WITH == "convergent" else ev.strong]
+    outside = [g for g in eligible if g not in top.index and g not in excluded]
     incoming = score_outside(outside, res)
     if len(incoming):
         incoming = incoming.assign(model_bonus=[bonus(g) for g in incoming.index])
