@@ -26,12 +26,12 @@ About 420 spoken words. Figures are in `results/figures/`. Every number matches 
 ## 0:50–1:35 · Models
 **Show:** `fig_e_perturbation_vs_nulls.png`. Point to the convergent hits above the 90th-percentile ticks.
 
-> Next, foundation models: networks pretrained on millions of cells. With Geneformer and scGPT, we knocked genes out of inflamed cells in silico and asked if the cells moved toward healthy. Each knockout had to beat random genes detected at the same rate, in both models. Nine passed, where chance gives 4.25. At telling inflamed from healthy cells in new donors, fine-tuned Geneformer scored 0.81 and 0.77, but a simple PCA baseline scored 0.87 and 0.81. So we tested the models before trusting them. Approved drug targets beat random genes, but not our other candidates, and PCA did as well. So the models only break ties. Their bonus moved six genes up: RIPK1, CXCL10, IL1B, CD80, ICAM1 and JUNB.
+> Next, foundation models: networks pretrained on millions of cells. With Geneformer and scGPT, we knocked genes out of inflamed cells in silico and asked if the cells moved toward healthy. Each knockout had to beat random genes detected at the same rate, in both models. Nine passed, where chance gives about 4. At telling inflamed from healthy cells in new donors, fine-tuned Geneformer scored 0.81 and 0.77, but a simple PCA baseline scored 0.87 and 0.81. So we tested the models before trusting them. Approved drug targets beat random genes, but not our other candidates, and PCA did as well. So the models only break ties. Their bonus moved six genes up: RIPK1, CXCL10, IL1B, CD80, ICAM1 and JUNB.
 
 ## 1:35–2:15 · Ranking
 **Show:** slide with the score formula and the tier boundaries.
 
-> Each gene gets one score. Trial phase counts most, from 9 for approved down to 3.5. Replicated disease change adds up to 2, expression up to 1. Approved core mechanisms like TNF, IL-23 and JAK fill places 1 to 14. Phase 3 TL1A and IL-23 receptor follow, then the 5-ASA targets. Places 21 to 25 are a genetic block: NOD2, IL10RA and IL10RB, the strongest Crohn's genes, plus IRF5 and PTGER4, testing whether genetics is rewarded. We avoided the IL-17 pathway, which worsened Crohn's, and ELANE, TLR7 and GUCY2C, with no real IBD trial. 90 of the 100 are expressed in our focus cells.
+> Each gene gets one score. Trial phase counts most, from 9 for approved down to 3.5. Replicated disease change adds up to 2, expression up to 1. Approved core mechanisms like TNF, IL-23 and JAK fill places 1 to 14. Phase 3 TL1A and IL-23 receptor follow, then the 5-ASA targets. Places 21 to 25 are a genetic block: NOD2, IL10RA and IL10RB, the strongest Crohn's and monogenic IBD genes, plus IRF5 and PTGER4, testing whether genetics is rewarded. We avoided the IL-17 pathway, which worsened Crohn's, and ELANE, TLR7 and GUCY2C, with no real IBD trial. 90 of the 100 are expressed in our focus cells.
 
 ## 2:15–2:45 · Example target: PDE4B
 **Show:** `fig_c_pde4b_by_donor.png`. Each dot is a donor.
@@ -46,6 +46,6 @@ About 420 spoken words. Figures are in `results/figures/`. Every number matches 
 ---
 
 **Checks before recording**
-- Numbers: 343 donors; 171 / 172; 930 of 938; inflammatory myeloid median 1.0% to 19.7% (Discovery), odds ratios 7.9 (Discovery) and 16.0 (Replication); 9 convergent pairs vs 4.25 by chance; 0.81 / 0.77 vs PCA 0.87 / 0.81; 90 of 100 in focus cells; PDE4B 61%, 2.3 / 2.7-fold, knockout percentiles 95 (Geneformer), 100 (scGPT), 75 (PCA) in CD163-hi.
+- Numbers: 343 donors; 171 / 172; 930 of 938; inflammatory myeloid median 1.0% to 19.7% (Discovery), odds ratios 7.9 (Discovery) and 16.0 (Replication); 9 convergent pairs vs about 4 by chance; 0.81 / 0.77 vs PCA 0.87 / 0.81; 90 of 100 in focus cells; PDE4B 61%, 2.3 / 2.7-fold, knockout percentiles 95 (Geneformer), 100 (scGPT), 75 (PCA) in CD163-hi.
 - Top 10 in `top100_final.csv`: TNF, IL23A, IL12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2, JAK3.
 - Don't call PDE4B a model hit: its Geneformer shift in CD163-hi is negative, so it fails the convergent rule.

@@ -4,7 +4,7 @@ IBDverse ileum atlas, 343 donors. Macrophage and fibroblast donor pseudobulk (Sq
 
 **Model use**
 
-Geneformer and scGPT ran 255 gene × cell-type knockouts. A convergent hit beats 90% of detection-matched random knockouts and moves cells toward healthy in both models: 9 passed, 4.25 expected by chance. Fine-tuned Geneformer (AUROC 0.81, 0.77 on held-out donors) lost to PCA (0.87, 0.81; Ahlmann-Eltze 2025). To validate the signal before trusting it, 36 approved or Phase 3 targets were tested: they beat random knockouts (AUROC 0.60, 0.57) but not other candidates (0.52, 0.50), and PCA matched them, so the model gets a small weight: the 0.75 bonus moved 6 genes up (RIPK1 24 ranks, CXCL10 23, IL1B 19, CD80 2, ICAM1 1, JUNB 1).
+Geneformer and scGPT ran 255 gene × cell-type knockouts. A convergent hit beats 90% of detection-matched random knockouts and moves cells toward healthy in both models: 9 passed, about 4 expected by chance. Fine-tuned Geneformer (AUROC 0.81, 0.77 on held-out donors) lost to PCA (0.87, 0.81; Ahlmann-Eltze 2025). To validate the signal before trusting it, 36 approved or Phase 3 targets were tested: they beat random knockouts (AUROC 0.60, 0.57) but not other candidates (0.52, 0.50), and PCA matched them, so the model gets a small weight: the 0.75 bonus moved 6 genes up (RIPK1 24 ranks, CXCL10 23, IL1B 19, CD80 2, ICAM1 1, JUNB 1).
 
 **Ranking logic**
 
@@ -12,7 +12,7 @@ Score = trial phase (Approved 9, Phase 3 5, Phase 2/3 4.5, Phase 2 4, Phase 1/2 
 
 **Expression filter**
 
-Genetic-only genes need ≥10% expression in a focus cell type (IRGM failed, 0.9%). 90 of 100 pass; the other 10 are kept on clinical evidence: drugs acting on T cells, ILCs or endothelium (CD3E, CCR9, IL23R, S1PR1, S1PR5, MADCAM1), low-abundance cytokine transcripts (IL23A, IL12A, IL12B) and IL36R (4% of fibroblasts). Knockouts needed ≥5% detection (195 tests skipped). Removed: 86 ribosomal, 37 mitochondrial, 37 translation-factor, 43 housekeeping and 6 interferon-effector genes, and 51 off-mechanism drug targets (e.g. acid suppression, analgesics, antidepressants). Avoided: IL-17 pathway (worsened Crohn's; Hueber 2012); ELANE, TLR7, GUCY2C (no real IBD trial).
+Genetic-only genes need ≥10% expression in a focus cell type (IRGM failed, 0.9%). 90 of 100 pass; the other 10 are kept on clinical evidence: drugs acting on T cells, ILCs or endothelium (CD3E, CCR9, IL23R, S1PR1, S1PR5, MADCAM1), low-abundance cytokine transcripts (IL23A, IL12A, IL12B) and IL36R (4% of fibroblasts). Knockouts needed ≥5% detection (195 tests skipped). Removed: 86 ribosomal, 37 mitochondrial, 37 translation-factor, 43 housekeeping and 6 interferon-effector genes, and 51 off-mechanism or redundant drug targets (e.g. acid suppression, analgesics, antidepressants; CRBN, also in that file, was later restored). Avoided: IL-17 pathway (worsened Crohn's; Hueber 2012); ELANE, TLR7, GUCY2C (no real IBD trial).
 
 **Example target: PDE4B**
 
