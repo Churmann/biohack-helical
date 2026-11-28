@@ -1,0 +1,29 @@
+gene,change,v2_rank,why,v3_rank
+ELANE,out,43.0,demoted: sivelestat (Phase 3 label in Open Targets/TTD) has no IBD trial on ClinicalTrials.gov,
+TLR7,out,59.0,"demoted: hydroxychloroquine IBD trials (NCT01783106, NCT05119140) test an antibiotic combination and Treg CTLA-4, not TLR7",
+GUCY2C,out,41.0,demoted: plecanatide/dolcanatide (Phase 3 label in Open Targets/TTD) have no IBD trial on ClinicalTrials.gov,
+ROCK2,reclassified,90.0,"fibrosis -> clinical (RXC008 (Phase 2), Phase 2)",82.0
+IL36R,reclassified,100.0,"fibrosis -> clinical (SPESOLIMAB (Phase 2/3), Phase 2/3)",88.0
+STAT1,out,80.0,weakest non-clinical gene (listed for removal),
+HIF1A,out,81.0,weakest non-clinical gene (listed for removal),
+AXL,out,85.0,weakest non-clinical gene (listed for removal),
+FCGR3A,out,78.0,weakest non-clinical gene (listed for removal),
+ATG16L1,out,99.0,genetic risk gene with no replicated DE and no model hit,
+IL18RAP,out,98.0,genetic risk gene with no replicated DE and no model hit,
+CARD9,out,96.0,genetic risk gene with no replicated DE and no model hit,
+PTGER4,out,95.0,genetic risk gene with no replicated DE and no model hit,
+NKX2-3,out,94.0,genetic risk gene with no replicated DE and no model hit,
+IRF5,out,93.0,genetic risk gene with no replicated DE and no model hit,
+CRBN,in,,Phase 3 (THALIDOMIDE (Phase 3); trials NCT00720538; NCT03221166; NCT00446433); expr: Macrophages ITGA4+ 47%,36.0
+PDE4A,in,,Phase 3 (TETOMILAST (Phase 3); trials NCT00064441; NCT00064454; NCT00092508; NCT00317356; NCT00317369); expr: Macrophages CCL3/4+ CXCL9/10+ 39%,48.0
+VDR,in,,Phase 3 (CHOLECALCIFEROL (Phase 3); trials NCT00132184; NCT00287170; NCT01046773; NCT01692808; NCT01846026); expr: Macrophages CCL3/4+ CXCL9/10+ 38%,49.0
+RIPK2,in,,Phase 2 (OD-001 (OD-07656) (Phase 2); trials NCT06850727; NCT07083193; NCT07755241); expr: Macrophages CCL3/4+ CXCL9/10+ 72%,39.0
+IL6ST,in,,Phase 2 (OLAMKICEPT (TJ301 / FE 999301) (Phase 2); trials NCT03235752); expr: Macrophages ITGA4+ 66%,83.0
+LANCL2,in,,Phase 2 (OMILANCOR (Phase 2); trials NCT03861143; NCT03870334; NCT05057273); expr: Macrophages ITGA4+ 22%,84.0
+CSF1R,in,,Phase 2 (EDICOTINIB (JNJ-40346527 / PRV-6527) (Phase 2); trials NCT03854305); expr: Macrophages CD163-hi 91%,38.0
+CD40,in,,Phase 2 (RAVAGALIMAB (ABBV-323) (Phase 2); trials NCT03695185); expr: Macrophages CCL3/4+ CXCL9/10+ 58%,54.0
+IL1A,in,,Phase 2 (LUTIKIZUMAB (Phase 2); trials NCT06257875; NCT06548542); expr: Macrophages CCL3/4+ CXCL9/10+ 30%,85.0
+CXCL8,in,,Phase 2 (ELTREKIBART (LY3041658) (Phase 2); trials NCT06598943); expr: Monocytes SOD2+ 66%,56.0
+ROCK1,in,,Phase 2 (RXC008 (Phase 2); trials NCT07832435); expr: Macrophages ITGA4+ 89%,75.0
+PPIA,in,,Phase 2 (CYCLOSPORINE (Phase 2); trials NCT01033305); expr: Macrophages ITGA4+ 86%,86.0
+CX3CL1,in,,Phase 2 (QUETMOLIMAB (Phase 2); trials NCT02039063; NCT02249078; NCT03733314); expr: Fibroblasts 12%,87.0

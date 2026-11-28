@@ -152,14 +152,16 @@ def score_outside(genes: list[str], res: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def main(models: list[str], dry_run: bool):
+def main(models: list[str], dry_run: bool, write: bool = True):
+    """Build v2. write=False returns the frames (used by build_v3.py) and writes nothing."""
     scores = pd.read_csv(SCORES)
     missing = [m for m in models if f"{PCT_COLUMN}{MODELS[m]}" not in scores.columns]
     if missing:
         raise SystemExit(f"{SCORES.name} has no columns for {missing} yet (need null_percentile{MODELS[missing[0]]}). "
                          "Rerun once the screen is final, or use --dry-run --models with the models present.")
     out_dir = ROOT / "data" / "v2_dryrun" if dry_run else RESULTS
-    out_dir.mkdir(parents=True, exist_ok=True)
+    if write:
+        out_dir.mkdir(parents=True, exist_ok=True)
 
     res = v1.build(write=False, verbose=False)
     top = res["top"].copy()
@@ -258,6 +260,8 @@ def main(models: list[str], dry_run: bool):
                             else "up: convergent model hit" if bool(v2.loc[g, "convergent"]) and v2.loc[g, "rank_change"] > 0
                             else "shifted by other genes' bonus or replacements"))
                   for g in v2.index if pd.notna(v2.loc[g, "v1_rank"]) and v2.loc[g, "rank_change"] != 0])
+    if not write:
+        return dict(v2=v2, top=top, ev=ev, res=res, bonus=bonus, excluded=excluded)
     v2.rename_axis("gene")[["rank"]].reset_index()[["rank", "gene"]].to_csv(out_dir / "top100_v2.csv", index=False)
     cols = ["rank", "v1_rank", "rank_change", "kind", "v2_tier", "score", "model_bonus", "v2_score", "convergent",
             "strong", "max_models_pass", "best_cell_type", "convergent_cell_types"] + [f"pct_{m}" for m in models] \
