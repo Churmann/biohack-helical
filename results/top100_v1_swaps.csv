@@ -1,0 +1,25 @@
+gene,change,why
+IL17RA,out,contraindicated
+NLRC5,out,interferon_effector
+LAP3,out,interferon_effector
+GBP1,out,interferon_effector
+WARS,out,interferon_effector
+GBP2,out,interferon_effector
+VAMP5,out,interferon_effector
+TLR9,out,weakest Phase 3 with no replicated DE
+MS4A1,out,weakest Phase 2/3 with no replicated DE
+NR1H4,out,weakest Phase 2/3 with no replicated DE
+PDE4A,out,weakest Phase 3 with no replicated DE
+VDR,out,weakest Phase 3 with no replicated DE
+OSM,in,priority clinical target
+IL6,in,priority clinical target
+CXCL10,in,priority clinical target
+CXCR2,in,priority clinical target
+MAP3K8,in,priority clinical target
+RIPK1,in,priority clinical target
+NLRP3,in,priority clinical target
+NOD2,in,IBD genetic risk gene expressed in focus cells
+ATG16L1,in,IBD genetic risk gene expressed in focus cells
+LRRK2,in,IBD genetic risk gene expressed in focus cells
+CARD9,in,IBD genetic risk gene expressed in focus cells
+PTPN22,in,IBD genetic risk gene expressed in focus cells

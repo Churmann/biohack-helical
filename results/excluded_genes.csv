@@ -1,0 +1,11 @@
+gene,category,reason,in_clinical_list,was_in_base_top100
+IL17A,contraindicated,"anti-IL-17 worsened Crohn's disease in trials (secukinumab, brodalumab)",True,False
+IL17RA,contraindicated,"anti-IL-17 worsened Crohn's disease in trials (secukinumab, brodalumab)",True,True
+IL17F,contraindicated,"anti-IL-17 worsened Crohn's disease in trials (secukinumab, brodalumab)",False,False
+NLRC5,interferon_effector,"interferon-induced effector gene, not a drug target or receptor",False,True
+LAP3,interferon_effector,"interferon-induced effector gene, not a drug target or receptor",False,True
+GBP1,interferon_effector,"interferon-induced effector gene, not a drug target or receptor",False,True
+WARS,interferon_effector,"interferon-induced effector gene, not a drug target or receptor",False,True
+GBP2,interferon_effector,"interferon-induced effector gene, not a drug target or receptor",False,True
+VAMP5,interferon_effector,"interferon-induced effector gene, not a drug target or receptor",False,True
+IRGM,genetic_not_expressed,"IBD genetic risk gene, but at most 0.9% of cells in any focus cell type express it (threshold 10%)",False,False

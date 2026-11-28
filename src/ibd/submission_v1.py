@@ -12,7 +12,13 @@ Clinical targets (results/clinical_targets.csv, min_genes_in_mechanism <= 6, art
 Disease-DE genes (not clinical targets, at least one primary hit), chosen by de_score:
     N_DE_FAVOURED slots for cytokines, receptors and signalling genes, the rest for the strongest of any class;
     score = data support as above (no phase weight).
-Top N_CLINICAL clinical targets and top N_DE disease-DE genes are merged and sorted by score.
+Top N_CLINICAL clinical targets and top N_DE disease-DE genes form the base selection. Then:
+  - IL17A/IL17RA/IL17F are excluded (anti-IL-17 worsened Crohn's) and interferon effector genes leave the DE block;
+  - PRIORITY_ADDS clinical targets and IBD genetic risk genes (Open Targets genetic association, expressed in
+    >= MIN_FOCUS_PCT % of a focus cell type; score = data support + genetic association) take the freed slots,
+    displacing the weakest Phase 2/3 clinical targets with no replicated DE;
+  - Approved targets are ordered by clinical centrality (APPROVED_ORDER), the rest by score.
+Also writes results/excluded_genes.csv and results/top100_v1_swaps.csv.
 Writes results/top100_v1.csv (rank, gene), results/top100_v1_details.csv,
 results/clinical_targets_scored.csv, results/clinical_targets_removed.csv, results/pathway_coverage_v1.csv.
 Usage: python src/ibd/submission_v1.py
@@ -32,6 +38,22 @@ DE_CAP = 20.0
 EXPR_FULL_PCT = 10.0
 MAX_MECHANISM_GENES = 6
 N_CLINICAL, N_DE = 75, 25
+CONTRAINDICATED = {g: "anti-IL-17 worsened Crohn's disease in trials (secukinumab, brodalumab)"
+                   for g in ["IL17A", "IL17RA", "IL17F"]}
+# Interferon-induced effector genes (not drug targets or receptors); removed from the DE block.
+IFN_EFFECTOR_RE = (r"^(GBP\d|LAP3|WARS1?|VAMP5|NLRC5|IFIT\d|IFITM\d|IFI\d+|IFI44L|ISG\d+|MX\d|OAS\d|OASL|"
+                   r"PSMB(8|9|10)|PSME\d|UBE2L6|PARP(9|14)|DTX3L|TAP\d|TAPBP|SAMD9L?|EPSTI1|XAF1|BST2|RSAD2|"
+                   r"HERC\d|USP18|TRIM22|APOL\d|SECTM1|TYMP|IDO1)$")
+PRIORITY_ADDS = ["OSM", "IL6", "CXCL10", "CXCR2", "MAP3K8", "RIPK1", "NLRP3"]
+# Open Targets genetic association to Crohn's disease or IBD: results/ot_genetic_association.csv.
+GENETIC_CANDIDATES = ["NOD2", "ATG16L1", "IRGM", "LRRK2", "CARD9", "PTPN22", "IL23R", "TNFSF15"]
+MIN_FOCUS_PCT = 10.0  # % of cells expressing in at least one focus cell type
+WEAK_PHASES = {"Phase 2", "Phase 2/3", "Phase 3"}
+APPROVED_ORDER = [
+    ["TNF", "IL23A", "IL12B", "JAK1", "ITGA4", "ITGB7", "S1PR1"],
+    ["TYK2", "JAK2", "JAK3", "IL12A", "S1PR5", "S1PR4", "NR3C1"],
+    ["PTGS2", "PPARG", "ALOX5", "PTGS1", "IMPDH2", "IMPDH1", "PPAT", "ITGB1"],
+]
 N_DE_FAVOURED = 20  # of the N_DE slots, reserved for cytokines, receptors and signalling genes
 
 # Kept by the mechanism-size filter but unrelated to IBD mechanism: symptom, comorbidity or
@@ -141,6 +163,8 @@ def reason(r) -> str:
     if r.kind == "clinical":
         drug = str(r.drugs).split(";")[0].strip()
         parts.append(f"{r.highest_phase} ({drug}; {r.mechanism.split(';')[0].split('[')[0].strip()})")
+    elif r.kind == "genetic_risk":
+        parts.append(f"IBD genetic risk gene (Open Targets genetic association {r.genetic_score:.2f})")
     else:
         parts.append(f"replicated disease DE, {r.gene_class or 'other'}")
     if isinstance(r.best_primary, str):
@@ -189,15 +213,66 @@ def main():
     rest = cand.drop(fav.index).head(N_DE - len(fav))
     cand = pd.concat([fav, rest])
 
-    top = pd.concat([clin.head(N_CLINICAL), cand.head(N_DE)])
+    # ---- Revision: exclusions, priority additions, genetic risk genes ----
+    base = pd.concat([clin.head(N_CLINICAL), cand.head(N_DE)])
+    base.rename_axis("gene")[["kind"]].to_csv(RESULTS / "top100_v1_base_selection.csv")
+    excl = [dict(gene=g, category="contraindicated", reason=r, in_clinical_list=g in clin.index,
+                 was_in_base_top100=g in base.index) for g, r in CONTRAINDICATED.items()]
+    ifn = [g for g in base.index if base.loc[g, "kind"] == "disease_DE" and re.match(IFN_EFFECTOR_RE, g)]
+    excl += [dict(gene=g, category="interferon_effector",
+                  reason="interferon-induced effector gene, not a drug target or receptor",
+                  in_clinical_list=False, was_in_base_top100=True) for g in ifn]
+    top = base.drop(index=[g for g in list(CONTRAINDICATED) + ifn if g in base.index])
+    clin = clin.drop(index=[g for g in CONTRAINDICATED if g in clin.index])
+
+    adds = clin.loc[[g for g in PRIORITY_ADDS if g in clin.index and g not in top.index]].copy()
+    gen = pd.read_csv(RESULTS / "ot_genetic_association.csv", index_col="gene")
+    gen["genetic_score"] = gen[["crohns_genetic_association", "ibd_genetic_association"]].max(axis=1)
+    g_new = [g for g in GENETIC_CANDIDATES if g not in top.index and g not in adds.index]
+    gex = expression(g_new)
+    g_ok = [g for g in g_new if gex.loc[g, "max_pct_focus"] >= MIN_FOCUS_PCT]
+    excl += [dict(gene=g, category="genetic_not_expressed",
+                  reason=f"IBD genetic risk gene, but at most {gex.loc[g, 'max_pct_focus']:.1f}% of cells in any "
+                         f"focus cell type express it (threshold {MIN_FOCUS_PCT:.0f}%)",
+                  in_clinical_list=g in clin.index, was_in_base_top100=False) for g in g_new if g not in g_ok]
+    genetic = de.reindex(g_ok).join(gex.loc[g_ok]).join(gen[["genetic_score"]])
+    genetic["kind"] = "genetic_risk"
+    genetic["gene_class"] = [gene_class(g) for g in genetic.index]
+    genetic["de_score"] = genetic.de_score.fillna(0)
+    genetic["s_de"], genetic["s_expr"] = data_support(genetic)
+    genetic["data_support"] = genetic.s_de + genetic.s_expr
+    genetic["score"] = genetic.data_support + genetic.genetic_score
+
+    n_drop = len(top) + len(adds) + len(genetic) - (N_CLINICAL + N_DE)
+    weak = top[(top.kind == "clinical") & top.highest_phase.isin(WEAK_PHASES) & (top.s_de == 0)
+               & ~top.index.isin(PRIORITY_ADDS)].sort_values("score").head(max(n_drop, 0))
+    top = pd.concat([top.drop(index=weak.index), adds, genetic])
+    swaps = ([dict(gene=g, change="out", why=e["category"]) for e in excl if e["was_in_base_top100"] for g in [e["gene"]]]
+             + [dict(gene=g, change="out", why=f"weakest {top_phase} with no replicated DE")
+                for g, top_phase in weak.highest_phase.items()]
+             + [dict(gene=g, change="in", why="priority clinical target") for g in adds.index]
+             + [dict(gene=g, change="in", why="IBD genetic risk gene expressed in focus cells") for g in genetic.index])
+    pd.DataFrame(swaps).to_csv(RESULTS / "top100_v1_swaps.csv", index=False)
+    pd.DataFrame(excl).to_csv(RESULTS / "excluded_genes.csv", index=False)
+
+    # Approved tier ordered by clinical centrality; DE breaks ties within a sub-group.
     top["tiebreak"] = top.de_score.fillna(0)
-    top = top.sort_values(["score", "tiebreak"], ascending=False, kind="stable")
+    tier = {g: (i, j) for i, grp in enumerate(APPROVED_ORDER) for j, g in enumerate(grp)}
+    top["tier"] = [tier.get(g, (len(APPROVED_ORDER), 0))[0] for g in top.index]
+    top["tier_pos"] = [tier.get(g, (0, 0))[1] for g in top.index]
+    unordered = top[(top.highest_phase == "Approved") & (top.tier == len(APPROVED_ORDER))].index.tolist()
+    if unordered:
+        raise ValueError(f"Approved targets missing from APPROVED_ORDER: {unordered}")
+    top = top.sort_values(["tier", "tier_pos", "score", "tiebreak"],
+                          ascending=[True, True, False, False], kind="stable")
+    assert len(top) == N_CLINICAL + N_DE and top.index.is_unique
     top.insert(0, "rank", np.arange(1, len(top) + 1))
     top["reason"] = [reason(r) for r in top.rename_axis("gene").reset_index().itertuples()]
     top.rename_axis("gene")[["rank"]].reset_index()[["rank", "gene"]].to_csv(RESULTS / "top100_v1.csv", index=False)
     cols = ["rank", "kind", "score", "phase_weight", "data_support", "s_de", "s_expr", "highest_phase",
             "de_score", "z_primary_sum", "z_paired", "n_primary_hits", "best_primary", "paired_hit",
-            "robust_no_chipb", "gene_class", "max_pct_expressing", "top_cell_type", "max_pct_focus", "reason"]
+            "robust_no_chipb", "gene_class", "genetic_score", "max_pct_expressing", "top_cell_type", "max_pct_focus",
+            "top_focus_cell_type", "reason"]
     top.rename_axis("gene")[cols].to_csv(RESULTS / "top100_v1_details.csv", float_format="%.4g")
     clin.rename_axis("gene").drop(columns=["drugs", "example_trials", "source"]).to_csv(
         RESULTS / "clinical_targets_scored.csv", float_format="%.4g")
@@ -218,6 +293,8 @@ def main():
           f"(mechanism > {MAX_MECHANISM_GENES} genes), {len(removed)} artefacts removed, {len(ct)} scored")
     print(removed.reason.to_string())
     print(top.groupby("kind").size().to_string())
+    print(pd.DataFrame(swaps).to_string(index=False))
+    print(pd.DataFrame(excl)[["gene", "category", "was_in_base_top100"]].to_string(index=False))
     print(top.head(40)[["rank", "kind", "score", "reason"]].round(2).to_string())
     print(top.iloc[40:][["rank", "kind", "score"]].round(2).to_string())
     print(cov.to_string(index=False))
