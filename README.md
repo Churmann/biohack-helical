@@ -114,4 +114,8 @@ Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (f
 | `atlas_expression.py` | `data/atlas_expression_by_label.h5ad`: % expressing and mean CP10k per gene in all 57 cell types |
 | `submission_v1.py` | `results/top100_v1.csv` (rank, gene) and `results/top100_v1_details.csv`: clinical targets from `results/clinical_targets.csv` scored by phase + data support, plus replicated disease-DE genes; `results/pathway_coverage_v1.csv` |
 
+| `figures_v1.py` | `results/figures/`: volcano plots (CD163-hi, fibroblasts), top100 composition and pathway coverage, PDE4B per donor |
+
+`src/build_v2.py` adds model evidence from `results/perturbation_scores.csv` to the v1 scoring: genes at or above the 90th detection-matched null percentile in both Geneformer and scGPT get a bonus within their tier, and strong convergent hits can replace the weakest non-clinical slots. Weights are constants at the top of the file. It refuses to run until the scGPT columns exist; `--dry-run --models geneformer,pca` tests it now and writes to `data/v2_dryrun/`.
+
 Groupings and thresholds are in `src/ibd/config.py`.

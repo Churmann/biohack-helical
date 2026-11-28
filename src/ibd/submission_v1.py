@@ -177,7 +177,14 @@ def reason(r) -> str:
     return "; ".join(parts)
 
 
-def main():
+def build(write: bool = True, verbose: bool = True) -> dict:
+    """Run the v1 scoring. write=False skips every file write (inputs are still read from RESULTS)."""
+    out = RESULTS if write else None
+
+    def save(df, name, **kw):
+        if out is not None:
+            df.to_csv(out / name, **kw)
+
     hits = pd.read_csv(RESULTS / "replicated_hits.csv")
     hits = hits[~hits.excluded]
     de = de_evidence(hits)
@@ -186,7 +193,7 @@ def main():
     dropped_size = ct[ct.min_genes_in_mechanism > MAX_MECHANISM_GENES]
     ct = ct[ct.min_genes_in_mechanism <= MAX_MECHANISM_GENES]
     removed = ct.loc[ct.index.intersection(list(ARTEFACTS))].assign(reason=lambda d: d.index.map(ARTEFACTS))
-    removed[["highest_phase", "drugs", "mechanism", "reason"]].to_csv(RESULTS / "clinical_targets_removed.csv")
+    save(removed[["highest_phase", "drugs", "mechanism", "reason"]], "clinical_targets_removed.csv")
     ct = ct.drop(removed.index)
 
     universe = sorted(set(ct.index) | set(de.index))
@@ -209,13 +216,14 @@ def main():
     cand["data_support"] = cand.s_de + cand.s_expr
     cand["score"] = cand.data_support
     cand = cand.sort_values("de_score", ascending=False)
+    cand_pool = cand.copy()
     fav = cand[cand.gene_class.notna()].head(N_DE_FAVOURED)
     rest = cand.drop(fav.index).head(N_DE - len(fav))
     cand = pd.concat([fav, rest])
 
     # ---- Revision: exclusions, priority additions, genetic risk genes ----
     base = pd.concat([clin.head(N_CLINICAL), cand.head(N_DE)])
-    base.rename_axis("gene")[["kind"]].to_csv(RESULTS / "top100_v1_base_selection.csv")
+    save(base.rename_axis("gene")[["kind"]], "top100_v1_base_selection.csv")
     excl = [dict(gene=g, category="contraindicated", reason=r, in_clinical_list=g in clin.index,
                  was_in_base_top100=g in base.index) for g, r in CONTRAINDICATED.items()]
     ifn = [g for g in base.index if base.loc[g, "kind"] == "disease_DE" and re.match(IFN_EFFECTOR_RE, g)]
@@ -252,8 +260,8 @@ def main():
                 for g, top_phase in weak.highest_phase.items()]
              + [dict(gene=g, change="in", why="priority clinical target") for g in adds.index]
              + [dict(gene=g, change="in", why="IBD genetic risk gene expressed in focus cells") for g in genetic.index])
-    pd.DataFrame(swaps).to_csv(RESULTS / "top100_v1_swaps.csv", index=False)
-    pd.DataFrame(excl).to_csv(RESULTS / "excluded_genes.csv", index=False)
+    save(pd.DataFrame(swaps), "top100_v1_swaps.csv", index=False)
+    save(pd.DataFrame(excl), "excluded_genes.csv", index=False)
 
     # Approved tier ordered by clinical centrality; DE breaks ties within a sub-group.
     top["tiebreak"] = top.de_score.fillna(0)
@@ -268,14 +276,14 @@ def main():
     assert len(top) == N_CLINICAL + N_DE and top.index.is_unique
     top.insert(0, "rank", np.arange(1, len(top) + 1))
     top["reason"] = [reason(r) for r in top.rename_axis("gene").reset_index().itertuples()]
-    top.rename_axis("gene")[["rank"]].reset_index()[["rank", "gene"]].to_csv(RESULTS / "top100_v1.csv", index=False)
+    save(top.rename_axis("gene")[["rank"]].reset_index()[["rank", "gene"]], "top100_v1.csv", index=False)
     cols = ["rank", "kind", "score", "phase_weight", "data_support", "s_de", "s_expr", "highest_phase",
             "de_score", "z_primary_sum", "z_paired", "n_primary_hits", "best_primary", "paired_hit",
             "robust_no_chipb", "gene_class", "genetic_score", "max_pct_expressing", "top_cell_type", "max_pct_focus",
             "top_focus_cell_type", "reason"]
-    top.rename_axis("gene")[cols].to_csv(RESULTS / "top100_v1_details.csv", float_format="%.4g")
-    clin.rename_axis("gene").drop(columns=["drugs", "example_trials", "source"]).to_csv(
-        RESULTS / "clinical_targets_scored.csv", float_format="%.4g")
+    save(top.rename_axis("gene")[cols], "top100_v1_details.csv", float_format="%.4g")
+    save(clin.rename_axis("gene").drop(columns=["drugs", "example_trials", "source"]),
+         "clinical_targets_scored.csv", float_format="%.4g")
 
     cov = []
     for pw, pat in PATHWAYS.items():
@@ -286,8 +294,10 @@ def main():
                         clinical_targets_available=", ".join(in_clin),
                         clinical_targets_missing=", ".join(g for g in in_clin if g not in top.index)))
     cov = pd.DataFrame(cov)
-    cov.to_csv(RESULTS / "pathway_coverage_v1.csv", index=False)
+    save(cov, "pathway_coverage_v1.csv", index=False)
 
+    if not verbose:
+        return dict(top=top, clin=clin, de=de, cand_pool=cand_pool, excl=pd.DataFrame(excl), cov=cov)
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 200); pd.set_option("display.max_rows", 200)
     print(f"clinical targets: {len(ct) + len(removed) + len(dropped_size)} total, {len(dropped_size)} dropped "
           f"(mechanism > {MAX_MECHANISM_GENES} genes), {len(removed)} artefacts removed, {len(ct)} scored")
@@ -298,6 +308,13 @@ def main():
     print(top.head(40)[["rank", "kind", "score", "reason"]].round(2).to_string())
     print(top.iloc[40:][["rank", "kind", "score"]].round(2).to_string())
     print(cov.to_string(index=False))
+
+
+    return dict(top=top, clin=clin, de=de, cand_pool=cand_pool, excl=pd.DataFrame(excl), cov=cov)
+
+
+def main():
+    build()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,203 @@
+"""Second submission: top100_v1 scoring plus a model-evidence term from the in-silico knockout screen.
+
+Model evidence comes from results/perturbation_scores.csv (read only). Each row is one gene x cell type;
+each embedding model contributes a set of columns, named by the suffix in MODELS (Geneformer has none).
+`null_percentile<suffix>` places the knockout's donor-level shift towards Healthy within 30
+detection-matched null knockouts of the same cell type.
+
+A gene x cell type is a *convergent model hit* when, in every model in CONVERGENT_MODELS:
+    null_percentile >= CONVERGENT_PCT, mean_shift > 0, and the knockout keeps cell identity
+    (identity_kept >= identity_control - MAX_IDENTITY_LOSS).
+A gene is convergent if it is a convergent hit in at least one cell type.
+
+Effect on the ranking (v1 tiers are kept; the bonus only reorders genes inside a tier):
+    tiers = approved sub-groups (clinical centrality, order fixed unless REORDER_APPROVED),
+            other clinical targets, non-clinical genes (disease DE + genetic risk)
+    within a tier: sort by v1 score + MODEL_BONUS (convergent) or SINGLE_MODEL_BONUS (one model only).
+Replacements: a *strong* convergent hit (every model >= STRONG_PCT and donor-bootstrap CI above 0)
+that is not in the list replaces the weakest non-clinical slot, at most MAX_REPLACEMENTS times.
+Genetic risk genes are protected from replacement when PROTECT_GENETIC.
+
+With every bonus at 0 and no replacements the output equals top100_v1 (checked on each run).
+
+Writes results/top100_v2.csv (rank, gene), results/top100_v2_details.csv, results/top100_v2_changes.csv.
+Usage:
+    python src/build_v2.py                          # needs Geneformer and scGPT columns (final scores)
+    python src/build_v2.py --dry-run --models geneformer,pca
+        # test with the models present now; writes to data/v2_dryrun/ instead of results/
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "ibd"))
+import submission_v1 as v1  # noqa: E402
+from config import RESULTS, ROOT  # noqa: E402
+
+# ---- Weights and thresholds (adjust here) ----
+MODELS = {"geneformer": "", "scgpt": "_scgpt", "pca": "_pca"}  # model -> column suffix in perturbation_scores.csv
+CONVERGENT_MODELS = ["geneformer", "scgpt"]
+CONVERGENT_PCT = 90.0       # detection-matched null percentile, every model
+STRONG_PCT = 95.0           # for replacing a slot from outside the list
+REQUIRE_CI_FOR_STRONG = True
+MAX_IDENTITY_LOSS = 0.05    # knockout may lose at most this share of cells' identity vs control
+MODEL_BONUS = 1.5           # added to the v1 score of a convergent gene (v1 data support is 0-3)
+SINGLE_MODEL_BONUS = 0.0    # added when only one model passes CONVERGENT_PCT
+REORDER_APPROVED = False    # if False the approved sub-groups keep their clinical-centrality order
+MAX_REPLACEMENTS = 5
+PROTECT_GENETIC = True
+
+SCORES = RESULTS / "perturbation_scores.csv"
+
+
+def model_evidence(scores: pd.DataFrame, models: list[str]) -> pd.DataFrame:
+    """Per gene: convergent / strong flags, best cell type, and per-model best percentile."""
+    s = scores.copy()
+    passes, strong = [], []
+    for m in models:
+        sx = MODELS[m]
+        keep_id = s[f"identity_kept{sx}"] >= s["identity_control" if sx == "" else f"identity_control{sx}"
+                                              if f"identity_control{sx}" in s else "identity_control"] - MAX_IDENTITY_LOSS
+        ok = (s[f"null_percentile{sx}"] >= CONVERGENT_PCT) & (s[f"mean_shift{sx}"] > 0) & keep_id
+        st = (s[f"null_percentile{sx}"] >= STRONG_PCT) & (s[f"mean_shift{sx}"] > 0) & keep_id
+        if REQUIRE_CI_FOR_STRONG:
+            st &= s[f"ci_low{sx}"] > 0
+        s[f"pass_{m}"], s[f"strong_{m}"] = ok, st
+        passes.append(ok)
+        strong.append(st)
+    s["convergent"] = np.logical_and.reduce(passes)
+    s["strong"] = np.logical_and.reduce(strong)
+    s["n_models_pass"] = np.sum(passes, axis=0)
+    s["min_pct"] = s[[f"null_percentile{MODELS[m]}" for m in models]].min(axis=1)
+
+    g = s.sort_values(["convergent", "min_pct"], ascending=False).groupby("gene")
+    best = g.first()
+    out = pd.DataFrame({
+        "convergent": g.convergent.any(),
+        "strong": g.strong.any(),
+        "max_models_pass": g.n_models_pass.max(),
+        "best_cell_type": best.cell_type,
+        "best_min_pct": best.min_pct,
+        "convergent_cell_types": s[s.convergent].groupby("gene").cell_type.agg(", ".join)
+                                 .reindex(best.index).fillna(""),
+        **{f"pct_{m}": best[f"null_percentile{MODELS[m]}"] for m in models},
+    })
+    return out
+
+
+def tier_of(row) -> int:
+    if row.kind == "clinical" and row.tier < len(v1.APPROVED_ORDER):
+        return int(row.tier)
+    return len(v1.APPROVED_ORDER) + (0 if row.kind == "clinical" else 1)
+
+
+def order(top: pd.DataFrame) -> pd.DataFrame:
+    """Sort within tiers by score + model bonus; approved sub-groups keep their order unless REORDER_APPROVED."""
+    t = top.copy()
+    t["v2_tier"] = [tier_of(r) for r in t.itertuples()]
+    t["v2_score"] = t.score + t.model_bonus
+    fixed = (t.v2_tier < len(v1.APPROVED_ORDER)) & (not REORDER_APPROVED)
+    t["fixed_pos"] = np.where(fixed, t.tier_pos, 0)
+    t = t.sort_values(["v2_tier", "fixed_pos", "v2_score", "tiebreak"],
+                      ascending=[True, True, False, False], kind="stable")
+    t["rank"] = np.arange(1, len(t) + 1)
+    return t
+
+
+def score_outside(genes: list[str], res: dict) -> pd.DataFrame:
+    """v1-style rows for genes not in top100_v1: clinical targets use their v1 score, others DE support."""
+    clin, pool = res["clin"], res["cand_pool"]
+    rows = []
+    for g in genes:
+        if g in clin.index:
+            r = clin.loc[g].copy(); r["kind"] = "clinical"
+        elif g in pool.index:
+            r = pool.loc[g].copy(); r["kind"] = "disease_DE"
+        else:
+            continue  # no v1 evidence at all: not eligible
+        r["tier"], r["tier_pos"] = len(v1.APPROVED_ORDER), 0
+        r["tiebreak"] = r.get("de_score", 0) if pd.notna(r.get("de_score", np.nan)) else 0
+        rows.append(r.rename(g))
+    return pd.DataFrame(rows)
+
+
+def main(models: list[str], dry_run: bool):
+    scores = pd.read_csv(SCORES)
+    missing = [m for m in models if f"null_percentile{MODELS[m]}" not in scores.columns]
+    if missing:
+        raise SystemExit(f"{SCORES.name} has no columns for {missing} yet (need null_percentile{MODELS[missing[0]]}). "
+                         "Rerun once the screen is final, or use --dry-run --models with the models present.")
+    out_dir = ROOT / "data" / "v2_dryrun" if dry_run else RESULTS
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    res = v1.build(write=False, verbose=False)
+    top = res["top"].copy()
+    excluded = set(res["excl"].gene)
+    ev = model_evidence(scores, models)
+
+    # Invariant: with no bonus and no replacements, v2 ordering == v1 ordering.
+    chk = order(top.assign(model_bonus=0.0))
+    assert list(chk.index) == list(top.index), "v2 ordering with zero bonus differs from top100_v1"
+
+    def bonus(g):
+        if g not in ev.index:
+            return 0.0
+        if ev.loc[g, "convergent"]:
+            return MODEL_BONUS
+        return SINGLE_MODEL_BONUS if ev.loc[g, "max_models_pass"] >= 1 else 0.0
+
+    # Replacements from outside the list.
+    outside = [g for g in ev.index[ev.strong] if g not in top.index and g not in excluded]
+    incoming = score_outside(outside, res)
+    if len(incoming):
+        incoming = incoming.assign(model_bonus=[bonus(g) for g in incoming.index])
+        incoming = incoming.sort_values("score", ascending=False).head(MAX_REPLACEMENTS)
+    protect = {"genetic_risk"} if PROTECT_GENETIC else set()
+    slots = top[(top.kind != "clinical") & ~top.kind.isin(protect)].copy()
+    slots["model_bonus"] = [bonus(g) for g in slots.index]
+    slots = slots[~slots.index.isin(ev.index[ev.convergent])]  # a convergent gene keeps its slot
+    weakest = slots.sort_values(["score", "tiebreak"]).head(len(incoming))
+    top = pd.concat([top.drop(index=weakest.index), incoming])
+    top["model_bonus"] = [bonus(g) for g in top.index]
+
+    v2 = order(top).join(ev, how="left")
+    v1_rank = res["top"]["rank"]
+    v2["v1_rank"] = v1_rank.reindex(v2.index)
+    v2["rank_change"] = v2.v1_rank - v2["rank"]
+    assert len(v2) == 100 and v2.index.is_unique
+
+    changes = ([dict(gene=g, change="out", v1_rank=int(v1_rank[g]), why="weakest non-clinical slot")
+                for g in weakest.index]
+               + [dict(gene=g, change="in", v2_rank=int(v2.loc[g, "rank"]),
+                       why=f"strong convergent model hit ({ev.loc[g, 'best_cell_type']})") for g in incoming.index]
+               + [dict(gene=g, change="moved", v1_rank=int(v2.loc[g, "v1_rank"]), v2_rank=int(v2.loc[g, "rank"]),
+                       why=("up: convergent model hit" if bool(v2.loc[g, "convergent"]) and v2.loc[g, "rank_change"] > 0
+                            else "shifted by other genes' bonus or replacements"))
+                  for g in v2.index if pd.notna(v2.loc[g, "v1_rank"]) and v2.loc[g, "rank_change"] != 0])
+    v2.rename_axis("gene")[["rank"]].reset_index()[["rank", "gene"]].to_csv(out_dir / "top100_v2.csv", index=False)
+    cols = ["rank", "v1_rank", "rank_change", "kind", "v2_tier", "score", "model_bonus", "v2_score", "convergent",
+            "strong", "max_models_pass", "best_cell_type", "convergent_cell_types"] + [f"pct_{m}" for m in models] \
+        + ["highest_phase", "reason"]
+    v2.rename_axis("gene")[[c for c in cols if c in v2.columns]].to_csv(out_dir / "top100_v2_details.csv",
+                                                                      float_format="%.4g")
+    pd.DataFrame(changes).to_csv(out_dir / "top100_v2_changes.csv", index=False)
+
+    pd.set_option("display.width", 220)
+    print(f"models: {models}{' (DRY RUN)' if dry_run else ''}; scored genes: {len(ev)}, convergent: "
+          f"{int(ev.convergent.sum())}, strong: {int(ev.strong.sum())}; replacements: {len(incoming)}")
+    print(pd.DataFrame(changes).to_string(index=False) if changes else "no changes")
+    print(f"wrote {out_dir / 'top100_v2.csv'}")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--models", default=",".join(CONVERGENT_MODELS),
+                   help="comma-separated models that must all pass (default: geneformer,scgpt)")
+    p.add_argument("--dry-run", action="store_true")
+    a = p.parse_args()
+    CONVERGENT_MODELS[:] = a.models.split(",")
+    main(CONVERGENT_MODELS, a.dry_run)
