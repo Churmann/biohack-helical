@@ -1,0 +1,53 @@
+gene_symbol,highest_phase,drugs,mechanism,reason
+MC2R,Approved,CORTICOTROPIN ZINC HYDROXIDE (Approved),Melanocortin receptor 2 agonist [AGONIST],"ACTH receptor; acts through adrenal steroids, already covered by NR3C1"
+ATP4A,Pre-approval (filed),LEMINOPRAZOLE (Pre-approval (filed)); OMEPRAZOLE (Phase 2/3),Potassium-transporting ATPase inhibitor [INHIBITOR],proton pump (gastric acid)
+ATP4B,Pre-approval (filed),LEMINOPRAZOLE (Pre-approval (filed)); OMEPRAZOLE (Phase 2/3),Potassium-transporting ATPase inhibitor [INHIBITOR],proton pump (gastric acid)
+CRBN,Phase 3,THALIDOMIDE (Phase 3); LENALIDOMIDE (Phase 2),CRL4(CRBN) E3 ubiquitin ligase inhibitor [INHIBITOR]; CRL4(CRBN) E3 ubiquitin ligase modulator [MODULATOR],thalidomide/lenalidomide E3 ligase machinery
+CUL4A,Phase 3,THALIDOMIDE (Phase 3); LENALIDOMIDE (Phase 2),CRL4(CRBN) E3 ubiquitin ligase inhibitor [INHIBITOR]; CRL4(CRBN) E3 ubiquitin ligase modulator [MODULATOR],thalidomide/lenalidomide E3 ligase machinery
+DDB1,Phase 3,THALIDOMIDE (Phase 3); LENALIDOMIDE (Phase 2),CRL4(CRBN) E3 ubiquitin ligase inhibitor [INHIBITOR]; CRL4(CRBN) E3 ubiquitin ligase modulator [MODULATOR],thalidomide/lenalidomide E3 ligase machinery
+RBX1,Phase 3,THALIDOMIDE (Phase 3); LENALIDOMIDE (Phase 2),CRL4(CRBN) E3 ubiquitin ligase inhibitor [INHIBITOR]; CRL4(CRBN) E3 ubiquitin ligase modulator [MODULATOR],thalidomide/lenalidomide E3 ligase machinery
+XDH,Phase 3,ALLOPURINOL (Phase 3); FEBUXOSTAT (Early Phase 1),Xanthine dehydrogenase inhibitor [INHIBITOR],"allopurinol (thiopurine dose optimisation, not a disease mechanism)"
+FDPS,Phase 3,ZOLEDRONIC ACID (Phase 3),Farnesyl diphosphate synthase inhibitor [INHIBITOR],bisphosphonate (bone)
+GIPR,Phase 3,TIRZEPATIDE (Phase 3),Gastric inhibitory polypeptide receptor agonist [AGONIST],tirzepatide (metabolic)
+GLP1R,Phase 3,TIRZEPATIDE (Phase 3),Glucagon-like peptide 1 receptor agonist [AGONIST],tirzepatide (metabolic)
+HRH2,Phase 3,PIBUTIDINE (Phase 3),Histamine H2 receptor antagonist [ANTAGONIST],H2 blocker (gastric acid)
+SLC6A2,Phase 2/3,BUPROPION (Phase 2/3); DULOXETINE (Phase 2); PHENTERMINE (Phase 2),Norepinephrine transporter inhibitor [INHIBITOR]; Norepinephrine transporter releasing agent [RELEASING AGENT],monoamine transporter (antidepressant)
+CNR1,Phase 2/3,CANNABIDIOL (Phase 2/3); DRONABINOL (Phase 1/2),Cannabinoid CB1 receptor agonist [AGONIST]; Cannabinoid CB1 receptor negative allosteric modulator [NEGATIVE ALLOSTERIC MODULATOR],"cannabinoid, symptom relief"
+HMGCR,Phase 2/3,ROSUVASTATIN (Phase 2/3); ATORVASTATIN (Phase 2),HMG-CoA reductase inhibitor [INHIBITOR],statin (metabolic)
+SLC5A2,Phase 2/3,DAPAGLIFLOZIN (Phase 2/3); EMPAGLIFLOZIN (Phase 2),Sodium/glucose cotransporter 2 inhibitor [INHIBITOR],SGLT2 inhibitor (metabolic)
+SLC6A3,Phase 2/3,BUPROPION (Phase 2/3); MODAFINIL (Phase 2/3),Dopamine transporter inhibitor [INHIBITOR],monoamine transporter (antidepressant)
+GHR,Phase 2/3,SOMATROPIN (Phase 2/3),Growth hormone receptor agonist [AGONIST],growth hormone (growth)
+PPARA,Phase 2/3,FENOFIBRATE (Phase 2/3),Peroxisome proliferator-activated receptor alpha agonist [AGONIST],fenofibrate (metabolic)
+HRH1,Phase 2,DESLORATADINE (Phase 2); RUPATADINE (Phase 2); DIPHENHYDRAMINE (Phase 1/2),Histamine H1 receptor antagonist [ANTAGONIST],antihistamine
+ADRA2A,Phase 2,MIRTAZAPINE (Phase 2),Adrenergic receptor alpha-2 antagonist [ANTAGONIST],neurotransmitter receptor (mirtazapine)
+ADRA2B,Phase 2,MIRTAZAPINE (Phase 2),Adrenergic receptor alpha-2 antagonist [ANTAGONIST],neurotransmitter receptor (mirtazapine)
+ADRA2C,Phase 2,MIRTAZAPINE (Phase 2),Adrenergic receptor alpha-2 antagonist [ANTAGONIST],neurotransmitter receptor (mirtazapine)
+CA2,Phase 2,TOPIRAMATE (Phase 2),Carbonic anhydrase II inhibitor [INHIBITOR],carbonic anhydrase (topiramate)
+CA4,Phase 2,TOPIRAMATE (Phase 2),Carbonic anhydrase IV inhibitor [INHIBITOR],carbonic anhydrase (topiramate)
+CNR2,Phase 2,OLORINAB (Phase 2),Cannabinoid CB2 receptor agonist [AGONIST],"cannabinoid, abdominal pain (olorinab)"
+EPCAM,Phase 2,ADECATUMUMAB (Phase 2),Epithelial cell adhesion molecule inhibitor [INHIBITOR],epithelial cancer antibody (adecatumumab)
+GPD2,Phase 2,METFORMIN (Phase 2),Mitochondrial glycerol-3-phosphate dehydrogenase inhibitor [INHIBITOR],mitochondrial enzyme (metformin)
+GRIA1,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic AMPA antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIA2,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic AMPA antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIA3,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic AMPA antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIA4,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic AMPA antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIK1,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic kainate antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIK2,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic kainate antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIK3,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic kainate antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIK4,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic kainate antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+GRIK5,Phase 2,TOPIRAMATE (Phase 2),Glutamate receptor ionotropic kainate antagonist [ANTAGONIST],ion-channel subunit (topiramate)
+HTR2A,Phase 2,MIRTAZAPINE (Phase 2),Serotonin 2a (5-HT2a) receptor antagonist [ANTAGONIST],neurotransmitter receptor (mirtazapine)
+HTR2C,Phase 2,MIRTAZAPINE (Phase 2),Serotonin 2c (5-HT2c) receptor antagonist [ANTAGONIST],neurotransmitter receptor (mirtazapine)
+MTNR1A,Phase 2,MELATONIN (Phase 2),Melatonin receptor agonist [AGONIST],melatonin
+MTNR1B,Phase 2,MELATONIN (Phase 2),Melatonin receptor agonist [AGONIST],melatonin
+OPRD1,Phase 2,NALTREXONE (Phase 2),Opioid receptors; mu/kappa/delta antagonist [ANTAGONIST],opioid receptor (low-dose naltrexone; proposed IBD effect is not via mucosal opioid receptors)
+OPRK1,Phase 2,NALTREXONE (Phase 2),Opioid receptors; mu/kappa/delta antagonist [ANTAGONIST],opioid receptor (low-dose naltrexone; proposed IBD effect is not via mucosal opioid receptors)
+OPRM1,Phase 2,NALTREXONE (Phase 2),Opioid receptors; mu/kappa/delta antagonist [ANTAGONIST],opioid receptor (low-dose naltrexone; proposed IBD effect is not via mucosal opioid receptors)
+REN,Phase 2,SITOKIREN (Phase 2),Renin inhibitor [INHIBITOR],renin inhibitor (blood pressure)
+SLC6A4,Phase 2,DULOXETINE (Phase 2),Serotonin transporter inhibitor [INHIBITOR],monoamine transporter (antidepressant)
+TPH1,Phase 2,TELOTRISTAT (Phase 2),Tryptophan 5-hydroxylase inhibitor [INHIBITOR],telotristat (serotonin-driven diarrhoea)
+TPH2,Phase 2,TELOTRISTAT (Phase 2),Tryptophan 5-hydroxylase inhibitor [INHIBITOR],telotristat (serotonin-driven diarrhoea)
+FAAH,Phase 1/2,ACETAMINOPHEN (Phase 1/2),Anandamide amidohydrolase inhibitor [INHIBITOR],analgesia (acetaminophen)
+NR3C2,Phase 1/2,VAMOROLONE (Phase 1/2),Mineralocorticoid receptor antagonist [ANTAGONIST],mineralocorticoid receptor (vamorolone off-target)
+TNFSF11,Phase 1/2,DENOSUMAB (Phase 1/2),Tumor necrosis factor ligand superfamily member 11 inhibitor [INHIBITOR],denosumab (bone)
+TRPV1,Phase 1/2,ACETAMINOPHEN (Phase 1/2),Vanilloid receptor opener [OPENER],ion channel (acetaminophen analgesia)

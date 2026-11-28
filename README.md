@@ -111,5 +111,7 @@ Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (f
 | `de.py` | `results/de/*.csv.gz`, `results/de_runs.csv`: PyDESeq2, `~ age + sex + chip_version + condition` for Fibroblasts and Macrophages CD163-lo / CD163-hi / ITGA4+, with and without chip-b donors; plus inflammatory myeloid vs resident macrophages, paired by donor, in CD_inflamed donors |
 | `abundance.py` | `results/abundance_inflammatory_myeloid_*.csv`: inflammatory myeloid share of all macrophages and monocytes per donor |
 | `top100.py` | `results/replicated_hits.csv`, `results/top100_baseline.csv`: hits significant in Discovery and replicated, ranked by summed Stouffer z |
+| `atlas_expression.py` | `data/atlas_expression_by_label.h5ad`: % expressing and mean CP10k per gene in all 57 cell types |
+| `submission_v1.py` | `results/top100_v1.csv` (rank, gene) and `results/top100_v1_details.csv`: clinical targets from `results/clinical_targets.csv` scored by phase + data support, plus replicated disease-DE genes; `results/pathway_coverage_v1.csv` |
 
 Groupings and thresholds are in `src/ibd/config.py`.
