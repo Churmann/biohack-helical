@@ -1,10 +1,10 @@
 **Data use**
 
-IBDverse ileum atlas, 343 donors. Macrophage and fibroblast donor pseudobulk was tested with DESeq2; hits must replicate from Discovery (171 donors) to Replication (172). Without chip-b donors, 930 of 938 hits (797 of 805 genes) were kept. Inflammatory myeloid share rises from 1.0% to 19.7% (median) in inflamed Discovery donors (odds ratio 7.9) and 1.7% to 17.4% in Replication (16.0). LIANA tested 12,363 ligand-receptor interactions; 208 were inflamed-specific in both cohorts, including IL10 to IL10RA/IL10RB.
+IBDverse ileum atlas, 343 donors. Macrophage and fibroblast donor pseudobulk (Squair 2021) was tested with DESeq2, adjusting for age, sex and 10x chemistry; hits must replicate from Discovery (171 donors) to Replication (172). Without chip-b donors, 930 of 938 hits (797 of 805 genes) were kept. Inflammatory myeloid share rises from 1.0% to 19.7% (median) in inflamed Discovery donors (odds ratio 7.9) and 1.7% to 17.4% in Replication (16.0). LIANA tested 12,363 ligand-receptor interactions; 208 were inflamed-specific in both cohorts, including IL10 to IL10RA/IL10RB.
 
 **Model use**
 
-Geneformer and scGPT ran 255 gene × cell-type knockouts. A convergent hit beats 90% of detection-matched random knockouts and moves cells toward healthy in both models: 9 passed, 4.25 expected by chance. Fine-tuned Geneformer (AUROC 0.81, 0.77 on held-out donors) lost to PCA (0.87, 0.81; Ahlmann-Eltze 2025). To validate the signal, 36 approved or Phase 3 targets were tested: they beat random knockouts (AUROC 0.60, 0.57) but not other candidates (0.52, 0.50), and PCA matched them. The 0.75 bonus therefore moved 6 genes up (RIPK1 24 ranks, CXCL10 23, IL1B 19, CD80 2, ICAM1 1, JUNB 1).
+Geneformer and scGPT ran 255 gene × cell-type knockouts. A convergent hit beats 90% of detection-matched random knockouts and moves cells toward healthy in both models: 9 passed, 4.25 expected by chance. Fine-tuned Geneformer (AUROC 0.81, 0.77 on held-out donors) lost to PCA (0.87, 0.81; Ahlmann-Eltze 2025). To validate the signal, 36 approved or Phase 3 targets were tested: they beat random knockouts (AUROC 0.60, 0.57) but not other candidates (0.52, 0.50), and PCA matched them, so the model gets a small weight: the 0.75 bonus moved 6 genes up (RIPK1 24 ranks, CXCL10 23, IL1B 19, CD80 2, ICAM1 1, JUNB 1).
 
 **Ranking logic**
 
@@ -16,4 +16,4 @@ Genetic-only genes need ≥10% expression in a focus cell type (IRGM failed, 0.9
 
 **Example target: PDE4B**
 
-Phase 3 (tetomilast). Expressed by 61% of CD163-hi macrophages, up 2.3-fold (Discovery) and 2.7-fold (Replication) when inflamed. Knockout percentiles in CD163-hi: Geneformer 95, scGPT 100, PCA 75. Not a model hit: its Geneformer shift points away from healthy. PDE4B sustains myeloid TNF (Jin & Conti 2002).
+Phase 3 (tetomilast). Expressed by 61% of CD163-hi macrophages, up 2.3-fold (Discovery) and 2.7-fold (Replication) when inflamed. Knockout percentiles in CD163-hi: Geneformer 95, scGPT 100, PCA 75. Not a model hit: its Geneformer shift points away from healthy. PDE4B sustains myeloid TNF (Jin & Conti 2002), so inhibiting it dampens TNF output.
