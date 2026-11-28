@@ -28,10 +28,10 @@ TYPES = ["Macrophages CD163-hi", "Macrophages CD163-lo", "Fibroblasts"]
 PER_DONOR = 20
 MIN_CTRL = 5          # control donors need at least this many cells of the type
 MIN_FRAC = 0.05
-N_NULL = 5
+N_NULL = 30
 SEED = 20261128
 VOCAB = Path.home() / ".cache/helical/models/geneformer/v2/token_dictionary.json"
-OUT = ROOT / "data" / "perturb" / "perturb_ko_discovery.h5ad"
+OUT = ROOT / "data" / "perturb" / "perturb_ko_discovery_null30.h5ad"
 
 
 def gene_list() -> pd.DataFrame:
