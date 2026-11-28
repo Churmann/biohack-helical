@@ -1,0 +1,13 @@
+gene,contrast,direction,lfc_disc,lfc_rep,z,padj_disc,fdr_rep,robust_no_chipb,pathways,in_clinical_targets,clinical_phase,clinical_drugs,top100_v2_rank,pct_fibroblasts,top_label,ko_null_pct_binned_gf
+STAT1,CD_inflamed_vs_Healthy,up,1.27292,1.33854,6.79027,0.00212975,4.30122e-06,True,TGF-beta,False,,,80.0,39.2,Macrophages CCL3/4+ CXCL9/10+,100.0
+CD109,CD_inflamed_vs_Healthy,down,-1.40693,-0.811677,6.33683,1.61245e-05,0.00516773,True,TGF-beta,False,,,,24.6,Endothelial cells,
+CTSK,CD_inflamed_vs_Healthy,up,1.12184,0.80354,6.27272,0.000204558,0.000939381,True,collagen/ECM remodelling,False,,,,41.4,Fibroblasts,
+OSMR,CD_inflamed_vs_Healthy,up,0.654127,0.925942,5.63209,0.0243794,7.77437e-05,True,IL-11/OSM,True,Phase 2,VIXARELIMAB (Phase 2),52.0,37.5,Endothelial cells,85.0
+COL18A1,CD_inflamed_vs_Healthy,up,0.677117,0.961154,5.60696,0.0466442,3.23286e-05,True,collagen/ECM remodelling,False,,,,58.2,Pericyte cells,
+FOS,CD_inflamed_vs_Healthy,up,2.28053,2.13316,5.54627,0.00464372,0.00101977,True,TGF-beta,False,,,,15.7,Macrophages ITGA4+,
+TIMP1,CD_inflamed_vs_Healthy,up,1.03284,0.650655,5.18147,0.0006312,0.02508,True,collagen/ECM remodelling,False,,,,70.1,Macrophages CCL3/4+ CXCL9/10+,
+CTSS,CD_inflamed_vs_Healthy,up,1.28336,0.723695,5.16938,0.00141397,0.0146433,True,collagen/ECM remodelling,False,,,,33.2,Macrophages ITGA4+,
+SPRY1,CD_inflamed_vs_Healthy,down,-0.704208,-0.661097,5.12712,0.04957,0.000354033,True,TGF-beta,False,,,,48.4,Pericyte cells,
+LTBP4,CD_inflamed_vs_Healthy,down,-0.610933,-0.428717,4.73917,0.00602712,0.0167071,True,TGF-beta,False,,,,75.0,Fibroblasts,
+COL6A3,CD_inflamed_vs_Healthy,up,0.669088,0.369163,4.3489,0.0295218,0.0167071,True,collagen/ECM remodelling,False,,,,79.2,Fibroblasts,
+PLOD2,CD_inflamed_vs_Healthy,up,1.15741,0.639657,4.17649,0.0142577,0.0493565,True,collagen/ECM remodelling,False,,,,27.0,Enterocytes top villus,

@@ -1,0 +1,11 @@
+cell_type,part,condition,cells,donors
+Macrophages CD163-hi,train,Healthy,2655,112
+Macrophages CD163-hi,train,CD_inflamed,1046,29
+Macrophages CD163-hi,test,Healthy,2552,115
+Macrophages CD163-hi,test,CD_inflamed,1729,35
+Macrophages CD163-hi,ko_control,CD_inflamed,641,35
+Fibroblasts,train,Healthy,1832,108
+Fibroblasts,train,CD_inflamed,719,29
+Fibroblasts,test,Healthy,1602,113
+Fibroblasts,test,CD_inflamed,1096,35
+Fibroblasts,ko_control,CD_inflamed,508,30

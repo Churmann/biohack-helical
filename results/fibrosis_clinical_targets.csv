@@ -1,0 +1,13 @@
+gene,drug,mechanism,fibrosis_trials,fibrosis_phase,in_clinical_targets,clinical_highest_phase,top100_v2_rank,atlas_symbol,pct_fibroblasts,top_label,pct_top_label,fibroblast_DE,fibrosis_pathways
+TGFBR1,ontunisertib (AGMB-129),gut-restricted ALK5 inhibitor,"NCT05843578 (Ph2a, completed); NCT07683325 (Ph2b, recruiting)",Phase 2b,True,Phase 2,69,TGFBR1,26.4,Macrophages CD163-hi,70.3,,TGF-beta; collagen/ECM remodelling
+ROCK1,RXC008,gut-restricted pan-ROCK inhibitor,"NCT07832435 (Ph2, not yet recruiting)",Phase 2,False,,,ROCK1,59.3,pDCs/cDC2,93.0,,
+ROCK2,RXC008,gut-restricted pan-ROCK inhibitor,"NCT07832435 (Ph2, not yet recruiting)",Phase 2,False,,,ROCK2,65.6,Enterocytes top villus,93.8,,
+IL36R,spesolimab,anti-IL-36R antibody,"NCT05013385 (Ph2a, terminated, n=5)",Phase 2a,True,Phase 2/3,,IL1RL2,4.3,Fibroblasts,4.3,,
+PDE4B,PALI-2108,colon-targeted PDE4 inhibitor prodrug,NCT07428096 (Ph1b fibrostenotic CD cohort),Phase 1b,True,Phase 3,25,PDE4B,35.0,pDCs/cDC2,99.5,,
+PDE4D,PALI-2108,colon-targeted PDE4 inhibitor prodrug,NCT07428096 (Ph1b fibrostenotic CD cohort),Phase 1b,True,Phase 3,33,PDE4D,76.8,Tuft cells,97.7,,
+HMGCR,rosuvastatin,HMG-CoA reductase inhibitor,"NCT06538649 (early Ph1, recruiting)",Early Phase 1,True,Phase 2/3,,HMGCR,10.6,Goblet cells mid villus,79.4,,
+MTOR,sirolimus (rapamycin),mTOR inhibitor via FKBP12,"NCT02675153 (phase NA, unknown status)",NA,False,,,MTOR,20.7,Goblet cells crypt MKI67+,66.5,,
+FKBP1A,sirolimus (rapamycin),mTOR inhibitor via FKBP12,"NCT02675153 (phase NA, unknown status)",NA,True,Phase 3,39,FKBP1A,31.6,Enterocytes BEST4+,87.1,,TGF-beta
+IL23A,risankizumab / mirikizumab,anti-IL-23 p19,"NCT07177118 (Ph3 fibrostenotic, not yet recruiting); NCT06997965 (Ph4 inflammatory strictures)",Phase 3/4,True,Approved,2,IL23A,0.2,T cells CD4+ naive,5.3,,
+IL12B,ustekinumab,anti-IL-12/23 p40,NCT07177118 (comparator arm),Phase 3,True,Approved,3,IL12B,0.0,Macrophages CCL3/4+ CXCL9/10+,1.2,,
+TNF,adalimumab / infliximab,anti-TNF,"NCT03220841 (STRIDENT, Ph4); NCT01986127 (intralesional, Ph3, terminated); NCT05584228",Phase 3/4,True,Approved,1,TNF,0.8,T cells CD4+ memory CXCR6+,40.9,,
