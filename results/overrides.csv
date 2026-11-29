@@ -53,3 +53,20 @@ PDE4C,append_tier,,added trial targets,"placed after the trial-target tier so th
 LRRK2,drop,MS4A1,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.74, no convergent knockout hit",top100_final_b_details.csv,final_c
 PTPN22,drop,TLR9,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.19, no convergent knockout hit",top100_final_b_details.csv,final_c
 TNFAIP3,drop,PDE4C,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.18, no convergent knockout hit",top100_final_b_details.csv,final_c
+SMAD3,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.89 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+ADCY7,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.89 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+FCGR2A,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.89 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+NFKBIA,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.88 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+FOSL2,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.88 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+IRF8,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.84 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+ADAM17,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.84 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+OSM,drop,SMAD3,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+IL6,drop,ADCY7,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+IL6ST,drop,FCGR2A,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+IL1A,drop,NFKBIA,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+CX3CL1,drop,FOSL2,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+PIKFYVE,drop,IRF8,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.13, no convergent knockout hit",top100_final_b_details.csv,final_d
+NLRP3,drop,ADAM17,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+CXCL10,keep,,,"convergent knockout hit (Geneformer and scGPT) with a trial target; kept in final_d",top100_final_b_details.csv,final_d
+IL36R,keep,,,"fibrostenotic Crohn's trial target (spesolimab); kept in final_d",top100_final_b_details.csv,final_d
+DHFR,keep,,,"established IBD drug target (methotrexate); kept in final_d",top100_final_b_details.csv,final_d

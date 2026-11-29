@@ -20,12 +20,15 @@ overrides.csv columns: gene, action, value, tier, reason, source, stage
   genetic_block  follows the pinned ranks, sorted by Open Targets genetic association
   drop           value = the added gene this drop makes room for (the drop is skipped if that add fails)
   add            value = kind: "clinical" (needs a verified IBD trial) or "genetic_risk" (no drug;
-                 needs Open Targets genetic association > MIN_GENETIC and >= MIN_FOCUS_PCT % of a focus cell type)
+                 needs Open Targets genetic association > MIN_GENETIC and >= MIN_FOCUS_PCT % of a focus cell type).
+                 A gene dropped by an earlier stage can be re-added: it is re-scored as the new kind, with that
+                 kind's checks, and the earlier drop is superseded.
   keep           assert the gene stays in the list (a drop in a later stage overrides it)
   append_tier    tier = label; place the (clinical) gene in its own tier directly after "other trial targets",
                  ordered by score + model_bonus, so the ranks above it do not move
   stage          "v4b" rows reproduce results/top100_v4b.csv; later stages are changes on top of it,
-                 in the order of STAGES. --stage S builds from every row up to and including stage S.
+                 each on top of its PARENT stage. --stage S builds from the rows of S and all its ancestors
+                 (final_c and final_d are alternative branches, both built on final_b).
 
 Added genes are scored with the same formula as every other gene:
   clinical:      phase weight + 2 x min(DE score, 20)/20 + min(max % expressing / 10, 1)
@@ -43,7 +46,9 @@ change the list.
 checks that ranks 1-25 equal results/top100_final.csv.
 --stage final_c writes results/top100_final_c.csv and results/top100_final_c_details.csv, and also
 checks that ranks 1-93 equal results/top100_final_b.csv.
-Usage: python src/build_final.py [--allow-change] [--stage final|final_b|final_c]
+--stage final_d writes results/top100_final_d.csv and results/top100_final_d_details.csv (built on final_b, not
+final_c), and also checks that ranks 1-25 equal results/top100_final_b.csv.
+Usage: python src/build_final.py [--allow-change] [--stage final|final_b|final_c|final_d]
 """
 
 import sys
@@ -71,10 +76,21 @@ MIN_GENETIC = 0.5
 MIN_FOCUS_PCT = v1.MIN_FOCUS_PCT   # 10 %
 N_FROZEN_TOP = 25
 GENETIC_TIER = "genetic risk block"
-STAGES = ["v4b", "final", "final_b", "final_c"]
-OUTPUT = {"final": "top100_final", "final_b": "top100_final_b", "final_c": "top100_final_c"}
+STAGES = ["v4b", "final", "final_b", "final_c", "final_d"]
+PARENT = {"v4b": None, "final": "v4b", "final_b": "final", "final_c": "final_b", "final_d": "final_b"}
+OUTPUT = {"final": "top100_final", "final_b": "top100_final_b", "final_c": "top100_final_c",
+          "final_d": "top100_final_d"}
 # stage -> (previous stage, number of leading ranks that must equal the previous stage's list)
-PREVIOUS = {"final_b": ("final", 25), "final_c": ("final_b", 93)}
+PREVIOUS = {"final_b": ("final", 25), "final_c": ("final_b", 93), "final_d": ("final_b", 25)}
+
+
+def lineage(stage: str) -> list[str]:
+    """The stage and its ancestors, oldest first."""
+    out = []
+    while stage is not None:
+        out.insert(0, stage)
+        stage = PARENT[stage]
+    return out
 KINDS = {"clinical", "genetic_risk"}
 
 
@@ -169,6 +185,17 @@ def build(ov: pd.DataFrame, evd: Evidence, log: list) -> pd.DataFrame:
     gen = evd.gen.genetic_score
 
     adds = ov[ov.action == "add"]
+    # Re-add: a gene that an earlier stage dropped may be added again in a later stage. Its evidence row is
+    # replaced by a fresh score for the new kind (with that kind's checks), and the earlier drop is superseded.
+    st = {s: i for i, s in enumerate(STAGES)}
+    drops = ov[ov.action == "drop"]
+    readd_stage = {}
+    for r in adds.itertuples():
+        if r.gene in ev.index:
+            earlier = drops[(drops.gene == r.gene) & (drops.stage.map(st) < st[r.stage])]
+            assert len(earlier), f"add {r.gene}: already in the list"
+            readd_stage[r.gene] = r.stage
+    ev = ev.drop(index=list(readd_stage))
     failed, new = set(), {}
     for r in adds.itertuples():
         assert r.value in KINDS, f"add {r.gene}: value must be one of {KINDS}, got {r.value!r}"
@@ -185,6 +212,9 @@ def build(ov: pd.DataFrame, evd: Evidence, log: list) -> pd.DataFrame:
         ev = pd.concat([ev, pd.DataFrame.from_dict(new, orient="index")])
 
     for r in ov[ov.action == "drop"].itertuples():
+        if r.gene in readd_stage and st[r.stage] < st[readd_stage[r.gene]]:
+            log.append(f"superseded  {r.gene}: dropped in {r.stage}, re-added in {readd_stage[r.gene]}")
+            continue
         if r.value and r.value in failed:
             log.append(f"KEPT        {r.gene}: its replacement {r.value} failed")
             continue
@@ -268,7 +298,7 @@ def main():
     assert stage in OUTPUT, f"--stage must be one of {list(OUTPUT)}"
     ov = pd.read_csv(OVERRIDES, dtype=str, keep_default_na=False)
     assert set(ov.stage) <= set(STAGES), f"unknown stage in overrides.csv: {set(ov.stage) - set(STAGES)}"
-    ov = ov[ov.stage.map(STAGES.index) <= STAGES.index(stage)]
+    ov = ov[ov.stage.isin(lineage(stage))]
     evd = Evidence()
     frozen = pd.read_csv(FROZEN).gene.tolist()
 
