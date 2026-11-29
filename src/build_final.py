@@ -22,6 +22,8 @@ overrides.csv columns: gene, action, value, tier, reason, source, stage
   add            value = kind: "clinical" (needs a verified IBD trial) or "genetic_risk" (no drug;
                  needs Open Targets genetic association > MIN_GENETIC and >= MIN_FOCUS_PCT % of a focus cell type)
   keep           assert the gene stays in the list (a drop in a later stage overrides it)
+  append_tier    tier = label; place the (clinical) gene in its own tier directly after "other trial targets",
+                 ordered by score + model_bonus, so the ranks above it do not move
   stage          "v4b" rows reproduce results/top100_v4b.csv; later stages are changes on top of it,
                  in the order of STAGES. --stage S builds from every row up to and including stage S.
 
@@ -30,7 +32,7 @@ Added genes are scored with the same formula as every other gene:
   genetic_risk:  genetic association + 2 x min(DE score, 20)/20 + min(max % expressing / 10, 1)
   plus the model bonus (0.75) when the knockout is a convergent hit (build_v2.model_evidence).
 Order: pinned ranks, the genetic block, remaining trial targets by score + model_bonus,
-non-clinical genes by score + model_bonus. Ties keep the evidence file's order (added genes last).
+append_tier genes by score + model_bonus, non-clinical genes by score + model_bonus. Ties keep the evidence file's order (added genes last).
 
 Every run rebuilds the v4b stage and asserts it equals results/top100_v4b.csv. The full build
 must also equal it unless --allow-change is given. Edit overrides.csv, never this file, to
@@ -39,7 +41,9 @@ change the list.
 --stage final (default) writes results/top100_final.csv and results/top100_final_details.csv.
 --stage final_b writes results/top100_final_b.csv and results/top100_final_b_details.csv, and also
 checks that ranks 1-25 equal results/top100_final.csv.
-Usage: python src/build_final.py [--allow-change] [--stage final|final_b]
+--stage final_c writes results/top100_final_c.csv and results/top100_final_c_details.csv, and also
+checks that ranks 1-93 equal results/top100_final_b.csv.
+Usage: python src/build_final.py [--allow-change] [--stage final|final_b|final_c]
 """
 
 import sys
@@ -67,8 +71,10 @@ MIN_GENETIC = 0.5
 MIN_FOCUS_PCT = v1.MIN_FOCUS_PCT   # 10 %
 N_FROZEN_TOP = 25
 GENETIC_TIER = "genetic risk block"
-STAGES = ["v4b", "final", "final_b"]
-OUTPUT = {"final": "top100_final", "final_b": "top100_final_b"}
+STAGES = ["v4b", "final", "final_b", "final_c"]
+OUTPUT = {"final": "top100_final", "final_b": "top100_final_b", "final_c": "top100_final_c"}
+# stage -> (previous stage, number of leading ranks that must equal the previous stage's list)
+PREVIOUS = {"final_b": ("final", 25), "final_c": ("final_b", 93)}
 KINDS = {"clinical", "genetic_risk"}
 
 
@@ -197,11 +203,16 @@ def build(ov: pd.DataFrame, evd: Evidence, log: list) -> pd.DataFrame:
     rest["sort_score"] = rest.score.fillna(0) + rest.model_bonus.fillna(0)
     rest["clin"] = rest.kind.eq("clinical")
     rest = rest.sort_values(["clin", "sort_score"], ascending=[False, False], kind="stable")
-    clin, nonclin = rest.index[rest.clin].tolist(), rest.index[~rest.clin].tolist()
+    app = ov[(ov.action == "append_tier") & ov.gene.isin(rest.index)]
+    for r in app.itertuples():
+        assert rest.loc[r.gene, "clin"], f"append_tier {r.gene}: not a clinical target"
+    appended = [g for g in rest.index if g in set(app.gene)]  # already in score order
+    clin = [g for g in rest.index[rest.clin] if g not in appended]
+    nonclin = rest.index[~rest.clin].tolist()
 
-    order = pinned + block + clin + nonclin
+    order = pinned + block + clin + appended + nonclin
     tiers = (pins.tier.tolist() + [GENETIC_TIER] * len(block) + ["other trial targets"] * len(clin)
-             + ["non-clinical"] * len(nonclin))
+             + app.set_index("gene").tier.reindex(appended).tolist() + ["non-clinical"] * len(nonclin))
     out = ev.loc[order].copy()
     out.insert(0, "rank", range(1, len(order) + 1))
     out.insert(1, "tier", tiers)
@@ -211,7 +222,7 @@ def build(ov: pd.DataFrame, evd: Evidence, log: list) -> pd.DataFrame:
 
 
 def check(out: pd.DataFrame, ov: pd.DataFrame, evd: Evidence, frozen: list[str],
-          top25: list[str] | None = None) -> list[str]:
+          prev: tuple[str, list[str], int] | None = None) -> list[str]:
     """List checks; raises on failure. Returns report lines."""
     rep = []
     assert len(out) == 100, f"{len(out)} rows"
@@ -230,9 +241,10 @@ def check(out: pd.DataFrame, ov: pd.DataFrame, evd: Evidence, frozen: list[str],
             f"kept genes present ({', '.join(keep)}): OK"]
     if overridden:
         rep.append(f"keep rows overridden by a later-stage drop: {', '.join(overridden)}")
-    if top25 is not None:
-        assert out.index[:N_FROZEN_TOP].tolist() == top25[:N_FROZEN_TOP], "ranks 1-25 differ from top100_final.csv"
-        rep.append(f"ranks 1-{N_FROZEN_TOP} identical to top100_final.csv: OK")
+    if prev is not None:
+        pname, pgenes, n = prev
+        assert out.index[:n].tolist() == pgenes[:n], f"ranks 1-{n} differ from {pname}.csv"
+        rep.append(f"ranks 1-{n} identical to {pname}.csv: OK")
     lacking = [g for g in out.index if g not in evd.scored.index or pd.isna(evd.scored.loc[g, "max_pct_expressing"])]
     no_atlas = []
     rep.append(f"genes lacking an expression value in clinical_targets_scored.csv: {len(lacking)} -> checked in atlas:")
@@ -288,13 +300,15 @@ def main():
             "convergent", "best_cell_type", "highest_phase", "max_pct_expressing", "top_cell_type", "max_pct_focus",
             "top_focus_cell_type", "atlas_symbol", "atlas_match", "reason", "override"]
     out = out[cols]
-    top25 = None
-    if stage != "final":  # compare with the submitted top100_final.csv
-        top25 = pd.read_csv(RESULTS / "top100_final.csv").gene.tolist()
-        out.insert(3, "final_rank", pd.Series(range(1, 101), index=top25).reindex(out.index))
-        out.insert(4, "rank_change_vs_final", out.final_rank - out["rank"])
+    prev = None
+    if stage in PREVIOUS:  # compare with the previous stage's saved list
+        pstage, n = PREVIOUS[stage]
+        pgenes = pd.read_csv(RESULTS / f"{OUTPUT[pstage]}.csv").gene.tolist()
+        prev = (OUTPUT[pstage], pgenes, n)
+        out.insert(3, f"{pstage}_rank", pd.Series(range(1, 101), index=pgenes).reindex(out.index))
+        out.insert(4, f"rank_change_vs_{pstage}", out[f"{pstage}_rank"] - out["rank"])
 
-    rep = check(out, ov, evd, frozen, top25)
+    rep = check(out, ov, evd, frozen, prev)
     name = OUTPUT[stage]
     out[["rank"]].reset_index()[["rank", "gene"]].to_csv(RESULTS / f"{name}.csv", index=False)
     out.to_csv(RESULTS / f"{name}_details.csv", float_format="%.4g")
@@ -308,11 +322,12 @@ def main():
     if len(moved):
         print("\nGenes that enter or change rank vs v4b:")
         print(moved[["rank", "v4b_rank", "tier", "kind", "score", "model_bonus"]].to_string())
-    if top25 is not None:
-        moved = out[out.rank_change_vs_final.fillna(1) != 0]
-        print("\nGenes that enter or change rank vs top100_final.csv:")
-        print(moved[["rank", "final_rank", "tier", "kind", "score", "model_bonus"]].to_string())
-        print("Leave vs top100_final.csv:", ", ".join(g for g in top25 if g not in out.index))
+    if prev is not None:
+        pname, pgenes, _ = prev
+        moved = out[out[f"rank_change_vs_{pstage}"].fillna(1) != 0]
+        print(f"\nGenes that enter or change rank vs {pname}.csv:")
+        print(moved[["rank", f"{pstage}_rank", "tier", "kind", "score", "model_bonus"]].to_string())
+        print(f"Leave vs {pname}.csv:", ", ".join(g for g in pgenes if g not in out.index))
     print("\nTiers:")
     for t, grp in out.groupby("tier", sort=False):
         print(f"  {t:20s} ranks {grp['rank'].min():3d}-{grp['rank'].max():3d}  ({len(grp)})")

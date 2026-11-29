@@ -44,3 +44,12 @@ IRF1,drop,IMPDH1,,"makes room for the restored antimetabolite targets: disease-D
 JUNB,drop,IMPDH2,,"makes room for the restored antimetabolite targets: disease-DE gene, score 2.24 + knockout bonus 0.75; overrides its final-stage keep",top100_final_details.csv,final_b
 CTSK,drop,PPAT,,"makes room for the restored antimetabolite targets: fibrosis gene, score 2.13, no convergent knockout hit",top100_final_details.csv,final_b
 SMAD3,drop,DHFR,,"makes room for the restored antimetabolite targets: lowest-scoring remaining non-clinical gene (genetic risk, score 1.89) other than the protected CARD9, ATG16L1, NAMPT and GPR35",top100_final_details.csv,final_b
+MS4A1,add,clinical,,"clinical target for the last slots: rituximab (anti-CD20), Phase 2/3 in ulcerative colitis (NCT00261118), verified on ClinicalTrials.gov 2026-11-29; highest-scoring eligible clinical target not in the list",clinical_targets_scored.csv; ClinicalTrials.gov,final_c
+TLR9,add,clinical,,"clinical target for the last slots: cobitolimod (TLR9 agonist), Phase 3 in ulcerative colitis (CONCLUDE, NCT04985968), verified on ClinicalTrials.gov 2026-11-29",clinical_targets_scored.csv; ClinicalTrials.gov,final_c
+PDE4C,add,clinical,,"clinical target for the last slots: tetomilast (OPC-6535, PDE4 inhibitor), Phase 3 in ulcerative colitis (FACTS I, NCT00064441), verified on ClinicalTrials.gov 2026-11-29; next eligible after CD14 (kept out: swapped for NR1H4 in final) and RRM2B (its listed trial NCT01570348 uses fludarabine only as transplant conditioning)",clinical_targets_scored.csv; ClinicalTrials.gov,final_c
+MS4A1,append_tier,,added trial targets,"placed after the trial-target tier so that ranks 1-93 stay identical to final_b; ordered by score",,final_c
+TLR9,append_tier,,added trial targets,"placed after the trial-target tier so that ranks 1-93 stay identical to final_b; ordered by score",,final_c
+PDE4C,append_tier,,added trial targets,"placed after the trial-target tier so that ranks 1-93 stay identical to final_b; ordered by score",,final_c
+LRRK2,drop,MS4A1,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.74, no convergent knockout hit",top100_final_b_details.csv,final_c
+PTPN22,drop,TLR9,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.19, no convergent knockout hit",top100_final_b_details.csv,final_c
+TNFAIP3,drop,PDE4C,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.18, no convergent knockout hit",top100_final_b_details.csv,final_c

@@ -1,6 +1,6 @@
 # Demo video script (3:00)
 
-About 460 spoken words. Figures are in `results/figures/`. Every number matches `results/top100_final_b.csv` and `results/rationale_final_b.md`.
+About 470 spoken words. Figures are in `results/figures/`. Every number matches `results/top100_final_c.csv` and `results/rationale_final_c.md`.
 
 | Time | Section | On screen |
 |---|---|---|
@@ -9,7 +9,7 @@ About 460 spoken words. Figures are in `results/figures/`. Every number matches 
 | 0:50–1:35 | Models | `fig_e_perturbation_vs_nulls.png` |
 | 1:35–2:15 | Ranking | Slide with the score formula and tiers |
 | 2:15–2:45 | Example target: PDE4B | `fig_c_pde4b_by_donor.png` |
-| 2:45–3:00 | Close | Terminal running `python src/build_final.py --allow-change --stage final_b`, then the GitHub page |
+| 2:45–3:00 | Close | Terminal running `python src/build_final.py --allow-change --stage final_c`, then the GitHub page |
 
 ---
 
@@ -31,7 +31,7 @@ About 460 spoken words. Figures are in `results/figures/`. Every number matches 
 ## 1:35–2:15 · Ranking
 **Show:** slide with the score formula and the tier boundaries.
 
-> Each gene gets one score. Trial phase counts most, from 9 for approved down to 3.5. Replicated disease change adds up to 2, expression up to 1. Approved core mechanisms like TNF, IL-23 and JAK fill places 1 to 14. Phase 3 TL1A and IL-23 receptor follow, then the 5-ASA targets. Places 21 to 25 are a genetic block: NOD2, IL10RA and IL10RB, the strongest Crohn's and monogenic IBD genes, plus IRF5 and PTGER4, testing whether genetics is rewarded. The trial targets that follow, ranked by score, include established IBD drugs: azathioprine, methotrexate and thioguanine. We avoided the IL-17 pathway, which worsened Crohn's, and ELANE, TLR7 and GUCY2C, with no real IBD trial. 90 of the 100 are expressed in our focus cells.
+> Each gene gets one score. Trial phase counts most, from 9 for approved down to 3.5. Replicated disease change adds up to 2, expression up to 1. Approved core mechanisms like TNF, IL-23 and JAK fill places 1 to 14. Phase 3 TL1A and IL-23 receptor follow, then the 5-ASA targets. Places 21 to 25 are a genetic block: NOD2, IL10RA and IL10RB, the strongest Crohn's and monogenic IBD genes, plus IRF5 and PTGER4, testing whether genetics is rewarded. The trial targets that follow, ranked by score, include established IBD drugs: azathioprine, methotrexate and thioguanine. We avoided the IL-17 pathway, which worsened Crohn's, and ELANE, TLR7 and GUCY2C, with no real IBD trial. 87 of the 100 are expressed in our focus cells.
 
 ## 2:15–2:45 · Example target: PDE4B
 **Show:** `fig_c_pde4b_by_donor.png`. Each dot is a donor.
@@ -39,13 +39,13 @@ About 460 spoken words. Figures are in `results/figures/`. Every number matches 
 > Our example is PDE4B, an enzyme in Phase 3 trials. 61% of CD163-high macrophages express it. It rises 2.3-fold in discovery and 2.7-fold in replication. In knockouts it scored in the 95th percentile in Geneformer and the 100th in scGPT. It still is not a model hit, because Geneformer moved cells away from healthy. PDE4B sustains TNF in these immune cells, so blocking it dampens inflammation.
 
 ## 2:45–3:00 · Close
-**Show:** terminal running `python src/build_final.py --allow-change --stage final_b`, then the GitHub repository.
+**Show:** terminal running `python src/build_final.py --allow-change --stage final_c`, then the GitHub repository.
 
 > One command, build_final.py, regenerates the list from our evidence. A single file, overrides.csv, records every manual decision and its reason. All code and results are on GitHub.
 
 ---
 
 **Checks before recording**
-- Numbers: 343 donors; 171 / 172; 930 of 938; inflammatory myeloid median 1.0% to 19.7% (Discovery), odds ratios 7.9 (Discovery) and 16.0 (Replication); 9 convergent pairs vs about 4 by chance; 0.81 / 0.77 vs PCA 0.87 / 0.81; 90 of 100 in focus cells; PDE4B 61%, 2.3 / 2.7-fold, knockout percentiles 95 (Geneformer), 100 (scGPT), 75 (PCA) in CD163-hi.
-- Top 10 in `top100_final_b.csv`: TNF, IL23A, IL12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2, JAK3.
+- Numbers: 343 donors; 171 / 172; 930 of 938; inflammatory myeloid median 1.0% to 19.7% (Discovery), odds ratios 7.9 (Discovery) and 16.0 (Replication); 9 convergent pairs vs about 4 by chance; 0.81 / 0.77 vs PCA 0.87 / 0.81; 87 of 100 in focus cells; PDE4B 61%, 2.3 / 2.7-fold, knockout percentiles 95 (Geneformer), 100 (scGPT), 75 (PCA) in CD163-hi.
+- Top 10 in `top100_final_c.csv`: TNF, IL23A, IL12B, JAK1, ITGA4, ITGB7, S1PR1, TYK2, JAK2, JAK3.
 - Don't call PDE4B a model hit: its Geneformer shift in CD163-hi is negative, so it fails the convergent rule.
