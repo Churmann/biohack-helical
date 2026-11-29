@@ -1,0 +1,72 @@
+gene,action,value,tier,reason,source,stage
+TNF,pin_rank,1,core approved,"approved core IBD mechanism: anti-TNF (adalimumab, infliximab, certolizumab, golimumab); fixed clinical-centrality order",clinical_targets.csv,v4b
+IL23A,pin_rank,2,core approved,"approved core IBD mechanism: anti-IL-23 p19 (guselkumab, mirikizumab, risankizumab); fixed clinical-centrality order",clinical_targets.csv,v4b
+IL12B,pin_rank,3,core approved,"approved core IBD mechanism: IL-12/IL-23 p40 (ustekinumab) and partner subunit of the p19 antibodies' target; fixed clinical-centrality order",clinical_targets.csv,v4b
+JAK1,pin_rank,4,core approved,"approved core IBD mechanism: JAK inhibitors (upadacitinib, filgotinib, tofacitinib); fixed clinical-centrality order",clinical_targets.csv,v4b
+ITGA4,pin_rank,5,core approved,"approved core IBD mechanism: anti-integrin alpha-4 (vedolizumab, natalizumab); fixed clinical-centrality order",clinical_targets.csv,v4b
+ITGB7,pin_rank,6,core approved,"approved core IBD mechanism: anti-integrin alpha-4/beta-7 (vedolizumab); fixed clinical-centrality order",clinical_targets.csv,v4b
+S1PR1,pin_rank,7,core approved,"approved core IBD mechanism: S1P receptor modulators (ozanimod, etrasimod); fixed clinical-centrality order",clinical_targets.csv,v4b
+TYK2,pin_rank,8,core approved,"approved IBD mechanism: pan-JAK inhibitors (tofacitinib, upadacitinib, filgotinib) also act on TYK2; fixed clinical-centrality order",clinical_targets.csv,v4b
+JAK2,pin_rank,9,core approved,"approved IBD mechanism: JAK inhibitors (tofacitinib, upadacitinib, filgotinib); fixed clinical-centrality order",clinical_targets.csv,v4b
+JAK3,pin_rank,10,core approved,"approved IBD mechanism: JAK inhibitors (tofacitinib, upadacitinib, filgotinib); fixed clinical-centrality order",clinical_targets.csv,v4b
+IL12A,pin_rank,11,core approved,"approved IBD mechanism: IL-12 p35, blocked as IL-12 by ustekinumab; fixed clinical-centrality order",clinical_targets.csv,v4b
+S1PR5,pin_rank,12,core approved,"approved IBD mechanism: S1P receptor modulators (ozanimod, etrasimod); fixed clinical-centrality order",clinical_targets.csv,v4b
+S1PR4,pin_rank,13,core approved,"approved IBD mechanism: S1P receptor modulator (etrasimod); fixed clinical-centrality order",clinical_targets.csv,v4b
+NR3C1,pin_rank,14,core approved,"approved IBD mechanism: corticosteroids (budesonide, prednisolone, hydrocortisone); fixed clinical-centrality order",clinical_targets.csv,v4b
+TNFSF15,pin_rank,15,TL1A/IL23R,"Phase 3 anti-TL1A (tulisokibart, duvakitug, afimkibart) with genetic support (Open Targets genetic association 0.93); placed after the approved core",clinical_targets.csv; ot_genetic_association_v2.csv,v4b
+IL23R,pin_rank,16,TL1A/IL23R,"Phase 3 oral IL-23R antagonist peptide (icotrokinra) with genetic support (Open Targets genetic association 0.95); placed after the approved core",clinical_targets.csv; ot_genetic_association_v2.csv,v4b
+PTGS2,pin_rank,17,5-ASA targets,"approved 5-ASA mechanism (mesalamine, sulfasalazine, balsalazide, olsalazine): cyclooxygenase inhibition",clinical_targets.csv,v4b
+PPARG,pin_rank,18,5-ASA targets,"approved 5-ASA mechanism (mesalamine, sulfasalazine, balsalazide, olsalazine): PPAR-gamma agonism",clinical_targets.csv,v4b
+ALOX5,pin_rank,19,5-ASA targets,"approved 5-ASA mechanism (mesalamine, sulfasalazine, balsalazide, olsalazine): 5-lipoxygenase inhibition",clinical_targets.csv,v4b
+PTGS1,pin_rank,20,5-ASA targets,"approved 5-ASA mechanism (mesalamine, sulfasalazine, balsalazide, olsalazine): cyclooxygenase inhibition",clinical_targets.csv,v4b
+IRF5,genetic_block,,genetic risk block,"added as a macrophage-expressed IBD risk gene (Open Targets genetic association 0.87; 25% of Macrophages CD163-hi) to test whether genetic evidence is rewarded; block sorted by genetic association",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,v4b
+PTGER4,genetic_block,,genetic risk block,"added as a macrophage-expressed IBD risk gene (Open Targets genetic association 0.85; 40% of Macrophages CCL3/4+ CXCL9/10+) to test whether genetic evidence is rewarded; block sorted by genetic association",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,v4b
+IL10RA,genetic_block,,genetic risk block,"promoted as a monogenic IBD gene (IL-10 receptor deficiency; Open Targets genetic association 0.90) to test whether genetic evidence is rewarded; block sorted by genetic association",ot_genetic_association_v2.csv,v4b
+NOD2,genetic_block,,genetic risk block,"promoted as the strongest Crohn's disease risk gene (Open Targets genetic association 0.97) to test whether genetic evidence is rewarded; block sorted by genetic association",ot_genetic_association_v2.csv,v4b
+IL10RB,genetic_block,,genetic risk block,"promoted as a monogenic IBD gene (IL-10 receptor deficiency; Open Targets genetic association 0.80) to test whether genetic evidence is rewarded; block sorted by genetic association",ot_genetic_association_v2.csv,v4b
+CSF3R,drop,NFE2L2,,"coverage swap for NFE2L2: CSF3R is a Phase 1/2 target (filgrastim, G-CSF receptor agonist), score 5.37, no convergent knockout hit",clinical_targets.csv; top100_v4b_details.csv,final
+PTAFR,drop,FZD5,,"coverage swap for FZD5: PTAFR is a Phase 2 target (rupatadine), score 5.31, no convergent knockout hit",clinical_targets.csv; top100_v4b_details.csv,final
+CD14,drop,NR1H4,,"coverage swap for NR1H4: CD14 is a Phase 2 target (VB-201), score 5.19, no convergent knockout hit",clinical_targets.csv; top100_v4b_details.csv,final
+FCGR2A,drop,GPR35,,"coverage swap for GPR35: FCGR2A is a disease-DE gene, score 2.69, no convergent knockout hit",top100_v4b_details.csv,final
+NFE2L2,add,clinical,,"planned: NRF2 activator MTAI-1025; not added: no study for MTAI-1025 on ClinicalTrials.gov (searched 2026-11-28), so no verified IBD trial",ClinicalTrials.gov,final
+FZD5,add,clinical,,"planned: FZD5-targeted Wnt agonist SZN-1326; not added: no study for SZN-1326 on ClinicalTrials.gov (searched 2026-11-28; Surrozen's only registered study is SZN-8141 in diabetic macular edema)",ClinicalTrials.gov,final
+NR1H4,add,clinical,,"bile-acid / FXR coverage: FXR agonist LY4395089, Phase 2 in Crohn's disease (NCT07483099) and the UC/CD master protocol (NCT07483073), verified on ClinicalTrials.gov 2026-11-28",clinical_trials_final.csv; ClinicalTrials.gov,final
+GPR35,add,genetic_risk,,"IBD genetic risk gene with no drug in an IBD trial: Open Targets genetic association 0.94 (evidence file; live release 2026-11-28: Crohn's 0.89, IBD 0.88), 26% of Macrophages CD163-hi",ot_genetic_association_v2.csv; Open Targets Platform,final
+NAMPT,keep,,,"convergent knockout hit (Geneformer and scGPT) with replicated disease DE",perturbation_scores.csv,final
+IRF1,keep,,,"convergent knockout hit (Geneformer and scGPT) with replicated disease DE",perturbation_scores.csv,final
+JUNB,keep,,,"convergent knockout hit (Geneformer and scGPT) with replicated disease DE",perturbation_scores.csv,final
+BTK,keep,,,"Phase 2 IBD target kept for B-cell/myeloid kinase coverage",clinical_targets.csv,final
+IMPDH1,add,clinical,,"restored as an established IBD drug target (dropped in v4 as a broad antimetabolite): IMPDH inhibition by thioguanine (Phase 3) and mycophenolate (mycophenolic acid Approved, mycophenolate mofetil Phase 2); indication Crohn's disease",clinical_targets.csv; clinical_targets_scored.csv,final_b
+IMPDH2,add,clinical,,"restored as an established IBD drug target (dropped in v4 as a broad antimetabolite): IMPDH inhibition by thioguanine (Phase 3) and mycophenolate (mycophenolic acid Approved, mycophenolate mofetil Phase 2); indication Crohn's disease",clinical_targets.csv; clinical_targets_scored.csv,final_b
+PPAT,add,clinical,,"restored as an established IBD drug target (dropped in v4 as a broad antimetabolite): azathioprine (Approved) and mercaptopurine/6-MP (Phase 3); indications Crohn's disease, IBD, ulcerative colitis",clinical_targets.csv; clinical_targets_scored.csv,final_b
+DHFR,add,clinical,,"restored as an established IBD drug target (dropped in v4 as a broad antimetabolite): methotrexate (Phase 3); indications Crohn's disease, ulcerative colitis",clinical_targets.csv; clinical_targets_scored.csv,final_b
+IRF1,drop,IMPDH1,,"makes room for the restored antimetabolite targets: disease-DE gene, score 3.00 + knockout bonus 0.75; overrides its final-stage keep",top100_final_details.csv,final_b
+JUNB,drop,IMPDH2,,"makes room for the restored antimetabolite targets: disease-DE gene, score 2.24 + knockout bonus 0.75; overrides its final-stage keep",top100_final_details.csv,final_b
+CTSK,drop,PPAT,,"makes room for the restored antimetabolite targets: fibrosis gene, score 2.13, no convergent knockout hit",top100_final_details.csv,final_b
+SMAD3,drop,DHFR,,"makes room for the restored antimetabolite targets: lowest-scoring remaining non-clinical gene (genetic risk, score 1.89) other than the protected CARD9, ATG16L1, NAMPT and GPR35",top100_final_details.csv,final_b
+MS4A1,add,clinical,,"clinical target for the last slots: rituximab (anti-CD20), Phase 2/3 in ulcerative colitis (NCT00261118), verified on ClinicalTrials.gov 2026-11-29; highest-scoring eligible clinical target not in the list",clinical_targets_scored.csv; ClinicalTrials.gov,final_c
+TLR9,add,clinical,,"clinical target for the last slots: cobitolimod (TLR9 agonist), Phase 3 in ulcerative colitis (CONCLUDE, NCT04985968), verified on ClinicalTrials.gov 2026-11-29",clinical_targets_scored.csv; ClinicalTrials.gov,final_c
+PDE4C,add,clinical,,"clinical target for the last slots: tetomilast (OPC-6535, PDE4 inhibitor), Phase 3 in ulcerative colitis (FACTS I, NCT00064441), verified on ClinicalTrials.gov 2026-11-29; next eligible after CD14 (kept out: swapped for NR1H4 in final) and RRM2B (its listed trial NCT01570348 uses fludarabine only as transplant conditioning)",clinical_targets_scored.csv; ClinicalTrials.gov,final_c
+MS4A1,append_tier,,added trial targets,"placed after the trial-target tier so that ranks 1-93 stay identical to final_b; ordered by score",,final_c
+TLR9,append_tier,,added trial targets,"placed after the trial-target tier so that ranks 1-93 stay identical to final_b; ordered by score",,final_c
+PDE4C,append_tier,,added trial targets,"placed after the trial-target tier so that ranks 1-93 stay identical to final_b; ordered by score",,final_c
+LRRK2,drop,MS4A1,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.74, no convergent knockout hit",top100_final_b_details.csv,final_c
+PTPN22,drop,TLR9,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.19, no convergent knockout hit",top100_final_b_details.csv,final_c
+TNFAIP3,drop,PDE4C,,"makes room for clinical targets in the last slots: genetic risk gene, score 2.18, no convergent knockout hit",top100_final_b_details.csv,final_c
+SMAD3,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.89 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+ADCY7,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.89 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+FCGR2A,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.89 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+NFKBIA,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.88 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+FOSL2,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.88 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+IRF8,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.84 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+ADAM17,add,genetic_risk,,"genetic risk gene for the last slots, to balance clinical and genetic evidence: Open Targets genetic association 0.84 (> 0.5) and >= 10% of a focus cell type, both enforced by build_final.py",ot_genetic_association_v2.csv; atlas_expression_by_label.h5ad,final_d
+OSM,drop,SMAD3,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+IL6,drop,ADCY7,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+IL6ST,drop,FCGR2A,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+IL1A,drop,NFKBIA,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+CX3CL1,drop,FOSL2,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+PIKFYVE,drop,IRF8,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.13, no convergent knockout hit",top100_final_b_details.csv,final_d
+NLRP3,drop,ADAM17,,"makes room for genetic risk genes in the last slots: Phase 2 trial target, score 5.00, no convergent knockout hit",top100_final_b_details.csv,final_d
+CXCL10,keep,,,"convergent knockout hit (Geneformer and scGPT) with a trial target; kept in final_d",top100_final_b_details.csv,final_d
+IL36R,keep,,,"fibrostenotic Crohn's trial target (spesolimab); kept in final_d",top100_final_b_details.csv,final_d
+DHFR,keep,,,"established IBD drug target (methotrexate); kept in final_d",top100_final_b_details.csv,final_d
