@@ -40,10 +40,6 @@ IMPDH1,add,clinical,,"restored as an established IBD drug target (dropped in v4 
 IMPDH2,add,clinical,,"restored as an established IBD drug target (dropped in v4 as a broad antimetabolite): IMPDH inhibition by thioguanine (Phase 3) and mycophenolate (mycophenolic acid Approved, mycophenolate mofetil Phase 2); indication Crohn's disease",clinical_targets.csv; clinical_targets_scored.csv,final_b
 PPAT,add,clinical,,"restored as an established IBD drug target (dropped in v4 as a broad antimetabolite): azathioprine (Approved) and mercaptopurine/6-MP (Phase 3); indications Crohn's disease, IBD, ulcerative colitis",clinical_targets.csv; clinical_targets_scored.csv,final_b
 DHFR,add,clinical,,"restored as an established IBD drug target (dropped in v4 as a broad antimetabolite): methotrexate (Phase 3); indications Crohn's disease, ulcerative colitis",clinical_targets.csv; clinical_targets_scored.csv,final_b
-IMPDH1,lead_trial_tier,,other trial targets,"restored antimetabolite targets lead the trial-target tier, ordered by score",,final_b
-IMPDH2,lead_trial_tier,,other trial targets,"restored antimetabolite targets lead the trial-target tier, ordered by score",,final_b
-PPAT,lead_trial_tier,,other trial targets,"restored antimetabolite targets lead the trial-target tier, ordered by score",,final_b
-DHFR,lead_trial_tier,,other trial targets,"restored antimetabolite targets lead the trial-target tier, ordered by score",,final_b
 IRF1,drop,IMPDH1,,"makes room for the restored antimetabolite targets: disease-DE gene, score 3.00 + knockout bonus 0.75; overrides its final-stage keep",top100_final_details.csv,final_b
 JUNB,drop,IMPDH2,,"makes room for the restored antimetabolite targets: disease-DE gene, score 2.24 + knockout bonus 0.75; overrides its final-stage keep",top100_final_details.csv,final_b
 CTSK,drop,PPAT,,"makes room for the restored antimetabolite targets: fibrosis gene, score 2.13, no convergent knockout hit",top100_final_details.csv,final_b

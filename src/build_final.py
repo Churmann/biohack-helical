@@ -22,8 +22,6 @@ overrides.csv columns: gene, action, value, tier, reason, source, stage
   add            value = kind: "clinical" (needs a verified IBD trial) or "genetic_risk" (no drug;
                  needs Open Targets genetic association > MIN_GENETIC and >= MIN_FOCUS_PCT % of a focus cell type)
   keep           assert the gene stays in the list (a drop in a later stage overrides it)
-  lead_trial_tier  place the gene at the start of the "other trial targets" tier; several such genes
-                 are ordered by score + model_bonus
   stage          "v4b" rows reproduce results/top100_v4b.csv; later stages are changes on top of it,
                  in the order of STAGES. --stage S builds from every row up to and including stage S.
 
@@ -31,7 +29,7 @@ Added genes are scored with the same formula as every other gene:
   clinical:      phase weight + 2 x min(DE score, 20)/20 + min(max % expressing / 10, 1)
   genetic_risk:  genetic association + 2 x min(DE score, 20)/20 + min(max % expressing / 10, 1)
   plus the model bonus (0.75) when the knockout is a convergent hit (build_v2.model_evidence).
-Order: pinned ranks, the genetic block, lead_trial_tier genes, remaining trial targets by score + model_bonus,
+Order: pinned ranks, the genetic block, remaining trial targets by score + model_bonus,
 non-clinical genes by score + model_bonus. Ties keep the evidence file's order (added genes last).
 
 Every run rebuilds the v4b stage and asserts it equals results/top100_v4b.csv. The full build
@@ -198,11 +196,7 @@ def build(ov: pd.DataFrame, evd: Evidence, log: list) -> pd.DataFrame:
     rest = ev.drop(index=pinned + block).copy()
     rest["sort_score"] = rest.score.fillna(0) + rest.model_bonus.fillna(0)
     rest["clin"] = rest.kind.eq("clinical")
-    lead_genes = [g for g in ov.loc[ov.action == "lead_trial_tier", "gene"] if g in rest.index]
-    for g in lead_genes:
-        assert rest.loc[g, "clin"], f"lead_trial_tier {g}: not a clinical target"
-    rest["lead"] = rest.index.isin(lead_genes)
-    rest = rest.sort_values(["clin", "lead", "sort_score"], ascending=[False, False, False], kind="stable")
+    rest = rest.sort_values(["clin", "sort_score"], ascending=[False, False], kind="stable")
     clin, nonclin = rest.index[rest.clin].tolist(), rest.index[~rest.clin].tolist()
 
     order = pinned + block + clin + nonclin

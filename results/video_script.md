@@ -31,7 +31,7 @@ About 460 spoken words. Figures are in `results/figures/`. Every number matches 
 ## 1:35–2:15 · Ranking
 **Show:** slide with the score formula and the tier boundaries.
 
-> Each gene gets one score. Trial phase counts most, from 9 for approved down to 3.5. Replicated disease change adds up to 2, expression up to 1. Approved core mechanisms like TNF, IL-23 and JAK fill places 1 to 14. Phase 3 TL1A and IL-23 receptor follow, then the 5-ASA targets. Places 21 to 25 are a genetic block: NOD2, IL10RA and IL10RB, the strongest Crohn's and monogenic IBD genes, plus IRF5 and PTGER4, testing whether genetics is rewarded. Next come established IBD drugs: azathioprine, methotrexate and thioguanine. We avoided the IL-17 pathway, which worsened Crohn's, and ELANE, TLR7 and GUCY2C, with no real IBD trial. 90 of the 100 are expressed in our focus cells.
+> Each gene gets one score. Trial phase counts most, from 9 for approved down to 3.5. Replicated disease change adds up to 2, expression up to 1. Approved core mechanisms like TNF, IL-23 and JAK fill places 1 to 14. Phase 3 TL1A and IL-23 receptor follow, then the 5-ASA targets. Places 21 to 25 are a genetic block: NOD2, IL10RA and IL10RB, the strongest Crohn's and monogenic IBD genes, plus IRF5 and PTGER4, testing whether genetics is rewarded. The trial targets that follow, ranked by score, include established IBD drugs: azathioprine, methotrexate and thioguanine. We avoided the IL-17 pathway, which worsened Crohn's, and ELANE, TLR7 and GUCY2C, with no real IBD trial. 90 of the 100 are expressed in our focus cells.
 
 ## 2:15–2:45 · Example target: PDE4B
 **Show:** `fig_c_pde4b_by_donor.png`. Each dot is a donor.

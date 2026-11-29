@@ -18,7 +18,7 @@ The script first checks that the `v4b`-stage overrides reproduce `results/top100
 | 15–16 | Phase 3 TL1A (TNFSF15) and IL23R, both with genetic support |
 | 17–20 | 5-ASA targets |
 | 21–25 | Genetic risk block (NOD2, IL10RA, IRF5, PTGER4, IL10RB), sorted by Open Targets genetic association |
-| 26–93 | Other trial targets: first the restored antimetabolite targets (IMPDH1, IMPDH2, PPAT, DHFR) by score, then the rest by score + knockout bonus |
+| 26–93 | Other trial targets, by score + knockout bonus (includes the restored antimetabolite targets IMPDH1, IMPDH2, PPAT and DHFR) |
 | 94–100 | Non-clinical genes (genetic risk, replicated disease DE), by score + knockout bonus |
 
 ### How we got here
@@ -28,7 +28,7 @@ The script first checks that the `v4b`-stage overrides reproduce `results/top100
 - **v3**: higher clinical share. Demotes targets with no real IBD trial and adds verified trial targets (`src/build_v3.py`; changes: `results/top100_v3_changes.csv`).
 - **v4 / v4b**: genetics-forward test submission, which scored 2nd on the leaderboard. v4 drops antimetabolite and calcineurin targets for IL10 and genetic risk genes. v4b orders the same genes by tier, with the genetic risk block at 21–25 (`src/build_v4.py`, `src/build_v4b.py`; changes: the `v3_rank` / `v4_rank` and `rank_change` columns of `results/top100_v4_details.csv` and `results/top100_v4b_details.csv`).
 - **final**: v4b plus two coverage swaps. NR1H4 (FXR agonist LY4395089, Phase 2 in Crohn's disease) replaces CD14, and GPR35 (IBD genetic risk gene, 0.94) replaces FCGR2A. Two other planned swaps (NFE2L2, FZD5) were not made because their drugs have no registered trial (`src/build_final.py`; changes: `final`-stage rows of `results/overrides.csv`, and the `v4b_rank` / `rank_change` columns of `results/top100_final_details.csv`).
-- **final_b** (submitted): final plus the established IBD antimetabolite targets that v4 had dropped. IMPDH1 and IMPDH2 (thioguanine, mycophenolate), PPAT (azathioprine/6-MP) and DHFR (methotrexate) lead the trial-target tier at 26–29. IRF1, JUNB, CTSK and SMAD3 make room for them (`src/build_final.py --stage final_b`; changes: `final_b`-stage rows of `results/overrides.csv`, and the `final_rank` / `rank_change_vs_final` columns of `results/top100_final_b_details.csv`).
+- **final_b** (submitted): final plus the established IBD antimetabolite targets that v4 had dropped. IMPDH1 and IMPDH2 (thioguanine, mycophenolate), PPAT (azathioprine/6-MP) and DHFR (methotrexate) are placed by score like every other trial target: IMPDH1, IMPDH2 and PPAT at 27–29 and DHFR at 54. IRF1, JUNB, CTSK and SMAD3 make room for them (`src/build_final.py --stage final_b`; changes: `final_b`-stage rows of `results/overrides.csv`, and the `final_rank` / `rank_change_vs_final` columns of `results/top100_final_b_details.csv`).
 
 Ranks 1–25 are identical in v4b, final and final_b.
 
@@ -158,7 +158,7 @@ Pseudobulk differential expression on the IBDverse terminal-ileum focus cells (f
 
 `src/build_v2.py` adds model evidence from `results/perturbation_scores.csv` to the v1 scoring: genes at or above the 90th detection-binned null percentile with a positive shift towards Healthy in both Geneformer and scGPT get a bonus within their tier. It also moves TNFSF15 and IL23R directly after the core approved group, and swaps the weakest DE-only genes for IBD genetic risk genes (Open Targets genetic association > 0.5, `results/ot_genetic_association_v2.csv`) expressed in the focus cells. Weights are constants at the top of the file. It refuses to run until the scGPT columns exist; `--dry-run --models geneformer,pca` tests it now and writes to `data/v2_dryrun/`.
 
-v2 is an intermediate version. `src/build_v3.py`, `src/build_v4.py` and `src/build_v4b.py` each build on the previous list and leave earlier files unchanged. `src/build_final.py` replaces that chain as the definition of the submitted list (see [Submission](#submission-ibd-top-100-targets)). In the submitted final_b list, the 0.75 knockout bonus moves 5 genes: RIPK1 up 24 ranks, CXCL10 23, IL1B 19, CD80 2 and ICAM1 1.
+v2 is an intermediate version. `src/build_v3.py`, `src/build_v4.py` and `src/build_v4b.py` each build on the previous list and leave earlier files unchanged. `src/build_final.py` replaces that chain as the definition of the submitted list (see [Submission](#submission-ibd-top-100-targets)). In the submitted final_b list, the 0.75 knockout bonus moves 5 genes: RIPK1 up 24 ranks, CXCL10 23, IL1B 20, CD80 2 and ICAM1 1.
 
 ### Fine-tuned Geneformer classifiers
 
