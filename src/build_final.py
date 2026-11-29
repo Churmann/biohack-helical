@@ -21,22 +21,27 @@ overrides.csv columns: gene, action, value, tier, reason, source, stage
   drop           value = the added gene this drop makes room for (the drop is skipped if that add fails)
   add            value = kind: "clinical" (needs a verified IBD trial) or "genetic_risk" (no drug;
                  needs Open Targets genetic association > MIN_GENETIC and >= MIN_FOCUS_PCT % of a focus cell type)
-  keep           assert the gene stays in the list
-  stage          "v4b" rows reproduce results/top100_v4b.csv; later stages are changes on top of it
+  keep           assert the gene stays in the list (a drop in a later stage overrides it)
+  lead_trial_tier  place the gene at the start of the "other trial targets" tier; several such genes
+                 are ordered by score + model_bonus
+  stage          "v4b" rows reproduce results/top100_v4b.csv; later stages are changes on top of it,
+                 in the order of STAGES. --stage S builds from every row up to and including stage S.
 
 Added genes are scored with the same formula as every other gene:
   clinical:      phase weight + 2 x min(DE score, 20)/20 + min(max % expressing / 10, 1)
   genetic_risk:  genetic association + 2 x min(DE score, 20)/20 + min(max % expressing / 10, 1)
   plus the model bonus (0.75) when the knockout is a convergent hit (build_v2.model_evidence).
-Order: pinned ranks, the genetic block, remaining trial targets by score + model_bonus,
+Order: pinned ranks, the genetic block, lead_trial_tier genes, remaining trial targets by score + model_bonus,
 non-clinical genes by score + model_bonus. Ties keep the evidence file's order (added genes last).
 
 Every run rebuilds the v4b stage and asserts it equals results/top100_v4b.csv. The full build
 must also equal it unless --allow-change is given. Edit overrides.csv, never this file, to
 change the list.
 
-Writes results/top100_final.csv and results/top100_final_details.csv.
-Usage: python src/build_final.py [--allow-change]
+--stage final (default) writes results/top100_final.csv and results/top100_final_details.csv.
+--stage final_b writes results/top100_final_b.csv and results/top100_final_b_details.csv, and also
+checks that ranks 1-25 equal results/top100_final.csv.
+Usage: python src/build_final.py [--allow-change] [--stage final|final_b]
 """
 
 import sys
@@ -64,6 +69,8 @@ MIN_GENETIC = 0.5
 MIN_FOCUS_PCT = v1.MIN_FOCUS_PCT   # 10 %
 N_FROZEN_TOP = 25
 GENETIC_TIER = "genetic risk block"
+STAGES = ["v4b", "final", "final_b"]
+OUTPUT = {"final": "top100_final", "final_b": "top100_final_b"}
 KINDS = {"clinical", "genetic_risk"}
 
 
@@ -191,7 +198,11 @@ def build(ov: pd.DataFrame, evd: Evidence, log: list) -> pd.DataFrame:
     rest = ev.drop(index=pinned + block).copy()
     rest["sort_score"] = rest.score.fillna(0) + rest.model_bonus.fillna(0)
     rest["clin"] = rest.kind.eq("clinical")
-    rest = rest.sort_values(["clin", "sort_score"], ascending=[False, False], kind="stable")
+    lead_genes = [g for g in ov.loc[ov.action == "lead_trial_tier", "gene"] if g in rest.index]
+    for g in lead_genes:
+        assert rest.loc[g, "clin"], f"lead_trial_tier {g}: not a clinical target"
+    rest["lead"] = rest.index.isin(lead_genes)
+    rest = rest.sort_values(["clin", "lead", "sort_score"], ascending=[False, False, False], kind="stable")
     clin, nonclin = rest.index[rest.clin].tolist(), rest.index[~rest.clin].tolist()
 
     order = pinned + block + clin + nonclin
@@ -205,18 +216,29 @@ def build(ov: pd.DataFrame, evd: Evidence, log: list) -> pd.DataFrame:
     return out
 
 
-def check(out: pd.DataFrame, ov: pd.DataFrame, evd: Evidence, frozen: list[str]) -> list[str]:
+def check(out: pd.DataFrame, ov: pd.DataFrame, evd: Evidence, frozen: list[str],
+          top25: list[str] | None = None) -> list[str]:
     """List checks; raises on failure. Returns report lines."""
     rep = []
     assert len(out) == 100, f"{len(out)} rows"
     assert out["rank"].tolist() == list(range(1, 101)), "ranks are not 1-100"
     assert out.index.is_unique, f"duplicates: {out.index[out.index.duplicated()].tolist()}"
     assert out.index[:N_FROZEN_TOP].tolist() == frozen[:N_FROZEN_TOP], "ranks 1-25 differ from v4b"
-    keep = ov.loc[ov.action == "keep", "gene"].tolist()
+    order = {s: i for i, s in enumerate(STAGES)}
+    keeps = ov[ov.action == "keep"]
+    drops = ov[ov.action == "drop"]
+    overridden = [r.gene for r in keeps.itertuples()
+                  if any(order[d.stage] > order[r.stage] for d in drops[drops.gene == r.gene].itertuples())]
+    keep = [g for g in keeps.gene if g not in overridden]
     missing = [g for g in keep if g not in out.index]
     assert not missing, f"keep genes missing: {missing}"
     rep += ["100 rows: OK", "ranks 1-100: OK", "no duplicates: OK", f"ranks 1-{N_FROZEN_TOP} identical to v4b: OK",
             f"kept genes present ({', '.join(keep)}): OK"]
+    if overridden:
+        rep.append(f"keep rows overridden by a later-stage drop: {', '.join(overridden)}")
+    if top25 is not None:
+        assert out.index[:N_FROZEN_TOP].tolist() == top25[:N_FROZEN_TOP], "ranks 1-25 differ from top100_final.csv"
+        rep.append(f"ranks 1-{N_FROZEN_TOP} identical to top100_final.csv: OK")
     lacking = [g for g in out.index if g not in evd.scored.index or pd.isna(evd.scored.loc[g, "max_pct_expressing"])]
     no_atlas = []
     rep.append(f"genes lacking an expression value in clinical_targets_scored.csv: {len(lacking)} -> checked in atlas:")
@@ -236,7 +258,11 @@ def check(out: pd.DataFrame, ov: pd.DataFrame, evd: Evidence, frozen: list[str])
 
 def main():
     allow_change = "--allow-change" in sys.argv
+    stage = sys.argv[sys.argv.index("--stage") + 1] if "--stage" in sys.argv else "final"
+    assert stage in OUTPUT, f"--stage must be one of {list(OUTPUT)}"
     ov = pd.read_csv(OVERRIDES, dtype=str, keep_default_na=False)
+    assert set(ov.stage) <= set(STAGES), f"unknown stage in overrides.csv: {set(ov.stage) - set(STAGES)}"
+    ov = ov[ov.stage.map(STAGES.index) <= STAGES.index(stage)]
     evd = Evidence()
     frozen = pd.read_csv(FROZEN).gene.tolist()
 
@@ -268,10 +294,17 @@ def main():
             "convergent", "best_cell_type", "highest_phase", "max_pct_expressing", "top_cell_type", "max_pct_focus",
             "top_focus_cell_type", "atlas_symbol", "atlas_match", "reason", "override"]
     out = out[cols]
+    top25 = None
+    if stage != "final":  # compare with the submitted top100_final.csv
+        top25 = pd.read_csv(RESULTS / "top100_final.csv").gene.tolist()
+        out.insert(3, "final_rank", pd.Series(range(1, 101), index=top25).reindex(out.index))
+        out.insert(4, "rank_change_vs_final", out.final_rank - out["rank"])
 
-    rep = check(out, ov, evd, frozen)
-    out[["rank"]].reset_index()[["rank", "gene"]].to_csv(RESULTS / "top100_final.csv", index=False)
-    out.to_csv(RESULTS / "top100_final_details.csv", float_format="%.4g")
+    rep = check(out, ov, evd, frozen, top25)
+    name = OUTPUT[stage]
+    out[["rank"]].reset_index()[["rank", "gene"]].to_csv(RESULTS / f"{name}.csv", index=False)
+    out.to_csv(RESULTS / f"{name}_details.csv", float_format="%.4g")
+    print(f"wrote results/{name}.csv and results/{name}_details.csv (stage {stage})")
 
     print(f"full build: {len(out)} genes; matches {FROZEN.name}: {same}")
     print("\nOverride changes on top of v4b:" if log else "\nNo changes on top of v4b.")
@@ -281,6 +314,11 @@ def main():
     if len(moved):
         print("\nGenes that enter or change rank vs v4b:")
         print(moved[["rank", "v4b_rank", "tier", "kind", "score", "model_bonus"]].to_string())
+    if top25 is not None:
+        moved = out[out.rank_change_vs_final.fillna(1) != 0]
+        print("\nGenes that enter or change rank vs top100_final.csv:")
+        print(moved[["rank", "final_rank", "tier", "kind", "score", "model_bonus"]].to_string())
+        print("Leave vs top100_final.csv:", ", ".join(g for g in top25 if g not in out.index))
     print("\nTiers:")
     for t, grp in out.groupby("tier", sort=False):
         print(f"  {t:20s} ranks {grp['rank'].min():3d}-{grp['rank'].max():3d}  ({len(grp)})")
