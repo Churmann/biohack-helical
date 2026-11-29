@@ -25,7 +25,7 @@ Each entry gives the paper, its DOI, and the pipeline step it supports. Citation
 - **Jin & Conti (2002).** Induction of the cyclic nucleotide phosphodiesterase PDE4B is essential for LPS-activated TNF-α responses. *PNAS* 99:7628–7633. [doi:10.1073/pnas.122041599](https://doi.org/10.1073/pnas.122041599)
   The biology behind the example target PDE4B: myeloid TNF production depends on PDE4B (`results/rationale_v2.md`).
 - **West et al. (2017).** Oncostatin M drives intestinal inflammation and predicts response to tumor necrosis factor-neutralizing therapy in patients with inflammatory bowel disease. *Nat Med* 23:579–589. [doi:10.1038/nm.4307](https://doi.org/10.1038/nm.4307)
-  Why OSM and OSMR are kept as priority targets despite no replicated DE and no testable knockout.
+  Why the OSM–OSMR axis stays covered through its receptor OSMR (vixarelimab, Phase 2; replicated fibroblast DE), which remains in the list after OSM itself was dropped in final_d.
 - **Zigmond et al. (2014).** Macrophage-restricted interleukin-10 receptor deficiency, but not IL-10 deficiency, causes severe spontaneous colitis. *Immunity* 40:720–733. [doi:10.1016/j.immuni.2014.03.012](https://doi.org/10.1016/j.immuni.2014.03.012)
 - **Shouval et al. (2014).** Interleukin-10 receptor signaling in innate immune cells regulates mucosal immune tolerance and anti-inflammatory macrophage function. *Immunity* 40:706–719. [doi:10.1016/j.immuni.2014.03.011](https://doi.org/10.1016/j.immuni.2014.03.011)
   These two together justify IL10RA and IL10RB as genetic risk genes acting in macrophages (added in `build_v2.py`).
